@@ -4,3 +4,7 @@
 - [OpenStax, How Cells Are Studied](https://openstax.org/books/concepts-of-biology/pages/3-1-how-cells-are-studied) erläutert Mikroskopie und Größenordnungen. Der Lernweg benennt die räumliche Zelle und die schematische Schnittebene.
 - [Khan Academy, Plant vs animal cells review](https://www.khanacademy.org/science/grade-6-science-cambridge-curriculum/xdb2c1c997608bdb6%3Acellular-organisation/xdb2c1c997608bdb6%3Astructure-of-animal-and-plant-cells/a/hs-plant-vs-animal-cells-review) verbindet beschriftete Modelle mit einem Vergleich der Bestandteile. Die App verbindet entsprechend den Zellwechsel mit Hervorhebungen und Zuordnungsaufgaben.
 - [Contribution of 3D modelling and printing to learning in primary schools](https://www.tandfonline.com/doi/full/10.1080/00219266.2022.2118352) beschreibt in einer Fallstudie Schwierigkeiten beim Unterscheiden von Zellwand und Membran sowie beim Zuordnen von Mitochondrien und Vakuolen. Diese Unterschiede werden auf der Karte separat anwählbar und in den Stolpersteinen abgefragt.
+
+## Licht und Zellatmung
+
+Die [Diagnoseaufgaben für die Sekundarstufe](https://files.eric.ed.gov/fulltext/ED283713.pdf#page=23) dokumentieren die Vorstellung, grüne Pflanzen betrieben ausschließlich nachts Zellatmung. Der Lichtschalter im Modell trennt beide Vorgänge. Das Mitochondrium bleibt in beiden Einstellungen aktiv. Eine [weitere Studie mit Jahrgang 10](https://ejournal.usm.my/apjee/article/view/apjee_vol36-no-1-2021_9) untersucht Verständnisprobleme mit zweistufigen Aufgaben.

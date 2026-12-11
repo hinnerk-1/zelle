@@ -9,18 +9,19 @@
   <link rel="stylesheet" href="style.css">
   <script src="karte.js" defer></script>
   <script src="zelle.js" defer></script>
+  <script src="versuch.js" defer></script>
 </head>
 <body>
   <header class="top wrap">
     <a class="brand" href="#modell"><span aria-hidden="true"></span>NW-Modellbaukasten</a>
-    <nav aria-label="Abschnitte"><a href="#modell">Modell</a><a href="#uebung">Üben</a><a href="#stolpersteine">Stolpersteine</a></nav>
+    <nav aria-label="Abschnitte"><a href="#versuch">Versuch</a><a href="#uebung">Üben</a><a href="#stolpersteine">Stolpersteine</a></nav>
   </header>
   <main class="wrap">
     <section id="modell" aria-labelledby="titel">
       <div class="intro">
-        <p>Biologie · Sek I</p>
+        <p>Biologie · Zellaufbau</p>
         <h1 id="titel">Die Zelle als Karte</h1>
-        <p class="lead">Wechsle die Zellart und tippe einen Bestandteil an. Was haben Tier- und Pflanzenzellen gemeinsam?</p>
+        <p class="lead">Woher bekommt eine Zelle Energie? Tippe auf die Zahlen und vergleiche eine Blattzelle mit einer Tierzelle.</p>
       </div>
       <div class="toolbar">
         <div class="seg" role="group" aria-label="Zellart">
@@ -45,6 +46,7 @@
             <canvas id="cell-canvas" width="900" height="550" aria-hidden="true"></canvas>
             <div class="markers" id="markers" role="group" aria-label="Bestandteile in der Zellkarte"></div>
           </div>
+          <label class="tilt">Schnitt kippen<input type="range" min="0" max="48" value="31" id="tilt"><output id="angle" for="tilt">31°</output></label>
           <div class="map-caption"><span id="map-title">Pflanzenzelle</span><span>Schematische Schnittansicht</span></div>
         </div>
         <aside class="detail" aria-labelledby="part-title">
@@ -63,6 +65,23 @@
           <div id="parts" class="parts" role="group" aria-label="Bestandteile nach Namen auswählen"></div>
         </div>
       </div>
+
+      <section class="lab" id="versuch" aria-labelledby="frage">
+        <div class="lab-head">
+          <div><h2 id="frage">Was macht eine Blattzelle bei Nacht?</h2><p>Schalte das Licht aus. Was passiert mit der Fotosynthese und der Zellatmung?</p></div>
+          <div class="seg" role="group" aria-label="Beleuchtung"><button data-mode="0" aria-pressed="true">Licht an</button><button data-mode="1" aria-pressed="false">Licht aus</button></div>
+        </div>
+        <canvas id="experiment" width="1440" height="440" role="img"></canvas>
+        <div class="player">
+          <button id="play">Abspielen</button>
+          <input type="range" min="0" max="1000" value="0" id="time" aria-label="Zeit im Versuch">
+          <button id="reset">Zurücksetzen</button>
+        </div>
+        <p id="observation" role="status"></p>
+        <details><summary>Wie lässt sich das erklären?</summary>
+          <p>Chloroplasten nutzen Licht, um aus Wasser und Kohlenstoffdioxid Zucker aufzubauen. Dabei wird Sauerstoff frei. Bei der Zellatmung wird Zucker mithilfe von Sauerstoff abgebaut. Die Zelle gewinnt dabei ATP, einen Energieträger. Das gelingt auch im Dunkeln, solange Zucker und Sauerstoff verfügbar sind. Der Versuch zeigt beide Vorgänge stark vereinfacht.</p>
+        </details>
+      </section>
       <details class="scale">
         <summary>Wie klein sind Zellen?</summary>
         <p>Viele Tier- und Pflanzenzellen sind ungefähr 10–100 µm groß. Hier zeigen Balken drei Beispielgrößen auf derselben Skala. 1.000 µm entsprechen einem Millimeter.</p>
@@ -77,7 +96,7 @@
       <h2 id="lernweg">Vom Rand zur Mitte</h2>
       <ol class="steps">
         <li><strong>Abgrenzen</strong><span>Finde die Zellmembran in beiden Modellen. Wo liegt bei der Pflanze die Zellwand?</span></li>
-        <li><strong>Vergleichen</strong><span>Hebe Energie hervor. Welche Bestandteile helfen beiden Zellen, Energie für ihre Aufgaben bereitzustellen?</span></li>
+        <li><strong>Vergleichen</strong><span>Wähle „Energie“ für beide Zellarten. Welche Bestandteile helfen beiden Zellen, Energie für ihre Aufgaben bereitzustellen?</span></li>
         <li><strong>Erklären</strong><span>Wähle einen Bestandteil und beschreibe seine Aufgabe in einem eigenen Satz.</span></li>
       </ol>
     </section>

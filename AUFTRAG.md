@@ -17,3 +17,9 @@ Statische Seite aus HTML, CSS und JavaScript. GitHub Pages veröffentlicht die D
 ## Geprüft
 
 Bedienpfade in Chromium und in WebKit bei 390 px. Bildschirmfotos in WebKit bei 390 px, 820 × 1180 und 1180 × 820. Für die Weiterarbeit pro Assistent einen getrennten Worktree und einen Aufgabenbranch verwenden, siehe `AGENTS.md`.
+
+## Interaktiver Versuch
+
+Was macht eine Blattzelle bei Nacht? Schalte das Licht aus. Was passiert mit der Fotosynthese und der Zellatmung? Die Zeitleiste lässt sich anhalten oder direkt verschieben. Bei reduzierter Bewegung schaltet der Startknopf schrittweise weiter.
+
+Der kippbare Schnitt zeigt die Zellhülle und die räumlich gestaffelten Bestandteile als Relief.

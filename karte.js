@@ -2,15 +2,29 @@
 
 const cellPositions = {
   plant: {
-    nucleus:[265,268], membrane:[541,119], mitochondria:[580,410], ribosomes:[315,427],
-    golgi:[776,312], er:[159,336], plasma:[145,190], wall:[755,104],
+    nucleus:[265,268], membrane:[562,84], mitochondria:[580,410], ribosomes:[315,427],
+    golgi:[776,312], er:[159,336], plasma:[145,190], wall:[755,90],
     chloroplasts:[452,160], vacuole:[545,267]
   },
   animal: {
-    nucleus:[322,247], membrane:[733,143], mitochondria:[573,399], ribosomes:[452,376],
+    nucleus:[322,247], membrane:[733,120], mitochondria:[573,399], ribosomes:[452,376],
     golgi:[666,276], er:[223,277], plasma:[495,149], lysosomes:[758,330]
   }
 };
+
+// Orthografische Projektion des Schnittreliefs. Die Höhen sind schematisch.
+function cellView(type, degrees) {
+  const angle = degrees * Math.PI / 180;
+  const scale = Math.cos(angle);
+  const sine = Math.sin(angle);
+  const top = 275 * (1 - scale) - 48 * sine;
+  const heights = {nucleus:48, mitochondria:20, chloroplasts:14, golgi:15, lysosomes:22, er:12, vacuole:9};
+  const positions = {};
+  for (const [id, [x, y]] of Object.entries(cellPositions[type])) {
+    positions[id] = [x, y - (heights[id] || 0) * sine / scale];
+  }
+  return {scale, top, positions, depth:96 * sine};
+}
 
 function makeCellRenderer(canvas) {
   const ctx = canvas.getContext("2d");
@@ -160,9 +174,9 @@ function makeCellRenderer(canvas) {
     curved(x-121,y-53,[x-50,y-93,x+71,y-92,x+124,y-55],"#f9fffaaf",5);
   }
 
-  function draw(type, selected, matches) {
+  function draw(type, selected, matches, view) {
     const plant=type==="plant";
-    const positions=cellPositions[type];
+    const {positions,scale,top,depth}=view;
     const outer=shape(plant);
     const inner=shape(plant,plant ? 24 : 0);
     ctx.clearRect(0,0,width,height);
@@ -173,6 +187,20 @@ function makeCellRenderer(canvas) {
       const y=(i*117.871)%550;
       ctx.fillStyle=i%2 ? "#65876815" : "#ffffff54";
       ctx.fillRect(x,y,1+(i%3)*.65,1+(i%4)*.45);
+    }
+    ctx.save();
+    ctx.translate(0,top);
+    ctx.scale(1,scale);
+    const side=ctx.createLinearGradient(60,0,850,0);
+    const tones=plant ? ["#396957","#98b887","#527758","#80a77a","#325d53"]
+                      : ["#764764","#d68baa","#97526e","#cb86a0","#74416a"];
+    tones.forEach((tone,index)=>side.addColorStop(index/4,tone));
+    for (let layer=Math.ceil(depth);layer>0;layer--) {
+      ctx.save();
+      ctx.translate(0,layer/scale);
+      ctx.fillStyle=side;
+      ctx.fill(outer);
+      ctx.restore();
     }
     ctx.save();
     ctx.shadowColor="#314c4e65";
@@ -218,7 +246,12 @@ function makeCellRenderer(canvas) {
     mitochondrion(...positions.mitochondria,-.17);
     mitochondrion(plant ? 691 : 228,plant ? 172 : 390,-.52);
     er(...positions.er);
+    ctx.save();
+    ctx.shadowOffsetY=depth/5;
+    ctx.shadowBlur=depth/4;
+    ctx.shadowColor="#42234466";
     nucleus(...positions.nucleus);
+    ctx.restore();
     golgi(...positions.golgi);
     ribosomes(...positions.ribosomes);
     ctx.restore();
@@ -232,6 +265,19 @@ function makeCellRenderer(canvas) {
       ctx.restore();
     }
     const showFilter=matches.length < Object.keys(positions).length;
+    if (showFilter) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0,0,width,height);
+      for (const id of matches) {
+        const [x,y]=positions[id];
+        ctx.moveTo(x+66,y);
+        ctx.ellipse(x,y,66,50,0,0,Math.PI*2);
+      }
+      ctx.fillStyle="#f1f5eab0";
+      ctx.fill("evenodd");
+      ctx.restore();
+    }
     for(const id of showFilter ? matches : [selected]) {
       if(!positions[id]) continue;
       const [x,y]=positions[id];
@@ -242,6 +288,7 @@ function makeCellRenderer(canvas) {
       ctx.fillStyle=halo;
       ctx.fill();
     }
+    ctx.restore();
   }
   return draw;
 }

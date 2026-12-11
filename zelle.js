@@ -15,6 +15,7 @@ const parts = {
 };
 
 const myths = [
+  ["Pflanzen betreiben nur nachts Zellatmung.","Licht","und","Dunkelheit","Auch tagsüber brauchen Pflanzen ATP. Schalte im Versuch das Licht ein und beobachte das Mitochondrium."],
   ["Zellen sind flach wie im Schulbuch.","ganze Zelle","→","Schnittansicht","Zellen sind räumlich. Die Karte zeigt eine Schnittebene, damit du ins Innere schauen kannst."],
   ["Pflanzenzellen haben keine Mitochondrien.","Pflanze","✓","Mitochondrien","Auch Pflanzenzellen betreiben Zellatmung. Mitochondrien kommen in beiden Modellen vor."],
   ["Die Zellwand ersetzt die Zellmembran.","Zellwand","außen","Membran","Die Pflanzenzelle besitzt beides. Die Wand stützt. Die Membran liegt darunter und regelt den Stoffaustausch."],
@@ -23,10 +24,10 @@ const myths = [
 ];
 
 const questions = [
-  { prompt:"Welcher Bestandteil ermöglicht Fotosynthese?", answer:"chloroplasts", cell:"plant", choices:["chloroplasts","mitochondria","nucleus"], feedback:"Chloroplasten nutzen Lichtenergie, um Zucker aufzubauen." },
-  { prompt:"Finde in der Karte den Bestandteil, der den Stoffaustausch an der Zellgrenze regelt.", answer:"membrane", cell:"plant", feedback:"Die Zellmembran liegt bei der Pflanzenzelle direkt unter der Zellwand." },
-  { prompt:"Welche Zelle zeigt hier eine Zellwand und eine große Zentralvakuole?", answer:"Pflanzenzelle", choices:["Tierzelle","Pflanzenzelle","Beide"], feedback:"Die Zellwand und die Zentralvakuole stützen die Pflanzenzelle." },
-  { prompt:"Finde in der Tierzellkarte den Bestandteil, der ATP bei der Zellatmung bereitstellt.", answer:"mitochondria", cell:"animal", feedback:"Mitochondrien gibt es in Tier- und Pflanzenzellen." }
+  { prompt:"Welcher Bestandteil ermöglicht Fotosynthese?", answer:"chloroplasts", hint:"Suche die grünen Bestandteile, die Licht aufnehmen.", cell:"plant", choices:["chloroplasts","mitochondria","nucleus"], feedback:"Chloroplasten nutzen Lichtenergie, um Zucker aufzubauen." },
+  { prompt:"Finde in der Karte den Bestandteil, der den Stoffaustausch an der Zellgrenze regelt.", answer:"membrane", hint:"Die gesuchte dünne Schicht liegt direkt unter der Zellwand.", cell:"plant", feedback:"Die Zellmembran liegt bei der Pflanzenzelle direkt unter der Zellwand." },
+  { prompt:"Welche Zelle zeigt hier eine Zellwand und eine große Zentralvakuole?", answer:"Pflanzenzelle", hint:"Vergleiche die äußere Begrenzung beider Zellarten.", choices:["Tierzelle","Pflanzenzelle","Beide"], feedback:"Die Zellwand und die Zentralvakuole stützen die Pflanzenzelle." },
+  { prompt:"Finde in der Tierzellkarte den Bestandteil, der ATP bei der Zellatmung bereitstellt.", answer:"mitochondria", hint:"Suche die länglichen, rötlichen Bestandteile mit den Falten im Inneren.", cell:"animal", feedback:"Mitochondrien gibt es in Tier- und Pflanzenzellen." }
 ];
 
 const byId=id=>document.getElementById(id);
@@ -66,10 +67,18 @@ function refreshHighlights() {
     button.setAttribute("aria-pressed",String(button.dataset.part===selected));
     button.classList.toggle("is-muted",!matches(button.dataset.part) && button.dataset.part!==selected);
   });
-  renderCell(cell,selected,Object.keys(cellPositions[cell]).filter(matches));
+  const angle=Number(byId("tilt").value);
+  byId("angle").textContent=angle+"°";
+  const view=cellView(cell,angle);
+  markers.querySelectorAll("button").forEach(marker=>{
+    const y=view.positions[marker.dataset.part][1];
+    marker.style.top=(view.top+view.scale*y)*100/550+"%";
+  });
+  renderCell(cell,selected,Object.keys(cellPositions[cell]).filter(matches),view);
 }
 
 function choose(id, event) {
+  if (!matches(id)) filter.value="all";
   selected=id;
   showSelection();
   if (mapQuiz && !solved) {
@@ -87,14 +96,13 @@ function setCell(type) {
   byId("map-title").textContent=cell==="plant" ? "Pflanzenzelle" : "Tierzelle";
   markers.replaceChildren();
   partButtons.replaceChildren();
-  Object.entries(cellPositions[cell]).forEach(([id,[x,y]],index)=>{
+  Object.entries(cellPositions[cell]).forEach(([id,[x]],index)=>{
     const marker=document.createElement("button");
     marker.type="button";
     marker.className="marker";
     marker.dataset.part=id;
     marker.setAttribute("aria-label",parts[id].name);
     marker.style.left=100*x/900+"%";
-    marker.style.top=100*y/550+"%";
     const number=document.createElement("i");
     number.textContent=index+1;
     number.setAttribute("aria-hidden","true");
@@ -120,7 +128,7 @@ function checkAnswer(answer, button) {
   const wrongCell=mapQuiz && cell!==question.cell;
   const correct=!wrongCell && answer===question.answer;
   const text=wrongCell ? "Wechsle zurück zur "+(question.cell==="plant" ? "Pflanzenzelle." : "Tierzelle.")
-    : correct ? "Richtig. "+question.feedback : "Versuch es noch einmal.";
+    : correct ? "Richtig. "+question.feedback : "Versuch es noch einmal. " + question.hint;
   if(button) {
     button.classList.toggle("correct",correct);
     button.classList.toggle("wrong",!correct);
@@ -211,13 +219,16 @@ document.querySelectorAll("[data-cell]").forEach(button=>button.addEventListener
 filter.addEventListener("change",()=>{
   if (filter.value==="plant" && cell!=="plant") setCell("plant");
   else if (filter.value==="animal" && cell!=="animal") setCell("animal");
-  else refreshHighlights();
+  const focus = Object.keys(cellPositions[cell]).find(matches);
+  if (!matches(selected) && focus) selected=focus;
+  showSelection();
 });
 byId("quiz-next").addEventListener("click",()=>{
   questionIndex=(questionIndex+1)%questions.length;
   showQuestion();
   byId("quiz-options").querySelector("button")?.focus();
 });
+byId("tilt").addEventListener("input",refreshHighlights);
 setCell(cell);
 showQuestion();
 showMyths();
