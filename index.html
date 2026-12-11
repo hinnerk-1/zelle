@@ -22,32 +22,32 @@
 <body>
 <main>
   <header class="kopf wrap">
-    <p class="kicker">Biologie · Zellaufbau</p>
-    <h1>Die Zelle</h1>
-    <p class="lead">Eine halbe Zelle, aufgeschnitten wie ein Präparat unter dem Mikroskop. Tippe auf einen Bestandteil und vergleiche Pflanzen- und Tierzelle.</p>
+    <div>
+      <p class="kicker">Biologie · Zellaufbau</p>
+      <h1>Die Zelle</h1>
+    </div>
+    <p class="lead">Eine halbe Zelle, aufgeschnitten wie ein Präparat. Tippe auf einen Bestandteil.</p>
   </header>
 
   <section class="held wrap" aria-label="Räumliches Zellmodell">
-    <div class="buehne">
-      <div class="modell" id="modell">
-        <p class="kein3d" id="kein3d" hidden>Das räumliche Modell braucht WebGL. Wähle die Bestandteile unten über ihre Namen.</p>
-      </div>
-      <div class="steuerung">
-        <div class="seg" role="group" aria-label="Zellart">
-          <button type="button" data-art="plant" aria-pressed="true">Pflanzenzelle</button>
-          <button type="button" data-art="animal" aria-pressed="false">Tierzelle</button>
-        </div>
-        <label class="auswahl"><span>Hervorheben</span><select id="filter"></select></label>
-        <div class="zoom" role="group" aria-label="Ansicht">
-          <button type="button" id="zoom-rein" aria-label="Vergrößern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
-          <button type="button" id="zoom-raus" aria-label="Verkleinern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
-          <button type="button" id="ansicht" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8a6 6 0 1 1 0 4M5 3v5h5"/></svg></button>
-        </div>
-      </div>
-      <div class="teile" id="teile" role="group" aria-label="Bestandteile nach Namen wählen"></div>
+    <div class="modell" id="modell">
+      <svg class="fuehrung" id="fuehrung" aria-hidden="true"><line id="f-linie"/><circle id="f-punkt" r="4"/></svg>
+      <p class="etikett" id="etikett" hidden></p>
+      <p class="kein3d" id="kein3d" hidden>Das räumliche Modell braucht WebGL. Wähle die Bestandteile rechts über ihre Namen.</p>
     </div>
 
     <aside class="tafel" id="tafel">
+      <div class="steuerung">
+        <div class="seg" role="group" aria-label="Zellart">
+          <button type="button" data-art="plant" aria-pressed="true" aria-label="Pflanzenzelle">Pflanze</button>
+          <button type="button" data-art="animal" aria-pressed="false" aria-label="Tierzelle">Tier</button>
+        </div>
+        <label class="auswahl"><span class="sr">Hervorheben</span><select id="filter"></select></label>
+      </div>
+      <details class="liste" id="liste" open>
+        <summary>Bestandteile <span id="liste-zahl"></span></summary>
+        <div class="teile" id="teile" role="group" aria-label="Bestandteile nach Namen wählen"></div>
+      </details>
       <div class="aufgabe" id="aufgabe" hidden>
         <p class="kicker">Aufgabe <span id="a-stand"></span></p>
         <p class="a-frage" id="a-frage"></p>
@@ -55,14 +55,12 @@
         <div class="a-knoepfe"><button type="button" id="a-weiter" hidden>Nächste Aufgabe</button><button type="button" id="a-ende" class="leise">Beenden</button></div>
       </div>
       <div class="anleitung" id="anleitung">
-        <p class="kicker">So geht’s</p>
         <h2>Was steckt in einer Zelle?</h2>
         <ol>
-          <li><strong>Antippen:</strong> Wähle einen Bestandteil direkt in der Zelle.</li>
-          <li><strong>Drehen:</strong> Ziehe zur Seite. Mit + und − oder zwei Fingern zoomst du.</li>
-          <li><strong>Vergleichen:</strong> Schalte zwischen Pflanzen- und Tierzelle um. Achte darauf, was hinzukommt und was verschwindet.</li>
+          <li><strong>Antippen:</strong> Wähle einen Bestandteil direkt in der Zelle oder in der Liste.</li>
+          <li><strong>Drehen:</strong> Ziehe die Zelle zur Seite.</li>
+          <li><strong>Vergleichen:</strong> Schalte zwischen Pflanze und Tier um. Was kommt hinzu, was verschwindet?</li>
         </ol>
-        <p class="hinweis">Die Zelle ist waagerecht aufgeschnitten. Du blickst von oben auf die untere Hälfte.</p>
       </div>
       <article class="detail" id="detail" hidden aria-live="polite">
         <p class="kicker" id="d-gruppe"></p>

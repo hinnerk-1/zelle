@@ -14,7 +14,11 @@ let modell = null;
 // ---------- Modell ----------
 try {
   const { baueModell } = await import("./modell.js");
-  modell = baueModell($("modell"), { onPick: (id) => waehle(id, true) });
+  modell = baueModell($("modell"), {
+    onPick: (id) => waehle(id, true),
+    namen: Object.fromEntries(Object.entries(teile).map(([k, t]) => [k, t.name])),
+    etikett: $("etikett"), fuehrung: $("fuehrung")
+  });
 } catch (e) {
   console.error(e);
 }
@@ -54,16 +58,15 @@ function baueTeileliste() {
     b.addEventListener("click", () => waehle(id, false));
     box.append(b);
   }
+  $("liste-zahl").textContent = `(${reihenfolge[art].length})`;
 }
 
 // ---------- Auswahl ----------
 function waehle(id, ausModell) {
   if (aufgabe.aktiv) { pruefeFinden(id); }
   auswahl = id;
+  $("liste").open = false;
   aktualisiere();
-  if (ausModell && schmal.matches && !aufgabe.aktiv) {
-    $("detail").scrollIntoView({ behavior: scrollArt(), block: "start" });
-  }
 }
 
 const gruppenText = { both: "In Tier- und Pflanzenzelle", plant: "Nur in der Pflanzenzelle", animal: "Nur in der Tierzelle" };
@@ -76,7 +79,7 @@ function aktualisiere() {
     b.classList.toggle("gedaempft", !!set && !set.has(b.dataset.teil));
   });
   const t = auswahl && teile[auswahl];
-  $("anleitung").hidden = !!t;
+  $("anleitung").hidden = !!t || aufgabe.aktiv;
   $("detail").hidden = !t;
   if (!t) return;
   $("d-gruppe").textContent = gruppenText[t.group];
@@ -87,10 +90,6 @@ function aktualisiere() {
   $("d-grenze").textContent = t.limit;
 }
 
-// ---------- Ansicht ----------
-$("zoom-rein").addEventListener("click", () => modell?.zoom(0.82));
-$("zoom-raus").addEventListener("click", () => modell?.zoom(1.2));
-$("ansicht").addEventListener("click", () => modell?.zuruecksetzen());
 
 // ---------- Übung: Bestandteil finden (im Modell) ----------
 const aufgabe = { aktiv: false, i: 0, geloest: false, versuche: 0 };

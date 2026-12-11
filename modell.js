@@ -55,7 +55,7 @@ const LAGE = {
   l4: { animal: [-1.85, -0.09, 0.3, 0, 1], plant: [-1.85, -0.09, 0.3, 0, 0] }
 };
 
-export function baueModell(host, { onPick, onReady }) {
+export function baueModell(host, { onPick, onReady, namen = {}, etikett, fuehrung }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -95,8 +95,8 @@ export function baueModell(host, { onPick, onReady }) {
   controls.minAzimuthAngle = -0.75;
   controls.maxAzimuthAngle = 0.75;
   controls.rotateSpeed = 0.6;
-  controls.zoomSpeed = 0.7;
-  controls.enableZoom = true;
+  controls.enableZoom = false;
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: null };
 
   const schnitt = new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT);
   const clip = [schnitt];
@@ -414,13 +414,14 @@ export function baueModell(host, { onPick, onReady }) {
   const riboErMatrizen = [];
 
   // ---------- Zustand ----------
-  let art = "plant", t = 1, tZiel = 1;
+  let art = "plant", t = 1, tZiel = 1, formJetzt = FORM.plant;
   let ausgewaehlt = null, filterSet = null, uebung = false;
 
   function lageAnwenden() {
     const tt = glatt(t);
     const f = {};
     for (const k of Object.keys(FORM.animal)) f[k] = lerp(FORM.animal[k], FORM.plant[k], tt);
+    formJetzt = f;
     setzeForm(f, tt);
     for (const [k, g] of Object.entries(gruppen)) {
       if (!LAGE[k]) continue;
@@ -502,7 +503,7 @@ export function baueModell(host, { onPick, onReady }) {
   groesse();
   startansicht();
 
-  // Am Handy: ein Finger waagerecht dreht, senkrecht rollt die Seite, zwei Finger zoomen
+  // Am Handy: ein Finger waagerecht dreht, senkrecht rollt die Seite
   if (matchMedia("(pointer: coarse)").matches) renderer.domElement.style.touchAction = "pan-y";
 
   // ---------- Antippen ----------
@@ -518,24 +519,85 @@ export function baueModell(host, { onPick, onReady }) {
     });
     if (!hits.length) return null;
     const huellen = new Set(["membrane", "wall", "plasma"]);
-    const innen = hits.find((h) => !huellen.has(h.object.userData.teil));
-    return (innen || hits[0]).object.userData.teil;
+    const h = hits.find((x) => !huellen.has(x.object.userData.teil)) || hits[0];
+    // Anker an der Schnittebene, damit die Linie auf die sichtbare Schnittfläche zeigt
+    const p = h.point.clone(); p.y = Math.min(p.y, CUT);
+    return { teil: h.object.userData.teil, anker: { objekt: h.object, punkt: h.object.worldToLocal(p) } };
   }
+
+  // ---------- Etikett mit Führungslinie ----------
+  const winkelVorn = 2.2;
+  function randPunkt(s) {
+    const dx = Math.cos(winkelVorn), dz = Math.sin(winkelVorn);
+    const r = radius(dx, 0, dz, formJetzt) * s;
+    return new THREE.Vector3(dx * r, CUT, dz * r);
+  }
+  function standardAnker(teil) {
+    if (teil === "membrane") return { welt: () => randPunkt(0.986) };
+    if (teil === "wall") return { welt: () => randPunkt(1.045) };
+    if (teil === "plasma") return { welt: () => new THREE.Vector3(-0.2, CUT, 0.75) };
+    if (teil === "ribosomes") {
+      const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), ziel = new THREE.Vector3(0.7, CUT, -0.75);
+      let best = 0, d = Infinity;
+      for (let i = 0; i < RIBO; i++) {
+        ribosomen.getMatrixAt(i, m4); p.setFromMatrixPosition(m4);
+        const e = m4.elements[0] > 0.5 ? p.distanceTo(ziel) + Math.abs(p.y - CUT) * 2 : Infinity;
+        if (e < d) { d = e; best = i; }
+      }
+      ribosomen.getMatrixAt(best, m4);
+      return { objekt: ribosomen, punkt: new THREE.Vector3().setFromMatrixPosition(m4) };
+    }
+    const g = Object.values(gruppen).find((x) => x.userData.teil === teil && x.visible && x.scale.x > 0.5);
+    if (!g) return null;
+    const yl = (CUT - g.position.y) / g.scale.y;
+    if (teil === "er") return { objekt: g, punkt: new THREE.Vector3(-0.21, yl, 0.89) };
+    if (teil === "golgi") return { objekt: g, punkt: new THREE.Vector3(0.4, yl, 0) };
+    return { objekt: g, punkt: new THREE.Vector3(0, yl, 0) };
+  }
+  let anker = null, vorschau = null, letzterTreffer = null;
+  const ankerWelt = (a) => (a.welt ? a.welt() : a.objekt.localToWorld(a.punkt.clone()));
+  const linie = fuehrung?.querySelector("line"), punkt = fuehrung?.querySelector("circle");
+  function etikettZeichnen() {
+    if (!etikett) return;
+    const aktiv = vorschau || (ausgewaehlt && anker ? { teil: ausgewaehlt, anker } : null);
+    if (!aktiv || !aktiv.anker) { etikett.hidden = true; fuehrung.style.display = "none"; return; }
+    const v = ankerWelt(aktiv.anker).project(camera);
+    const W = host.clientWidth, H = host.clientHeight;
+    const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+    if (etikett.textContent !== namen[aktiv.teil]) etikett.textContent = namen[aktiv.teil];
+    etikett.hidden = false;
+    etikett.classList.toggle("vorschau", !!vorschau && vorschau.teil !== ausgewaehlt);
+    // Etikett in den freien Rand oben oder unten, waagerecht nahe am Bestandteil
+    const ew = etikett.offsetWidth, eh = etikett.offsetHeight, rand = 16;
+    const oben = y < H * 0.55;
+    const ex = Math.min(W - rand - ew, Math.max(rand, x - ew / 2));
+    const ey = oben ? rand : H - rand - eh;
+    etikett.style.transform = `translate(${Math.round(ex)}px, ${Math.round(ey)}px)`;
+    fuehrung.style.display = "block";
+    const lx = Math.min(ex + ew - 12, Math.max(ex + 12, x)), ly = oben ? ey + eh : ey;
+    linie.setAttribute("x1", lx); linie.setAttribute("y1", ly);
+    linie.setAttribute("x2", x); linie.setAttribute("y2", y);
+    punkt.setAttribute("cx", x); punkt.setAttribute("cy", y);
+  }
+
   let start = null;
   renderer.domElement.addEventListener("pointerdown", (e) => { start = [e.clientX, e.clientY]; });
   renderer.domElement.addEventListener("pointerup", (e) => {
     if (!start) return;
     const weg = Math.hypot(e.clientX - start[0], e.clientY - start[1]); start = null;
     if (weg > 8) return;
-    const teil = treffer(e);
-    if (teil) onPick(teil);
+    const tr = treffer(e);
+    if (tr) { letzterTreffer = tr; onPick(tr.teil); }
   });
   let letzteBewegung = 0;
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || e.buttons) return;
     const jetzt = performance.now(); if (jetzt - letzteBewegung < 60) return; letzteBewegung = jetzt;
-    renderer.domElement.style.cursor = treffer(e) ? "pointer" : "grab";
+    const tr = treffer(e);
+    vorschau = tr && tr.teil !== ausgewaehlt ? tr : null;
+    renderer.domElement.style.cursor = tr ? "pointer" : "grab";
   });
+  renderer.domElement.addEventListener("pointerleave", () => { vorschau = null; });
 
   // ---------- Schleife ----------
   let sichtbar = true, letzte = performance.now();
@@ -549,24 +611,26 @@ export function baueModell(host, { onPick, onReady }) {
       t = reduziert.matches ? tZiel : (tZiel > t ? Math.min(tZiel, t + dt / 1100) : Math.max(tZiel, t - dt / 1100));
       lageAnwenden();
       groesse();
+      if (ausgewaehlt && !(anker && anker.welt)) anker = standardAnker(ausgewaehlt);
     }
     controls.update();
     farbenAnwenden(jetzt);
     renderer.render(scene, camera);
+    etikettZeichnen();
   }
   requestAnimationFrame(schleife);
   onReady?.();
 
   return {
     setArt(neu) { art = neu; tZiel = neu === "plant" ? 1 : 0; },
-    setAuswahl(id) { ausgewaehlt = id; },
-    setFilter(set) { filterSet = set; },
-    zoom(f) {
-      const v = camera.position.clone().sub(controls.target);
-      v.setLength(THREE.MathUtils.clamp(v.length() * f, controls.minDistance, controls.maxDistance));
-      camera.position.copy(controls.target).add(v);
+    setAuswahl(id) {
+      if (id !== ausgewaehlt || (letzterTreffer && letzterTreffer.teil === id)) {
+        anker = id ? (letzterTreffer && letzterTreffer.teil === id ? letzterTreffer.anker : standardAnker(id)) : null;
+      }
+      letzterTreffer = null; vorschau = null;
+      ausgewaehlt = id;
     },
-    zuruecksetzen() { startansicht(); },
+    setFilter(set) { filterSet = set; },
     get art() { return art; }
   };
 }

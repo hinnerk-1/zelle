@@ -70,15 +70,20 @@ select {
 .seg button:last-child { border-radius: 0 12px 12px 0; border-left: 0; }
 
 /* ---------- Kopf ---------- */
-.kopf { padding: 48px 0 24px; }
-.kopf h1 { margin-bottom: 8px; }
-.lead { margin: 0; max-width: 60ch; color: var(--leise); font-size: 1.0625rem; }
+.kopf { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 24px 0 16px; }
+.kopf h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+.kopf .kicker { margin-bottom: 4px; }
+.lead { margin: 0; max-width: 44ch; color: var(--leise); text-align: right; hyphens: manual; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- Held: Modell + Tafel ---------- */
-.held { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
-.buehne { display: grid; gap: 16px; min-width: 0; }
+/* ---------- Held: genau ein Bildschirm ---------- */
+:root { --kopf: 112px; }
+.held {
+  display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 24px;
+  height: max(560px, calc(100svh - var(--kopf) - 24px));
+}
 .modell {
-  position: relative; height: clamp(440px, calc(100svh - 248px), 720px); border-radius: 24px; overflow: hidden;
+  position: relative; min-height: 0; border-radius: 24px; overflow: hidden;
   background:
     radial-gradient(ellipse 60% 55% at 50% 48%, #fffefc 0%, rgba(255, 254, 252, .6) 45%, rgba(255, 254, 252, 0) 75%),
     radial-gradient(ellipse at 50% 50%, #f8eef1 0%, #efdfe6 70%, #e6d2dc 100%);
@@ -96,45 +101,63 @@ select {
 .modell canvas { position: relative; display: block; width: 100%; height: 100%; cursor: grab; }
 .kein3d { position: absolute; inset: auto 24px 24px; margin: 0; padding: 16px; border-radius: 12px; background: var(--papier); }
 
-.steuerung { display: grid; grid-template-columns: 280px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
-.auswahl { display: flex; align-items: center; gap: 12px; min-width: 0; font-weight: 600; font-size: .875rem; color: var(--leise); }
-.auswahl select { flex: 1; min-width: 0; max-width: 280px; }
-.zoom { display: grid; grid-template-columns: repeat(3, 44px); gap: 8px; }
-.zoom button { padding: 0; display: grid; place-items: center; }
-.zoom svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Namensetikett im Zellfeld */
+.etikett {
+  position: absolute; left: 0; top: 0; z-index: 2; margin: 0; padding: 0 16px; height: 36px;
+  display: flex; align-items: center; white-space: nowrap; pointer-events: none;
+  border-radius: 18px; background: rgba(255, 252, 251, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 1px rgba(42, 34, 54, .16), 0 8px 16px -8px rgba(90, 40, 70, .4);
+  font: 600 .9375rem/1 var(--sans); color: var(--tinte);
+}
+.etikett.vorschau { background: rgba(255, 252, 251, .7); color: var(--leise); font-weight: 500; }
+.fuehrung { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; display: none; overflow: visible; }
+.fuehrung line { stroke: rgba(42, 34, 54, .55); stroke-width: 1.25; }
+.fuehrung circle { fill: #fff; stroke: var(--tinte); stroke-width: 2; }
 
-.teile { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
-.teile button { text-align: left; font-weight: 500; font-size: .875rem; }
-.teile button.gedaempft { opacity: .45; }
-
+/* Seitenfeld */
 .tafel {
-  position: sticky; top: 16px; display: grid; gap: 16px; padding: 24px; border-radius: 24px;
-  max-height: calc(100svh - 32px); overflow: auto;
+  display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow: auto; padding: 16px; border-radius: 24px;
   background: var(--glas); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 1px var(--linie), 0 24px 48px -32px rgba(90, 40, 70, .45);
 }
-.tafel h2 { font-size: 1.75rem; }
-.anleitung ol { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
-.anleitung li { position: relative; padding-left: 40px; counter-increment: s; }
+.steuerung { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; flex: none; }
+.auswahl { display: block; min-width: 0; }
+.auswahl select { width: 100%; }
+.liste { flex: none; border-radius: 12px; }
+.liste summary {
+  min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--linie-stark); background: var(--glas); font-weight: 600; font-size: .9375rem; list-style: none;
+}
+.liste summary::-webkit-details-marker { display: none; }
+.liste summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border: solid var(--tinte); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.liste[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.liste summary span { color: var(--leise); font-weight: 500; }
+.teile { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.teile button { text-align: left; font-weight: 500; font-size: .875rem; padding: 0 12px; }
+.teile button.gedaempft { opacity: .45; }
+
+.tafel h2 { font-size: 1.625rem; }
+.anleitung ol { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
+.anleitung li { position: relative; padding-left: 40px; counter-increment: s; font-size: .9375rem; }
 .anleitung li::before {
   content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
   display: grid; place-items: center; background: var(--eosin-hell); color: var(--eosin); font: 600 .875rem/1 var(--mono);
 }
-.hinweis { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--linie); color: var(--leise); font-size: .875rem; }
-.detail { display: grid; gap: 16px; }
+.detail { display: grid; gap: 12px; }
 .detail .kicker { margin: 0; }
-.detail h2 { margin-top: -8px; }
-.d-rolle { margin: 0; }
+.detail h2 { margin-top: -4px; }
+.d-rolle { margin: 0; font-size: .9375rem; }
 .szene { margin: 0; border-radius: 16px; overflow: hidden; background: var(--papier); box-shadow: inset 0 0 0 1px var(--linie); }
 .szene-bild svg { display: block; width: 100%; height: auto; }
-.szene figcaption { padding: 12px 16px 16px; font-size: .9375rem; }
-.grenze { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--methylen-hell); font-size: .875rem; }
+.szene figcaption { padding: 8px 12px 12px; font-size: .875rem; }
+.grenze { margin: 0; padding: 12px; border-radius: 12px; background: var(--methylen-hell); font-size: .875rem; }
 .grenze strong { display: block; margin-bottom: 4px; color: var(--methylen); font: 500 .75rem/1.33 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
-.aufgabe { display: grid; gap: 8px; padding: 16px; border-radius: 16px; background: var(--papier); box-shadow: inset 0 0 0 2px var(--methylen); }
+.aufgabe { display: grid; gap: 8px; padding: 16px; border-radius: 16px; background: var(--papier); box-shadow: inset 0 0 0 2px var(--methylen); flex: none; }
 .aufgabe .kicker { margin: 0; color: var(--methylen); }
-.a-frage { margin: 0; font-weight: 600; font-size: 1.0625rem; }
-.a-rueck { margin: 0; min-height: 1.5em; font-size: .9375rem; }
+.a-frage { margin: 0; font-weight: 600; }
+.a-rueck { margin: 0; font-size: .9375rem; }
+.a-rueck:empty { display: none; }
 .richtig { color: var(--gruen); }
 .falsch { color: var(--rot); }
 .a-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -191,33 +214,42 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 
 /* ---------- Tablet hoch und Handy ---------- */
 @media (max-width: 1100px) {
-  .held { grid-template-columns: minmax(0, 1fr) 320px; }
-  .steuerung { grid-template-columns: 1fr auto; }
-  .steuerung .seg { grid-column: 1 / -1; }
+  .held { grid-template-columns: minmax(0, 1fr) 336px; }
   .steine { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .held { grid-template-columns: 1fr; gap: 16px; }
-  .buehne { display: contents; }
-  .modell { order: 1; height: min(72vw, 560px); }
-  .steuerung { order: 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
-  .steuerung .seg { grid-column: auto; }
-  .tafel { order: 3; }
-  .teile { order: 4; }
-  .tafel { position: static; max-height: none; overflow: visible; }
+  /* Zellfeld oben, darunter Steuerung, Detail, Liste – alles ohne Scrollen erreichbar */
+  .held { grid-template-columns: 1fr; height: auto; gap: 16px; }
+  .modell { height: 46svh; min-height: 280px; }
+  .tafel { overflow: visible; padding: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; gap: 16px; }
+  .steuerung { order: 1; }
+  .aufgabe { order: 2; }
+  .anleitung { order: 3; }
+  .detail { order: 3; }
+  .liste { order: 4; }
+  .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: 16px; align-items: start; }
+  .detail > :not(.szene) { grid-column: 1; }
+  .detail .szene { grid-column: 2; grid-row: 1 / span 4; }
+  .teile { grid-template-columns: repeat(3, 1fr); }
   .abschnitt-kopf { flex-direction: column; align-items: stretch; }
   .versuch .seg { width: 100%; }
+  .lead { text-align: left; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 32px); }
-  .kopf { padding: 32px 0 16px; }
-  .modell { height: 78vw; border-radius: 16px; }
-  .steuerung { grid-template-columns: minmax(0, 1fr) auto; }
-  .steuerung .seg { grid-column: 1 / -1; }
-  .auswahl > span { display: none; }
-  .auswahl select { max-width: none; }
+  .kopf { padding: 16px 0 12px; }
+  .kopf .lead { display: none; }
+  .kopf h1 { font-size: 1.75rem; }
+  .modell { height: 36svh; min-height: 260px; border-radius: 16px; }
+  .detail { grid-template-columns: 1fr; grid-template-rows: none; gap: 8px; }
+  .detail .szene { grid-column: 1; grid-row: auto; }
+  .detail h2 { font-size: 1.375rem; margin-top: 0; }
+  .detail .kicker { display: none; }
+  .detail h2 { order: 1; }
+  .detail .szene { order: 2; }
+  .detail .d-rolle { order: 3; }
+  .detail .grenze { order: 4; }
   .teile { grid-template-columns: 1fr 1fr; }
-  .tafel { padding: 16px; border-radius: 16px; }
   .schritte, .steine { grid-template-columns: 1fr; }
   .versuch, .ueben { padding: 16px; border-radius: 16px; }
   .player { grid-template-columns: 1fr 1fr; }
