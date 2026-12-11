@@ -104,6 +104,7 @@ function zeigeFinden() {
   auswahl = null; filterWert = "all"; sel.value = "all";
   if (art !== f.cell) setzeArt(f.cell); else aktualisiere();
   $("aufgabe").hidden = false;
+  $("tafel").classList.add("uebt");
   $("a-stand").textContent = `${(aufgabe.i % findeReihe.length) + 1} von ${findeReihe.length}`;
   $("a-frage").textContent = f.prompt + (f.cell === "plant" ? " (Pflanzenzelle)" : " (Tierzelle)");
   $("a-rueck").textContent = "";
@@ -139,6 +140,7 @@ const artikel = (id) => ({ membrane: "die Zellmembran", wall: "die Zellwand", pl
 function beendeFinden() {
   aufgabe.aktiv = false;
   $("aufgabe").hidden = true;
+  $("tafel").classList.remove("uebt");
   document.querySelectorAll("[data-uebung]").forEach((b) => b.setAttribute("aria-pressed", "false"));
   $("ue-frage").textContent = "Wähle eine Übung.";
 }
@@ -175,7 +177,7 @@ document.querySelectorAll("[data-uebung]").forEach((b) => b.addEventListener("cl
     zeigeFinden();
     document.querySelector(".held").scrollIntoView({ behavior: scrollArt(), block: "start" });
   } else {
-    if (aufgabe.aktiv) { aufgabe.aktiv = false; $("aufgabe").hidden = true; }
+    if (aufgabe.aktiv) { aufgabe.aktiv = false; $("aufgabe").hidden = true; $("tafel").classList.remove("uebt"); aktualisiere(); }
     zeigeArt();
   }
 }));

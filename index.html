@@ -49,10 +49,10 @@
         <div class="teile" id="teile" role="group" aria-label="Bestandteile nach Namen wählen"></div>
       </details>
       <div class="aufgabe" id="aufgabe" hidden>
-        <p class="kicker">Aufgabe <span id="a-stand"></span></p>
+        <div class="a-kopf"><p class="kicker">Aufgabe <span id="a-stand"></span></p><button type="button" id="a-ende" class="leise">Beenden</button></div>
         <p class="a-frage" id="a-frage"></p>
         <p class="a-rueck" id="a-rueck" role="status"></p>
-        <div class="a-knoepfe"><button type="button" id="a-weiter" hidden>Nächste Aufgabe</button><button type="button" id="a-ende" class="leise">Beenden</button></div>
+        <button type="button" id="a-weiter" hidden>Nächste Aufgabe</button>
       </div>
       <div class="anleitung" id="anleitung">
         <h2>Was steckt in einer Zelle?</h2>
@@ -104,24 +104,24 @@
   </section>
 
   <section class="versuch wrap" id="versuch" aria-labelledby="frage">
-    <div class="abschnitt-kopf">
-      <div>
-        <p class="kicker">Versuch</p>
-        <h2 id="frage">Was macht eine Blattzelle bei Nacht?</h2>
-        <p>Schalte das Licht aus. Was passiert mit der Fotosynthese und mit der Zellatmung?</p>
-      </div>
+    <div class="v-text">
+      <p class="kicker">Versuch</p>
+      <h2 id="frage">Was macht eine Blattzelle bei Nacht?</h2>
+      <p>Schalte das Licht aus. Was passiert mit der Fotosynthese und mit der Zellatmung?</p>
+    </div>
+    <canvas id="experiment" width="1440" height="900" role="img"></canvas>
+    <div class="v-steuerung">
       <div class="seg" role="group" aria-label="Beleuchtung"><button type="button" data-mode="0" aria-pressed="true">Licht an</button><button type="button" data-mode="1" aria-pressed="false">Licht aus</button></div>
-    </div>
-    <canvas id="experiment" width="1440" height="440" role="img"></canvas>
-    <div class="player">
-      <button type="button" id="play">Abspielen</button>
       <input type="range" min="0" max="1000" value="0" id="time" aria-label="Zeit im Versuch">
-      <button type="button" id="reset">Zurücksetzen</button>
+      <div class="player">
+        <button type="button" id="play">Abspielen</button>
+        <button type="button" id="reset">Zurücksetzen</button>
+      </div>
+      <p id="observation" class="beobachtung" role="status"></p>
+      <details class="erklaerung"><summary>Wie lässt sich das erklären?</summary>
+        <p>Chloroplasten nutzen Licht, um aus Wasser und Kohlenstoffdioxid Zucker aufzubauen. Dabei wird Sauerstoff frei. Bei der Zellatmung wird Zucker mithilfe von Sauerstoff abgebaut, die Zelle gewinnt dabei ATP. Das gelingt auch im Dunkeln, solange Zucker und Sauerstoff da sind.</p>
+      </details>
     </div>
-    <p id="observation" class="beobachtung" role="status"></p>
-    <details class="erklaerung"><summary>Wie lässt sich das erklären?</summary>
-      <p>Chloroplasten nutzen Licht, um aus Wasser und Kohlenstoffdioxid Zucker aufzubauen. Dabei wird Sauerstoff frei. Bei der Zellatmung wird Zucker mithilfe von Sauerstoff abgebaut, die Zelle gewinnt dabei ATP. Das gelingt auch im Dunkeln, solange Zucker und Sauerstoff da sind.</p>
-    </details>
   </section>
 
   <section class="ueben wrap" id="uebung" aria-labelledby="ueben-titel">

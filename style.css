@@ -160,9 +160,10 @@ select {
 .a-rueck:empty { display: none; }
 .richtig { color: var(--gruen); }
 .falsch { color: var(--rot); }
-.a-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.a-knoepfe #a-weiter { grid-column: 1; }
-.a-knoepfe #a-ende { grid-column: 2; }
+.a-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px -8px -4px 0; }
+.a-kopf button { min-height: 44px; padding: 0 12px; border-color: transparent; font-weight: 500; color: var(--leise); }
+/* Während einer Übung: nur Aufgabe, Rückmeldung, Name und Szene */
+.tafel.uebt .liste, .tafel.uebt .d-rolle, .tafel.uebt .grenze, .tafel.uebt .detail .kicker { display: none; }
 
 /* ---------- Abschnitte ---------- */
 main > section:not(.held) { margin-top: 48px; }
@@ -180,13 +181,19 @@ main > section:not(.held) { margin-top: 48px; }
 .schritte strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
 
 .versuch, .ueben { padding: 32px; border-radius: 24px; background: var(--glas); box-shadow: inset 0 0 0 1px var(--linie); }
-.versuch .seg { width: 240px; flex: none; }
-#experiment { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 440; border-radius: 16px; }
-.player { display: grid; grid-template-columns: 136px minmax(0, 1fr) 136px; gap: 16px; align-items: center; margin-top: 16px; }
+.versuch {
+  display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-areas: "bild text" "bild steuer";
+  grid-template-rows: auto 1fr; column-gap: 32px; row-gap: 24px; align-items: start;
+}
+.v-text { grid-area: text; }
+.v-text p:not(.kicker) { margin: 8px 0 0; color: var(--leise); }
+#experiment { grid-area: bild; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--linie); }
+.v-steuerung { grid-area: steuer; display: grid; gap: 12px; }
+.player { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .player button:first-child { background: var(--methylen); border-color: var(--methylen); color: #fff; }
 input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--methylen); }
-.beobachtung { margin: 16px 0 0; font-weight: 600; max-width: 72ch; }
-.erklaerung { margin-top: 16px; border-top: 1px solid var(--linie); }
+.beobachtung { margin: 4px 0 0; font-weight: 600; min-height: 4.5em; }
+.erklaerung { border-top: 1px solid var(--linie); }
 .erklaerung summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .erklaerung p { margin: 0 0 8px; max-width: 72ch; }
 
@@ -232,7 +239,12 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .detail .szene { grid-column: 2; grid-row: 1 / span 4; }
   .teile { grid-template-columns: repeat(3, 1fr); }
   .abschnitt-kopf { flex-direction: column; align-items: stretch; }
-  .versuch .seg { width: 100%; }
+  .versuch { grid-template-columns: 1fr; grid-template-areas: "text" "bild" "steuer"; row-gap: 16px; }
+  .v-steuerung { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+  .v-steuerung .seg, .v-steuerung input { grid-column: 1; }
+  .v-steuerung .player { grid-column: 1; }
+  .v-steuerung .beobachtung { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .v-steuerung .erklaerung { grid-column: 1 / -1; }
   .lead { text-align: left; }
 }
 @media (max-width: 640px) {
@@ -252,8 +264,11 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .teile { grid-template-columns: 1fr 1fr; }
   .schritte, .steine { grid-template-columns: 1fr; }
   .versuch, .ueben { padding: 16px; border-radius: 16px; }
-  .player { grid-template-columns: 1fr 1fr; }
-  .player input { grid-column: 1 / -1; grid-row: 1; }
+  #experiment { aspect-ratio: 4 / 3; }
+  .v-steuerung { grid-template-columns: 1fr; gap: 8px; }
+  .v-steuerung .beobachtung { grid-column: 1; grid-row: auto; min-height: 0; }
+  .tafel.uebt .szene { display: grid; grid-template-columns: 55% 1fr; align-items: center; }
+  .tafel.uebt .szene figcaption { padding: 8px 12px; }
   .ue-wahl { grid-template-columns: 1fr 1fr; }
   .punkte { grid-column: 1 / -1; text-align: left; line-height: 1.5; }
   .ue-feld { padding: 16px; }

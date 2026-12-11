@@ -537,7 +537,7 @@ export function baueModell(host, { onPick, onReady, namen = {}, etikett, fuehrun
     if (teil === "wall") return { welt: () => randPunkt(1.045) };
     if (teil === "plasma") return { welt: () => new THREE.Vector3(-0.2, CUT, 0.75) };
     if (teil === "ribosomes") {
-      const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), ziel = new THREE.Vector3(0.7, CUT, -0.75);
+      const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), ziel = art === "plant" ? new THREE.Vector3(0.05, CUT, 0.9) : new THREE.Vector3(1.75, CUT, 0.12);
       let best = 0, d = Infinity;
       for (let i = 0; i < RIBO; i++) {
         ribosomen.getMatrixAt(i, m4); p.setFromMatrixPosition(m4);
