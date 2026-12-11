@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erkunde Tier- und Pflanzenzellen als interaktive Karte für den NW-Unterricht.">
+  <meta name="theme-color" content="#f4f4eb">
+  <title>Die Zelle als Karte · NW-Modellbaukasten</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="karte.js" defer></script>
+  <script src="zelle.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#modell"><span aria-hidden="true"></span>NW-Modellbaukasten</a>
+    <nav aria-label="Abschnitte"><a href="#modell">Modell</a><a href="#uebung">Üben</a><a href="#stolpersteine">Stolpersteine</a></nav>
+  </header>
+  <main class="wrap">
+    <section id="modell" aria-labelledby="titel">
+      <div class="intro">
+        <p>Biologie · Sek I</p>
+        <h1 id="titel">Die Zelle als Karte</h1>
+        <p class="lead">Wechsle die Zellart und tippe einen Bestandteil an. Was haben Tier- und Pflanzenzellen gemeinsam?</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Zellart">
+          <button type="button" data-cell="plant" aria-pressed="true">Pflanzenzelle</button>
+          <button type="button" data-cell="animal" aria-pressed="false">Tierzelle</button>
+        </div>
+        <label class="filter">Hervorheben
+          <select id="filter">
+            <option value="all">Alle Bestandteile</option>
+            <option value="plant">Typisch Pflanze</option>
+            <option value="animal">Typisch Tier</option>
+            <option value="both">In beiden Modellen</option>
+            <option value="energy">Energie</option>
+            <option value="plan">Bauplan</option>
+            <option value="transport">Transport</option>
+          </select>
+        </label>
+      </div>
+      <div class="explorer">
+        <div class="map-panel">
+          <div class="map" id="map">
+            <canvas id="cell-canvas" width="900" height="550" aria-hidden="true"></canvas>
+            <div class="markers" id="markers" role="group" aria-label="Bestandteile in der Zellkarte"></div>
+          </div>
+          <div class="map-caption"><span id="map-title">Pflanzenzelle</span><span>Schematische Schnittansicht</span></div>
+        </div>
+        <aside class="detail" aria-labelledby="part-title">
+          <div class="detail-text" aria-live="polite">
+            <p class="part-type" id="part-type"></p>
+            <h2 id="part-title"></h2>
+            <p id="part-role"></p>
+          </div>
+          <figure class="analogy">
+            <canvas id="analogy-canvas" width="320" height="144" aria-hidden="true"></canvas>
+            <figcaption><strong id="analogy-title"></strong><span id="analogy-text"></span></figcaption>
+          </figure>
+          <p class="limit" id="analogy-limit"></p>
+        </aside>
+        <div class="part-area">
+          <div id="parts" class="parts" role="group" aria-label="Bestandteile nach Namen auswählen"></div>
+        </div>
+      </div>
+      <details class="scale">
+        <summary>Wie klein sind Zellen?</summary>
+        <p>Viele Tier- und Pflanzenzellen sind ungefähr 10–100 µm groß. Hier zeigen Balken drei Beispielgrößen auf derselben Skala. 1.000 µm entsprechen einem Millimeter.</p>
+        <ul class="measures">
+          <li><span>Beispielzelle <strong>30 µm</strong></span><i style="--width:15%"></i></li>
+          <li><span>Haardicke <strong>70 µm</strong></span><i style="--width:35%"></i></li>
+          <li><span>Feines Sandkorn <strong>200 µm</strong></span><i style="--width:100%"></i></li>
+        </ul>
+      </details>
+    </section>
+    <section class="learning" aria-labelledby="lernweg">
+      <h2 id="lernweg">Vom Rand zur Mitte</h2>
+      <ol class="steps">
+        <li><strong>Abgrenzen</strong><span>Finde die Zellmembran in beiden Modellen. Wo liegt bei der Pflanze die Zellwand?</span></li>
+        <li><strong>Vergleichen</strong><span>Hebe Energie hervor. Welche Bestandteile helfen beiden Zellen, Energie für ihre Aufgaben bereitzustellen?</span></li>
+        <li><strong>Erklären</strong><span>Wähle einen Bestandteil und beschreibe seine Aufgabe in einem eigenen Satz.</span></li>
+      </ol>
+    </section>
+    <section class="learning practice" id="uebung" aria-labelledby="quiz-title">
+      <div class="quiz">
+        <h2 id="quiz-title">Üben</h2>
+        <p id="quiz-prompt"></p>
+        <div id="quiz-options" class="quiz-options" role="group" aria-label="Antwort auswählen"></div>
+        <div class="quiz-bottom"><p id="quiz-feedback" role="status"></p><button id="quiz-next" type="button" hidden>Weiter</button></div>
+      </div>
+    </section>
+    <section class="learning" id="stolpersteine" aria-labelledby="myth-title">
+      <h2 id="myth-title">Stolpersteine <span>Stimmt das?</span></h2>
+      <div id="myths" class="myths"></div>
+    </section>
+  </main>
+  <footer class="wrap">Fachliche Grundlage <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">OpenStax Biology 2e</a></footer>
+</body>
+</html>
