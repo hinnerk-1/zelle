@@ -55,7 +55,7 @@ let alternate = modes[1].getAttribute("aria-pressed") === "true";
 
 function caption(text, x, y, color, size = 14) {
   pen.fillStyle = color;
-  pen.font = "600 " + size + "px system-ui";
+  pen.font = "600 " + size + "px Figtree, system-ui";
   pen.textAlign = "center";
   pen.fillText(text, x, y);
 }
@@ -98,7 +98,7 @@ refresh();
 
 function drawTrial(progress, width, height) {
   const dark = alternate;
-  const ink = dark ? "#f5f6ef" : "#213d35";
+  const ink = dark ? "#f5f6ef" : "#2a2236";
   const size = width < 500 ? 11 : 15;
   const radius = Math.min(width * .102, height * .19);
   const y = height * .47;
@@ -106,13 +106,13 @@ function drawTrial(progress, width, height) {
   const store = width * .50;
   const power = width * .84;
   const sky = pen.createLinearGradient(0, 0, width, height);
-  sky.addColorStop(0, dark ? "#1c2d48" : "#fcf2ce");
-  sky.addColorStop(1, dark ? "#234c49" : "#d0e7dc");
+  sky.addColorStop(0, dark ? "#232038" : "#fdf3e6");
+  sky.addColorStop(1, dark ? "#2c2d52" : "#f3dde6");
   pen.fillStyle = sky;
   pen.fillRect(0, 0, width, height);
   const lightY = height * .14;
   dot(source, lightY, 14, dark ? "#f6f7df" : "#efb340");
-  if (dark) dot(source + 6, lightY - 5, 12, "#1c2d48");
+  if (dark) dot(source + 6, lightY - 5, 12, "#232038");
   else {
     for (let i = 0; i < 4; i++) {
       const phase = (progress * 5 + i / 4) % 1;
@@ -134,11 +134,11 @@ function drawTrial(progress, width, height) {
   pen.scale(radius / 50, radius / 50);
   pen.beginPath();
   pen.ellipse(0, 0, 49, 31, 0, 0, Math.PI * 2);
-  pen.fillStyle = dark ? "#526d67" : "#87bb70";
+  pen.fillStyle = dark ? "#526d67" : "#6aa653";
   pen.fill();
   for (let i = -1; i <= 1; i++) {
     for (let row = -2; row <= 2; row++) {
-      pen.fillStyle = dark ? "#314b47" : "#306547";
+      pen.fillStyle = dark ? "#314b47" : "#2d6a32";
       pen.fillRect(i * 24 - 9, row * 6, 18, 4);
     }
   }
@@ -153,12 +153,12 @@ function drawTrial(progress, width, height) {
   pen.scale(radius / 50, radius / 50);
   pen.beginPath();
   pen.ellipse(0, 0, 49, 28, -.16, 0, Math.PI * 2);
-  pen.fillStyle = "#e89576";
+  pen.fillStyle = "#dc7a62";
   pen.fill();
   pen.beginPath();
   for (let x = -36; x < 36; x++) pen.lineTo(x, -x * .15 + 13 * Math.sin(x / 4));
   pen.lineWidth = 4;
-  pen.strokeStyle = "#883c42";
+  pen.strokeStyle = "#a03f3f";
   pen.stroke();
   pen.restore();
   const rise = (progress * 4) % 1;

@@ -12,14 +12,12 @@ Grundlage sind [Projektprompt](https://github.com/hinnerk-1/nw-lernseiten/blob/m
 
 ## Stand
 
-Statische Seite aus HTML, CSS und JavaScript. GitHub Pages veröffentlicht die Dateien aus dem Stamm von `main`. Die Lernseite ist unter <https://hinnerk-1.github.io/zelle/> erreichbar.
+Statische Seite ohne Build: `index.html`, `style.css`, `seite.js` (Bedienung, Übungen, Stolpersteine), `modell.js` (three.js 0.160 von jsdelivr), `daten.js` (Fachtexte), `szenen.js` (Alltagsszenen und Erklärbilder als SVG), `versuch.js` (Versuch „Licht aus“). GitHub Pages veröffentlicht `main`: <https://hinnerk-1.github.io/zelle/>.
+
+Umbau 11.12.2026 (Branch `claude/umbau`): Kein Website-Kopf mehr. Im Mittelpunkt steht ein räumliches, waagerecht aufgeschnittenes Zellmodell, das an ein gefärbtes Präparat erinnert (Eosin, Methylenblau, Hämatoxylin, Körnung, unscharfe Nachbarzellen). Gezeigt werden Membran mit Schnittkante, Zellwand, Kern mit Doppelhülle, Poren und Kernkörperchen, Mitochondrien mit Cristae, Chloroplasten mit Grana, Vakuole, raues und glattes ER, Golgi mit Bläschen, Ribosomen und Lysosomen. Beim Wechsel zwischen Tier- und Pflanzenzelle verformt sich die Hülle, Zellwand, Chloroplasten, Vakuole und Lysosomen fahren ein oder aus. Antippen im Modell öffnet die Tafel daneben (am Handy darunter) mit Aufgabe, gezeichneter Alltagsszene samt Schild und Grenze des Vergleichs. Dazu kommen Hervorheben, Zoom (+/−, zwei Finger) und begrenztes Drehen, Größenvergleich im gleichen Maßstab, Lernweg, Versuch, Üben („Bestandteil finden“ direkt im Modell, „Tier oder Pflanze?“) und Stolpersteine mit Erklärbild.
+
+Offen: Auf echten Geräten (iPad, iPhone) Bildrate und Gesten prüfen. Den Versuch „Licht aus“ gestalterisch an das Präparat anpassen; er ist bisher nur umgefärbt.
 
 ## Geprüft
 
-Bedienpfade in Chromium und in WebKit bei 390 px. Bildschirmfotos in WebKit bei 390 px, 820 × 1180 und 1180 × 820. Für die Weiterarbeit pro Assistent einen getrennten Worktree und einen Aufgabenbranch verwenden, siehe `AGENTS.md`.
-
-## Interaktiver Versuch
-
-Was macht eine Blattzelle bei Nacht? Schalte das Licht aus. Was passiert mit der Fotosynthese und der Zellatmung? Die Zeitleiste lässt sich anhalten oder direkt verschieben. Bei reduzierter Bewegung schaltet der Startknopf schrittweise weiter.
-
-Der kippbare Schnitt zeigt die Zellhülle und die räumlich gestaffelten Bestandteile als Relief.
+Bildschirmfotos in Chrome ohne Anzeige mit WebGL (SwiftShader): 390 × 844, 820 × 1180 und 1180 × 820, außerdem die ganze Seite bei 390 und 1180 px, Auswahl im Modell, Übung „Bestandteil finden“ mit falscher Antwort, Tier/Pflanze-Wechsel und aufgedeckte Stolpersteine. Die Seite meldete keine Fehler. Für die Weiterarbeit pro Assistent einen getrennten Worktree und einen Aufgabenbranch verwenden, siehe `AGENTS.md`.

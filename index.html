@@ -3,116 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Erkunde Tier- und Pflanzenzellen als interaktive Karte für den NW-Unterricht.">
-  <meta name="theme-color" content="#f4f4eb">
-  <title>Die Zelle als Karte · NW-Modellbaukasten</title>
+  <meta name="description" content="Eine Tier- und eine Pflanzenzelle als räumliches Modell zum Antippen – mit Alltagsvergleichen, Versuch, Übungen und Stolpersteinen.">
+  <meta name="theme-color" content="#f5ecef">
+  <title>Die Zelle · NW-Modellbaukasten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script src="karte.js" defer></script>
-  <script src="zelle.js" defer></script>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="seite.js"></script>
   <script src="versuch.js" defer></script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="#modell"><span aria-hidden="true"></span>NW-Modellbaukasten</a>
-    <nav aria-label="Abschnitte"><a href="#versuch">Versuch</a><a href="#uebung">Üben</a><a href="#stolpersteine">Stolpersteine</a></nav>
+<main>
+  <header class="kopf wrap">
+    <p class="kicker">Biologie · Zellaufbau</p>
+    <h1>Die Zelle</h1>
+    <p class="lead">Eine halbe Zelle, aufgeschnitten wie ein Präparat unter dem Mikroskop. Tippe auf einen Bestandteil und vergleiche Pflanzen- und Tierzelle.</p>
   </header>
-  <main class="wrap">
-    <section id="modell" aria-labelledby="titel">
-      <div class="intro">
-        <p>Biologie · Zellaufbau</p>
-        <h1 id="titel">Die Zelle als Karte</h1>
-        <p class="lead">Woher bekommt eine Zelle Energie? Tippe auf die Zahlen und vergleiche eine Blattzelle mit einer Tierzelle.</p>
-      </div>
-      <div class="toolbar">
-        <div class="seg" role="group" aria-label="Zellart">
-          <button type="button" data-cell="plant" aria-pressed="true">Pflanzenzelle</button>
-          <button type="button" data-cell="animal" aria-pressed="false">Tierzelle</button>
-        </div>
-        <label class="filter">Hervorheben
-          <select id="filter">
-            <option value="all">Alle Bestandteile</option>
-            <option value="plant">Typisch Pflanze</option>
-            <option value="animal">Typisch Tier</option>
-            <option value="both">In beiden Modellen</option>
-            <option value="energy">Energie</option>
-            <option value="plan">Bauplan</option>
-            <option value="transport">Transport</option>
-          </select>
-        </label>
-      </div>
-      <div class="explorer">
-        <div class="map-panel">
-          <div class="map" id="map">
-            <canvas id="cell-canvas" width="900" height="550" aria-hidden="true"></canvas>
-            <div class="markers" id="markers" role="group" aria-label="Bestandteile in der Zellkarte"></div>
-          </div>
-          <label class="tilt">Schnitt kippen<input type="range" min="0" max="48" value="31" id="tilt"><output id="angle" for="tilt">31°</output></label>
-          <div class="map-caption"><span id="map-title">Pflanzenzelle</span><span>Schematische Schnittansicht</span></div>
-        </div>
-        <aside class="detail" aria-labelledby="part-title">
-          <div class="detail-text" aria-live="polite">
-            <p class="part-type" id="part-type"></p>
-            <h2 id="part-title"></h2>
-            <p id="part-role"></p>
-          </div>
-          <figure class="analogy">
-            <canvas id="analogy-canvas" width="320" height="144" aria-hidden="true"></canvas>
-            <figcaption><strong id="analogy-title"></strong><span id="analogy-text"></span></figcaption>
-          </figure>
-          <p class="limit" id="analogy-limit"></p>
-        </aside>
-        <div class="part-area">
-          <div id="parts" class="parts" role="group" aria-label="Bestandteile nach Namen auswählen"></div>
-        </div>
-      </div>
 
-      <section class="lab" id="versuch" aria-labelledby="frage">
-        <div class="lab-head">
-          <div><h2 id="frage">Was macht eine Blattzelle bei Nacht?</h2><p>Schalte das Licht aus. Was passiert mit der Fotosynthese und der Zellatmung?</p></div>
-          <div class="seg" role="group" aria-label="Beleuchtung"><button data-mode="0" aria-pressed="true">Licht an</button><button data-mode="1" aria-pressed="false">Licht aus</button></div>
-        </div>
-        <canvas id="experiment" width="1440" height="440" role="img"></canvas>
-        <div class="player">
-          <button id="play">Abspielen</button>
-          <input type="range" min="0" max="1000" value="0" id="time" aria-label="Zeit im Versuch">
-          <button id="reset">Zurücksetzen</button>
-        </div>
-        <p id="observation" role="status"></p>
-        <details><summary>Wie lässt sich das erklären?</summary>
-          <p>Chloroplasten nutzen Licht, um aus Wasser und Kohlenstoffdioxid Zucker aufzubauen. Dabei wird Sauerstoff frei. Bei der Zellatmung wird Zucker mithilfe von Sauerstoff abgebaut. Die Zelle gewinnt dabei ATP, einen Energieträger. Das gelingt auch im Dunkeln, solange Zucker und Sauerstoff verfügbar sind. Der Versuch zeigt beide Vorgänge stark vereinfacht.</p>
-        </details>
-      </section>
-      <details class="scale">
-        <summary>Wie klein sind Zellen?</summary>
-        <p>Viele Tier- und Pflanzenzellen sind ungefähr 10–100 µm groß. Hier zeigen Balken drei Beispielgrößen auf derselben Skala. 1.000 µm entsprechen einem Millimeter.</p>
-        <ul class="measures">
-          <li><span>Beispielzelle <strong>30 µm</strong></span><i style="--width:15%"></i></li>
-          <li><span>Haardicke <strong>70 µm</strong></span><i style="--width:35%"></i></li>
-          <li><span>Feines Sandkorn <strong>200 µm</strong></span><i style="--width:100%"></i></li>
-        </ul>
-      </details>
-    </section>
-    <section class="learning" aria-labelledby="lernweg">
-      <h2 id="lernweg">Vom Rand zur Mitte</h2>
-      <ol class="steps">
-        <li><strong>Abgrenzen</strong><span>Finde die Zellmembran in beiden Modellen. Wo liegt bei der Pflanze die Zellwand?</span></li>
-        <li><strong>Vergleichen</strong><span>Wähle „Energie“ für beide Zellarten. Welche Bestandteile helfen beiden Zellen, Energie für ihre Aufgaben bereitzustellen?</span></li>
-        <li><strong>Erklären</strong><span>Wähle einen Bestandteil und beschreibe seine Aufgabe in einem eigenen Satz.</span></li>
-      </ol>
-    </section>
-    <section class="learning practice" id="uebung" aria-labelledby="quiz-title">
-      <div class="quiz">
-        <h2 id="quiz-title">Üben</h2>
-        <p id="quiz-prompt"></p>
-        <div id="quiz-options" class="quiz-options" role="group" aria-label="Antwort auswählen"></div>
-        <div class="quiz-bottom"><p id="quiz-feedback" role="status"></p><button id="quiz-next" type="button" hidden>Weiter</button></div>
+  <section class="held wrap" aria-label="Räumliches Zellmodell">
+    <div class="buehne">
+      <div class="modell" id="modell">
+        <p class="kein3d" id="kein3d" hidden>Das räumliche Modell braucht WebGL. Wähle die Bestandteile unten über ihre Namen.</p>
       </div>
-    </section>
-    <section class="learning" id="stolpersteine" aria-labelledby="myth-title">
-      <h2 id="myth-title">Stolpersteine <span>Stimmt das?</span></h2>
-      <div id="myths" class="myths"></div>
-    </section>
-  </main>
-  <footer class="wrap">Fachliche Grundlage <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">OpenStax Biology 2e</a></footer>
+      <div class="steuerung">
+        <div class="seg" role="group" aria-label="Zellart">
+          <button type="button" data-art="plant" aria-pressed="true">Pflanzenzelle</button>
+          <button type="button" data-art="animal" aria-pressed="false">Tierzelle</button>
+        </div>
+        <label class="auswahl"><span>Hervorheben</span><select id="filter"></select></label>
+        <div class="zoom" role="group" aria-label="Ansicht">
+          <button type="button" id="zoom-rein" aria-label="Vergrößern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
+          <button type="button" id="zoom-raus" aria-label="Verkleinern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+          <button type="button" id="ansicht" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8a6 6 0 1 1 0 4M5 3v5h5"/></svg></button>
+        </div>
+      </div>
+      <div class="teile" id="teile" role="group" aria-label="Bestandteile nach Namen wählen"></div>
+    </div>
+
+    <aside class="tafel" id="tafel">
+      <div class="aufgabe" id="aufgabe" hidden>
+        <p class="kicker">Aufgabe <span id="a-stand"></span></p>
+        <p class="a-frage" id="a-frage"></p>
+        <p class="a-rueck" id="a-rueck" role="status"></p>
+        <div class="a-knoepfe"><button type="button" id="a-weiter" hidden>Nächste Aufgabe</button><button type="button" id="a-ende" class="leise">Beenden</button></div>
+      </div>
+      <div class="anleitung" id="anleitung">
+        <p class="kicker">So geht’s</p>
+        <h2>Was steckt in einer Zelle?</h2>
+        <ol>
+          <li><strong>Antippen:</strong> Wähle einen Bestandteil direkt in der Zelle.</li>
+          <li><strong>Drehen:</strong> Ziehe zur Seite. Mit + und − oder zwei Fingern zoomst du.</li>
+          <li><strong>Vergleichen:</strong> Schalte zwischen Pflanzen- und Tierzelle um. Achte darauf, was hinzukommt und was verschwindet.</li>
+        </ol>
+        <p class="hinweis">Die Zelle ist waagerecht aufgeschnitten. Du blickst von oben auf die untere Hälfte.</p>
+      </div>
+      <article class="detail" id="detail" hidden aria-live="polite">
+        <p class="kicker" id="d-gruppe"></p>
+        <h2 id="d-name"></h2>
+        <p class="d-rolle" id="d-rolle"></p>
+        <figure class="szene">
+          <div class="szene-bild" id="d-bild"></div>
+          <figcaption id="d-vergleich"></figcaption>
+        </figure>
+        <p class="grenze"><strong>Grenze des Vergleichs</strong> <span id="d-grenze"></span></p>
+      </article>
+    </aside>
+  </section>
+
+  <section class="masstab wrap" aria-labelledby="masstab-titel">
+    <h2 id="masstab-titel" class="klein">Wie klein ist eine Zelle?</h2>
+    <figure>
+      <svg viewBox="0 0 640 176" role="img" aria-label="Größenvergleich im gleichen Maßstab: Zelle 30 Mikrometer, Haar 70 Mikrometer dick, feines Sandkorn 200 Mikrometer">
+        <g transform="translate(0 8)">
+          <circle cx="72" cy="66" r="9" fill="#f2c4d2" stroke="#b8456f" stroke-width="1.5"/><circle cx="70" cy="65" r="3" fill="#8a66b8"/>
+          <path d="M150 108 L392 24 L392 66 L150 150 Z" fill="#6b4a3a"/><path d="M150 120 L392 36" stroke="#8b6650" stroke-width="3"/>
+          <path d="M470 18 l58 -8 l52 22 l18 52 l-24 46 l-56 14 l-46 -22 l-16 -54 z" fill="#d9bf8c"/><path d="M486 40 l40 -10 l30 16" stroke="#c4a46b" stroke-width="4" fill="none"/>
+        </g>
+        <g font-family="Figtree, sans-serif" font-size="14" fill="#2a2236" text-anchor="middle">
+          <text x="72" y="168" font-weight="700">Zelle 30 µm</text>
+          <text x="271" y="168" font-weight="700">Haar 70 µm dick</text>
+          <text x="532" y="168" font-weight="700">Sandkorn 200 µm</text>
+        </g>
+      </svg>
+      <figcaption>Alles im gleichen Maßstab. 1000 µm sind 1 mm: Viele Tier- und Pflanzenzellen sind 10 bis 100 µm groß, also nur mit dem Mikroskop zu sehen.</figcaption>
+    </figure>
+  </section>
+
+  <section class="lernweg wrap" aria-labelledby="lernweg-titel">
+    <h2 id="lernweg-titel">Vom Rand zur Mitte</h2>
+    <ol class="schritte">
+      <li><span class="nr">1</span><strong>Abgrenzen</strong><span>Finde die Zellmembran in beiden Zellen. Wo liegt bei der Pflanze die Zellwand?</span></li>
+      <li><span class="nr">2</span><strong>Vergleichen</strong><span>Wähle „Energie“. Welche Bestandteile stellen in beiden Zellen Energie bereit?</span></li>
+      <li><span class="nr">3</span><strong>Erklären</strong><span>Wähle einen Bestandteil und beschreibe seine Aufgabe in einem eigenen Satz.</span></li>
+    </ol>
+  </section>
+
+  <section class="versuch wrap" id="versuch" aria-labelledby="frage">
+    <div class="abschnitt-kopf">
+      <div>
+        <p class="kicker">Versuch</p>
+        <h2 id="frage">Was macht eine Blattzelle bei Nacht?</h2>
+        <p>Schalte das Licht aus. Was passiert mit der Fotosynthese und mit der Zellatmung?</p>
+      </div>
+      <div class="seg" role="group" aria-label="Beleuchtung"><button type="button" data-mode="0" aria-pressed="true">Licht an</button><button type="button" data-mode="1" aria-pressed="false">Licht aus</button></div>
+    </div>
+    <canvas id="experiment" width="1440" height="440" role="img"></canvas>
+    <div class="player">
+      <button type="button" id="play">Abspielen</button>
+      <input type="range" min="0" max="1000" value="0" id="time" aria-label="Zeit im Versuch">
+      <button type="button" id="reset">Zurücksetzen</button>
+    </div>
+    <p id="observation" class="beobachtung" role="status"></p>
+    <details class="erklaerung"><summary>Wie lässt sich das erklären?</summary>
+      <p>Chloroplasten nutzen Licht, um aus Wasser und Kohlenstoffdioxid Zucker aufzubauen. Dabei wird Sauerstoff frei. Bei der Zellatmung wird Zucker mithilfe von Sauerstoff abgebaut, die Zelle gewinnt dabei ATP. Das gelingt auch im Dunkeln, solange Zucker und Sauerstoff da sind.</p>
+    </details>
+  </section>
+
+  <section class="ueben wrap" id="uebung" aria-labelledby="ueben-titel">
+    <div class="abschnitt-kopf">
+      <div>
+        <p class="kicker">Üben</p>
+        <h2 id="ueben-titel">Finde es in der Zelle</h2>
+        <p>Bei „Bestandteil finden“ antwortest du direkt im Modell oben.</p>
+      </div>
+      <div class="ue-wahl" role="group" aria-label="Übung wählen">
+        <button type="button" data-uebung="finden" aria-pressed="false">Bestandteil finden</button>
+        <button type="button" data-uebung="art" aria-pressed="false">Tier oder Pflanze?</button>
+        <output id="ue-punkte" class="punkte" aria-label="Richtig gelöst">0 / 0</output>
+      </div>
+    </div>
+    <div class="ue-feld" id="ue-feld">
+      <p class="ue-frage" id="ue-frage">Wähle eine Übung.</p>
+      <div class="ue-optionen" id="ue-optionen" role="group" aria-label="Antwort wählen"></div>
+      <p class="ue-rueck" id="ue-rueck" role="status"></p>
+      <button type="button" id="ue-weiter" hidden>Weiter</button>
+    </div>
+  </section>
+
+  <section class="stolpersteine wrap" id="stolpersteine" aria-labelledby="stolper-titel">
+    <div class="abschnitt-kopf">
+      <div>
+        <p class="kicker">Stolpersteine</p>
+        <h2 id="stolper-titel">Stimmt das?</h2>
+        <p>Diese Sätze hört man oft. Entscheide erst selbst, dann deck auf.</p>
+      </div>
+    </div>
+    <div class="steine" id="steine"></div>
+  </section>
+
+  <footer class="fuss wrap">Fachliche Grundlage: <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">OpenStax Biology 2e</a>. Das Modell ist vereinfacht, Größen und Anzahlen sind nicht maßstabsgetreu.</footer>
+</main>
 </body>
 </html>

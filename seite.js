@@ -1,0 +1,204 @@
+import { teile, reihenfolge, filter as filterListe, passt, findeAufgaben, artAufgaben, stolpersteine } from "./daten.js";
+import { szenen, erklaerbilder } from "./szenen.js";
+
+const $ = (id) => document.getElementById(id);
+const schmal = matchMedia("(max-width: 900px)");
+const reduziert = matchMedia("(prefers-reduced-motion: reduce)");
+const scrollArt = () => (reduziert.matches ? "auto" : "smooth");
+
+let art = "plant";
+let auswahl = null;
+let filterWert = "all";
+let modell = null;
+
+// ---------- Modell ----------
+try {
+  const { baueModell } = await import("./modell.js");
+  modell = baueModell($("modell"), { onPick: (id) => waehle(id, true) });
+} catch (e) {
+  console.error(e);
+}
+if (!modell) $("kein3d").hidden = false;
+
+// ---------- Hervorheben ----------
+const sel = $("filter");
+for (const [wert, text] of filterListe) sel.add(new Option(text, wert));
+sel.addEventListener("change", () => {
+  filterWert = sel.value;
+  if (filterWert === "plant" && art !== "plant") setzeArt("plant");
+  if (filterWert === "animal" && art !== "animal") setzeArt("animal");
+  aktualisiere();
+});
+
+// ---------- Zellart ----------
+document.querySelectorAll("[data-art]").forEach((b) => b.addEventListener("click", () => setzeArt(b.dataset.art)));
+function setzeArt(neu) {
+  art = neu;
+  document.querySelectorAll("[data-art]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.art === art)));
+  modell?.setArt(art);
+  if (auswahl && !reihenfolge[art].includes(auswahl)) auswahl = null;
+  if ((filterWert === "plant" && art === "animal") || (filterWert === "animal" && art === "plant")) { filterWert = "all"; sel.value = "all"; }
+  baueTeileliste();
+  aktualisiere();
+}
+
+// ---------- Teileliste ----------
+function baueTeileliste() {
+  const box = $("teile");
+  box.replaceChildren();
+  for (const id of reihenfolge[art]) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.teil = id;
+    b.textContent = teile[id].short ? "Retikulum (ER)" : teile[id].name;
+    if (teile[id].short) b.setAttribute("aria-label", teile[id].name);
+    b.addEventListener("click", () => waehle(id, false));
+    box.append(b);
+  }
+}
+
+// ---------- Auswahl ----------
+function waehle(id, ausModell) {
+  if (aufgabe.aktiv) { pruefeFinden(id); }
+  auswahl = id;
+  aktualisiere();
+  if (ausModell && schmal.matches && !aufgabe.aktiv) {
+    $("detail").scrollIntoView({ behavior: scrollArt(), block: "start" });
+  }
+}
+
+const gruppenText = { both: "In Tier- und Pflanzenzelle", plant: "Nur in der Pflanzenzelle", animal: "Nur in der Tierzelle" };
+function aktualisiere() {
+  const set = filterWert === "all" ? null : new Set(reihenfolge[art].filter((id) => passt(id, filterWert)));
+  modell?.setFilter(set);
+  modell?.setAuswahl(auswahl);
+  document.querySelectorAll("#teile [data-teil]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.teil === auswahl));
+    b.classList.toggle("gedaempft", !!set && !set.has(b.dataset.teil));
+  });
+  const t = auswahl && teile[auswahl];
+  $("anleitung").hidden = !!t;
+  $("detail").hidden = !t;
+  if (!t) return;
+  $("d-gruppe").textContent = gruppenText[t.group];
+  $("d-name").textContent = t.name;
+  $("d-rolle").textContent = t.role;
+  $("d-bild").innerHTML = szenen[auswahl]();
+  $("d-vergleich").textContent = t.example;
+  $("d-grenze").textContent = t.limit;
+}
+
+// ---------- Ansicht ----------
+$("zoom-rein").addEventListener("click", () => modell?.zoom(0.82));
+$("zoom-raus").addEventListener("click", () => modell?.zoom(1.2));
+$("ansicht").addEventListener("click", () => modell?.zuruecksetzen());
+
+// ---------- Übung: Bestandteil finden (im Modell) ----------
+const aufgabe = { aktiv: false, i: 0, geloest: false, versuche: 0 };
+let punkte = 0, gestellt = 0;
+const zaehle = () => { $("ue-punkte").textContent = `${punkte} / ${gestellt}`; };
+const mischen = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+let findeReihe = mischen(findeAufgaben), artReihe = mischen(artAufgaben);
+
+function zeigeFinden() {
+  const f = findeReihe[aufgabe.i % findeReihe.length];
+  aufgabe.aktiv = true; aufgabe.geloest = false; aufgabe.versuche = 0;
+  auswahl = null; filterWert = "all"; sel.value = "all";
+  if (art !== f.cell) setzeArt(f.cell); else aktualisiere();
+  $("aufgabe").hidden = false;
+  $("a-stand").textContent = `${(aufgabe.i % findeReihe.length) + 1} von ${findeReihe.length}`;
+  $("a-frage").textContent = f.prompt + (f.cell === "plant" ? " (Pflanzenzelle)" : " (Tierzelle)");
+  $("a-rueck").textContent = "";
+  $("a-rueck").className = "a-rueck";
+  $("a-weiter").hidden = true;
+  $("ue-frage").textContent = "Die Aufgabe steht oben neben der Zelle.";
+  $("ue-optionen").replaceChildren();
+  $("ue-rueck").textContent = "";
+  $("ue-weiter").hidden = true;
+  gestellt++; zaehle();
+}
+function pruefeFinden(id) {
+  if (aufgabe.geloest) return;
+  const f = findeReihe[aufgabe.i % findeReihe.length];
+  const rueck = $("a-rueck");
+  if (art !== f.cell) { rueck.textContent = `Wechsle zur ${f.cell === "plant" ? "Pflanzenzelle" : "Tierzelle"}.`; return; }
+  if (id === f.answer) {
+    aufgabe.geloest = true;
+    if (aufgabe.versuche === 0) punkte++;
+    zaehle();
+    rueck.textContent = `Richtig: ${teile[id].name}.`;
+    rueck.className = "a-rueck richtig";
+    $("a-weiter").hidden = false;
+    $("a-weiter").focus({ preventScroll: true });
+  } else {
+    aufgabe.versuche++;
+    rueck.textContent = `Das ist ${artikel(id)}. Tipp: ${f.hint}`;
+    rueck.className = "a-rueck falsch";
+  }
+}
+const artikel = (id) => ({ membrane: "die Zellmembran", wall: "die Zellwand", plasma: "das Zellplasma", nucleus: "der Zellkern", er: "das ER", golgi: "der Golgi-Apparat", vacuole: "die Zentralvakuole", ribosomes: "ein Ribosom", mitochondria: "ein Mitochondrium", chloroplasts: "ein Chloroplast", lysosomes: "ein Lysosom" })[id];
+
+function beendeFinden() {
+  aufgabe.aktiv = false;
+  $("aufgabe").hidden = true;
+  document.querySelectorAll("[data-uebung]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  $("ue-frage").textContent = "Wähle eine Übung.";
+}
+$("a-weiter").addEventListener("click", () => { aufgabe.i++; zeigeFinden(); });
+$("a-ende").addEventListener("click", () => { beendeFinden(); $("uebung").scrollIntoView({ behavior: scrollArt(), block: "start" }); });
+
+// ---------- Übung: Tier oder Pflanze? ----------
+let artI = 0, artGeloest = false;
+function zeigeArt() {
+  const f = artReihe[artI % artReihe.length];
+  artGeloest = false;
+  $("ue-frage").textContent = f.prompt + " Ist das eine Tierzelle, eine Pflanzenzelle oder passt beides?";
+  const box = $("ue-optionen"); box.replaceChildren();
+  for (const [wert, text] of [["animal", "Tierzelle"], ["plant", "Pflanzenzelle"], ["both", "Beide"]]) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = text;
+    b.addEventListener("click", () => {
+      if (artGeloest) return;
+      const ok = wert === f.answer;
+      b.classList.add(ok ? "richtig" : "falsch");
+      $("ue-rueck").textContent = ok ? `Richtig. ${f.why}` : "Noch nicht. Schau dir beide Zellen oben noch einmal an.";
+      $("ue-rueck").className = "ue-rueck " + (ok ? "richtig" : "falsch");
+      if (ok) { artGeloest = true; if (!box.querySelector(".falsch")) punkte++; zaehle(); $("ue-weiter").hidden = false; }
+    });
+    box.append(b);
+  }
+  $("ue-rueck").textContent = ""; $("ue-weiter").hidden = true;
+  gestellt++; zaehle();
+}
+$("ue-weiter").addEventListener("click", () => { artI++; zeigeArt(); $("ue-optionen").querySelector("button")?.focus(); });
+
+document.querySelectorAll("[data-uebung]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-uebung]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  if (b.dataset.uebung === "finden") {
+    zeigeFinden();
+    document.querySelector(".held").scrollIntoView({ behavior: scrollArt(), block: "start" });
+  } else {
+    if (aufgabe.aktiv) { aufgabe.aktiv = false; $("aufgabe").hidden = true; }
+    zeigeArt();
+  }
+}));
+
+// ---------- Stolpersteine ----------
+for (const s of stolpersteine) {
+  const karte = document.createElement("article");
+  karte.className = "stein";
+  const id = "st-" + s.bild;
+  karte.innerHTML = `<blockquote>„${s.claim}“</blockquote>
+    <button type="button" aria-expanded="false" aria-controls="${id}">Aufdecken</button>
+    <div class="aufgedeckt" id="${id}" hidden><div class="erklaerbild">${erklaerbilder[s.bild]()}</div><p>${s.answer}</p></div>`;
+  const knopf = karte.querySelector("button");
+  knopf.addEventListener("click", () => {
+    const offen = knopf.getAttribute("aria-expanded") === "true";
+    knopf.setAttribute("aria-expanded", String(!offen));
+    knopf.textContent = offen ? "Aufdecken" : "Zudecken";
+    karte.querySelector(".aufgedeckt").hidden = offen;
+  });
+  $("steine").append(karte);
+}
+
+baueTeileliste();
+aktualisiere();
+window.__zelle = { waehle, setzeArt, modell: () => modell };
