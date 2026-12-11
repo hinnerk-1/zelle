@@ -1,3 +1,4 @@
+*,*::before,*::after{touch-action:manipulation}/* kein Doppeltipp-Zoom, auch in rollbaren Bereichen */
 /* Die Zelle – Präparat unter dem Mikroskop.
    Spectral (Titel), Figtree (Text), Red Hat Mono (Kicker).
    Färbung: Eosin (rosa), Methylenblau, Hämatoxylin (violett). Raster 8 px. */

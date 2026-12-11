@@ -158,5 +158,7 @@
 
   <footer class="fuss wrap">Fachliche Grundlage: <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">OpenStax Biology 2e</a>. Das Modell ist vereinfacht, Größen und Anzahlen sind nicht maßstabsgetreu.</footer>
 </main>
+<script>/* iOS: Doppeltipp-Zoom sicher abfangen (auch in Apps); der zweite Tipp wirkt trotzdem */
+{let t0=0;document.addEventListener('touchend',e=>{if(e.touches.length)return;const n=performance.now(),el=e.target;if(n-t0<380&&!el.closest('input,textarea,select,canvas')){e.preventDefault();el.click&&el.click()}t0=n},{passive:false})}</script>
 </body>
 </html>
