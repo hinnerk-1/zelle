@@ -292,6 +292,11 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 @media (max-width: 900px) {
   .ohne3d .modell { height: auto; }
 }
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Tablet hoch, Übung mit offener Liste: Szene links unter der Liste, flach, damit sie im Bild bleibt */
+  .tafel.uebt .liste[open] ~ .detail { grid-template-columns: 1fr; grid-template-rows: none; }
+  .tafel.uebt .liste[open] ~ .detail .szene { grid-column: 1; grid-row: auto; grid-template-columns: 200px minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
