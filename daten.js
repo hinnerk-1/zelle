@@ -71,15 +71,15 @@ export function passt(id, wert) {
 
 // Aufgaben zum Antippen im Modell
 export const findeAufgaben = [
-  { prompt: "Tippe auf den Bestandteil, in dem Fotosynthese abläuft.", answer: "chloroplasts", cell: "plant", hint: "Suche die grünen Körper mit den gestapelten Scheibchen." },
-  { prompt: "Tippe auf die dünne Schicht, die den Stoffaustausch an der Zellgrenze regelt.", answer: "membrane", cell: "plant", hint: "Sie liegt direkt unter der dicken Zellwand." },
-  { prompt: "Tippe auf einen Bestandteil, der bei der Zellatmung ATP bereitstellt.", answer: "mitochondria", cell: "animal", hint: "Suche die länglichen, rötlichen Körper mit Falten im Inneren." },
-  { prompt: "Tippe auf den Ort, an dem der größte Teil der DNA liegt.", answer: "nucleus", cell: "animal", hint: "Er ist der größte runde Körper, violett gefärbt." },
-  { prompt: "Tippe auf den Bestandteil, der Stoffe sortiert und in Bläschen verpackt.", answer: "golgi", cell: "animal", hint: "Suche gebogene, übereinanderliegende Säckchen mit kleinen Bläschen." },
-  { prompt: "Tippe auf den großen Speicher für Wasser und gelöste Stoffe.", answer: "vacuole", cell: "plant", hint: "Er ist hellblau und füllt einen großen Teil der Pflanzenzelle." },
-  { prompt: "Tippe auf die Hülle, die der Pflanzenzelle Form und Halt gibt.", answer: "wall", cell: "plant", hint: "Sie liegt ganz außen und ist dicker als die Membran." },
-  { prompt: "Tippe auf einen Bestandteil, der alte Zellteile zerlegt.", answer: "lysosomes", cell: "animal", hint: "Suche kleine, kugelige Bläschen mit dunklem Inhalt." },
-  { prompt: "Tippe auf das Membrannetz, das sich an den Zellkern anschließt.", answer: "er", cell: "animal", hint: "Es legt sich in Bögen um den Zellkern und ist blau gefärbt." }
+  { prompt: "Finde den Bestandteil, in dem Fotosynthese abläuft.", answer: "chloroplasts", cell: "plant", hint: "Suche die grünen Körper mit den gestapelten Scheibchen." },
+  { prompt: "Finde die dünne Schicht, die den Stoffaustausch an der Zellgrenze regelt.", answer: "membrane", cell: "plant", hint: "Sie liegt direkt unter der dicken Zellwand." },
+  { prompt: "Finde einen Bestandteil, der bei der Zellatmung ATP bereitstellt.", answer: "mitochondria", cell: "animal", hint: "Suche die länglichen, rötlichen Körper mit Falten im Inneren." },
+  { prompt: "Finde den Ort, an dem der größte Teil der DNA liegt.", answer: "nucleus", cell: "animal", hint: "Er ist der größte runde Körper, violett gefärbt." },
+  { prompt: "Finde den Bestandteil, der Stoffe sortiert und in Bläschen verpackt.", answer: "golgi", cell: "animal", hint: "Suche gebogene, übereinanderliegende Säckchen mit kleinen Bläschen." },
+  { prompt: "Finde den großen Speicher für Wasser und gelöste Stoffe.", answer: "vacuole", cell: "plant", hint: "Er ist hellblau und füllt einen großen Teil der Pflanzenzelle." },
+  { prompt: "Finde die Hülle, die der Pflanzenzelle Form und Halt gibt.", answer: "wall", cell: "plant", hint: "Sie liegt ganz außen und ist dicker als die Membran." },
+  { prompt: "Finde einen Bestandteil, der alte Zellteile zerlegt.", answer: "lysosomes", cell: "animal", hint: "Suche kleine, kugelige Bläschen mit dunklem Inhalt." },
+  { prompt: "Finde das Membrannetz, das sich an den Zellkern anschließt.", answer: "er", cell: "animal", hint: "Es legt sich in Bögen um den Zellkern und ist blau gefärbt." }
 ];
 
 // Tier oder Pflanze?
