@@ -98,7 +98,7 @@ function aktualisiere() {
 
 // ---------- Übung: Bestandteil finden (im Modell) ----------
 // Gezählt wird beim ersten Antwortversuch einer Aufgabe; als richtig zählt nur ein Treffer im ersten Versuch.
-const aufgabe = { aktiv: false, i: 0, geloest: false, versuche: 0 };
+const aufgabe = { aktiv: false, i: 0, geloest: false, versuche: 0, falsch: new Set() };
 let punkte = 0, gestellt = 0;
 const imVersuch = (n) => (n <= 1 ? "" : ` – im ${["", "", "zweiten", "dritten"][n] || n + "."} Versuch`);
 const zaehle = () => { $("ue-punkte").textContent = `${punkte} / ${gestellt}`; };
@@ -107,7 +107,9 @@ let findeReihe = mischen(findeAufgaben), artReihe = mischen(artAufgaben);
 
 function zeigeFinden() {
   const f = findeReihe[aufgabe.i % findeReihe.length];
-  aufgabe.aktiv = true; aufgabe.geloest = false; aufgabe.versuche = 0;
+  artAktiv = false;
+  aufgabe.aktiv = true; aufgabe.geloest = false; aufgabe.versuche = 0; aufgabe.falsch = new Set();
+  modell?.setUebung(true);
   auswahl = null; filterWert = "all"; sel.value = "all";
   if (art !== f.cell) setzeArt(f.cell); else aktualisiere();
   $("aufgabe").hidden = false;
@@ -120,19 +122,31 @@ function zeigeFinden() {
   $("ue-frage").textContent = "Die Aufgabe steht oben neben der Zelle.";
   $("ue-optionen").replaceChildren();
   $("ue-rueck").textContent = "";
+  $("ue-rueck").className = "ue-rueck";
   $("ue-weiter").hidden = true;
   $("liste-titel").textContent = "Antwort aus der Liste";
   $("liste").open = !modell;
+  $("a-frage").focus({ preventScroll: true });
 }
 function pruefeFinden(id) {
   if (aufgabe.geloest) return;
   const f = findeReihe[aufgabe.i % findeReihe.length];
   const rueck = $("a-rueck");
-  if (art !== f.cell) { rueck.textContent = `Wechsle zur ${f.cell === "plant" ? "Pflanzenzelle" : "Tierzelle"}.`; return; }
+  if (art !== f.cell) {
+    rueck.textContent = `Wechsle zur ${f.cell === "plant" ? "Pflanzenzelle" : "Tierzelle"}.`;
+    rueck.className = "a-rueck";
+    return;
+  }
+  if (aufgabe.falsch.has(id)) {
+    rueck.textContent = `Das ist ${artikel(id)}. Tipp: ${f.hint}`;
+    rueck.className = "a-rueck falsch";
+    return;
+  }
   if (aufgabe.versuche === 0) gestellt++;
   aufgabe.versuche++;
   if (id === f.answer) {
     aufgabe.geloest = true;
+    modell?.setUebung(false);
     if (aufgabe.versuche === 1) punkte++;
     zaehle();
     rueck.textContent = `Richtig${imVersuch(aufgabe.versuche)}: ${teile[id].name}.`;
@@ -140,6 +154,7 @@ function pruefeFinden(id) {
     $("a-weiter").hidden = false;
     $("a-weiter").focus({ preventScroll: true });
   } else {
+    aufgabe.falsch.add(id);
     zaehle();
     rueck.textContent = `Das ist ${artikel(id)}. Tipp: ${f.hint}`;
     rueck.className = "a-rueck falsch";
@@ -149,6 +164,7 @@ const artikel = (id) => ({ membrane: "die Zellmembran", wall: "die Zellwand", pl
 
 function verlasseFinden() {
   aufgabe.aktiv = false;
+  modell?.setUebung(false);
   $("aufgabe").hidden = true;
   $("tafel").classList.remove("uebt");
   $("liste-titel").textContent = "Bestandteile";
@@ -160,10 +176,14 @@ function beendeFinden() {
   $("ue-frage").textContent = "Wähle eine Übung.";
 }
 $("a-weiter").addEventListener("click", () => { aufgabe.i++; zeigeFinden(); });
-$("a-ende").addEventListener("click", () => { beendeFinden(); $("uebung").scrollIntoView({ behavior: scrollArt(), block: "start" }); });
+$("a-ende").addEventListener("click", () => {
+  beendeFinden();
+  $("uebung").scrollIntoView({ behavior: scrollArt(), block: "start" });
+  document.querySelector('[data-uebung="finden"]')?.focus({ preventScroll: true });
+});
 
 // ---------- Übung: Tier oder Pflanze? ----------
-let artI = 0, artGeloest = false, artVersuche = 0;
+let artAktiv = false, artI = 0, artGeloest = false, artVersuche = 0;
 function zeigeArt() {
   const f = artReihe[artI % artReihe.length];
   artGeloest = false; artVersuche = 0;
@@ -185,18 +205,31 @@ function zeigeArt() {
     });
     box.append(b);
   }
-  $("ue-rueck").textContent = ""; $("ue-weiter").hidden = true;
+  $("ue-rueck").textContent = ""; $("ue-rueck").className = "ue-rueck"; $("ue-weiter").hidden = true;
 }
 $("ue-weiter").addEventListener("click", () => { artI++; zeigeArt(); $("ue-optionen").querySelector("button")?.focus(); });
 
 document.querySelectorAll("[data-uebung]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("[data-uebung]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   if (b.dataset.uebung === "finden") {
-    zeigeFinden();
+    artAktiv = false;
+    if (aufgabe.aktiv) {
+      if (aufgabe.geloest) { aufgabe.i++; zeigeFinden(); }
+      else { $("a-frage").focus({ preventScroll: true }); }
+    } else {
+      if (aufgabe.geloest || aufgabe.versuche > 0) aufgabe.i++;
+      zeigeFinden();
+    }
     document.querySelector(".held").scrollIntoView({ behavior: scrollArt(), block: "start" });
   } else {
     if (aufgabe.aktiv) verlasseFinden();
-    zeigeArt();
+    if (artAktiv) {
+      if (artGeloest) { artI++; zeigeArt(); }
+    } else {
+      if (artGeloest || artVersuche > 0) artI++;
+      artAktiv = true;
+      zeigeArt();
+    }
   }
 }));
 

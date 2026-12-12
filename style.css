@@ -14,10 +14,10 @@
   --linie-stark: rgba(42, 34, 54, .28);
   --methylen: #2f5aa0;
   --methylen-hell: #dfe7f5;
-  --eosin: #b8456f;
+  --eosin: #a3365e;
   --eosin-hell: #f6dbe4;
   --haem: #5a3d8a;
-  --gruen: #3f7a33;
+  --gruen: #35692a;
   --rot: #a3324a;
   --serif: "Spectral", Georgia, serif;
   --sans: "Figtree", system-ui, sans-serif;
@@ -59,7 +59,8 @@ button, select {
 button:hover, select:hover { border-color: var(--methylen); }
 button[aria-pressed="true"] { background: var(--methylen); border-color: var(--methylen); color: #fff; }
 button.leise { background: transparent; }
-:is(button, select, a, summary, input):focus-visible { outline: 3px solid var(--haem); outline-offset: 2px; }
+.a-frage:focus { outline: none; }
+:is(button, select, a, summary, input, .a-frage):focus-visible { outline: 3px solid var(--haem); outline-offset: 2px; }
 select {
   appearance: none; padding-right: 40px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232a2236' stroke-width='2' fill='none'/%3E%3C/svg%3E");
@@ -174,7 +175,7 @@ select {
 .tafel.uebt .liste[open] ~ .detail .szene { display: grid; grid-template-columns: 55% 1fr; align-items: center; }
 .tafel.uebt .liste[open] ~ .detail .szene figcaption { padding: 8px 12px; }
 /* ohne WebGL: das leere Zellfeld nimmt keinen Platz weg */
-.ohne3d .modell { min-height: 0; }
+.ohne3d .modell { height: auto; min-height: 0; align-self: start; }
 .ohne3d .kein3d { position: static; margin: 16px; }
 
 /* ---------- Abschnitte ---------- */
@@ -260,6 +261,7 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .lead { text-align: left; }
 }
 @media (max-width: 640px) {
+  p, li, figcaption, blockquote { text-wrap: wrap; }
   .wrap { width: calc(100% - 32px); }
   .kopf { padding: 16px 0 12px; }
   .kopf .lead { display: none; }
@@ -288,9 +290,6 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   #ue-weiter { width: 100%; }
   .masstab figure { padding: 16px; }
   .masstab text { font-size: 24px; }
-}
-@media (max-width: 900px) {
-  .ohne3d .modell { height: auto; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
   /* Tablet hoch, Übung mit offener Liste: Szene links unter der Liste, flach, damit sie im Bild bleibt */

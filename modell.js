@@ -559,14 +559,14 @@ export function baueModell(host, { onPick, onReady, namen = {}, etikett, fuehrun
   const linie = fuehrung?.querySelector("line"), punkt = fuehrung?.querySelector("circle");
   function etikettZeichnen() {
     if (!etikett) return;
-    const aktiv = vorschau || (ausgewaehlt && anker ? { teil: ausgewaehlt, anker } : null);
+    const aktiv = (!uebung && vorschau) || (ausgewaehlt && anker ? { teil: ausgewaehlt, anker } : null);
     if (!aktiv || !aktiv.anker) { etikett.hidden = true; fuehrung.style.display = "none"; return; }
     const v = ankerWelt(aktiv.anker).project(camera);
     const W = host.clientWidth, H = host.clientHeight;
     const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
     if (etikett.textContent !== namen[aktiv.teil]) etikett.textContent = namen[aktiv.teil];
     etikett.hidden = false;
-    etikett.classList.toggle("vorschau", !!vorschau && vorschau.teil !== ausgewaehlt);
+    etikett.classList.toggle("vorschau", !uebung && !!vorschau && vorschau.teil !== ausgewaehlt);
     // Etikett in den freien Rand oben oder unten, waagerecht nahe am Bestandteil
     const ew = etikett.offsetWidth, eh = etikett.offsetHeight, rand = 16;
     const oben = y < H * 0.55;
@@ -594,7 +594,7 @@ export function baueModell(host, { onPick, onReady, namen = {}, etikett, fuehrun
     if (e.pointerType !== "mouse" || e.buttons) return;
     const jetzt = performance.now(); if (jetzt - letzteBewegung < 60) return; letzteBewegung = jetzt;
     const tr = treffer(e);
-    vorschau = tr && tr.teil !== ausgewaehlt ? tr : null;
+    vorschau = !uebung && tr && tr.teil !== ausgewaehlt ? tr : null;
     renderer.domElement.style.cursor = tr ? "pointer" : "grab";
   });
   renderer.domElement.addEventListener("pointerleave", () => { vorschau = null; });
@@ -631,6 +631,10 @@ export function baueModell(host, { onPick, onReady, namen = {}, etikett, fuehrun
       ausgewaehlt = id;
     },
     setFilter(set) { filterSet = set; },
+    setUebung(an) {
+      uebung = !!an;
+      if (uebung) vorschau = null;
+    },
     get art() { return art; }
   };
 }

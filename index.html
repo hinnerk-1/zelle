@@ -51,7 +51,7 @@
       </details>
       <div class="aufgabe" id="aufgabe" hidden>
         <div class="a-kopf"><p class="kicker">Aufgabe <span id="a-stand"></span></p><button type="button" id="a-ende" class="leise">Beenden</button></div>
-        <p class="a-frage" id="a-frage"></p>
+        <p class="a-frage" id="a-frage" tabindex="-1"></p>
         <p class="a-rueck" id="a-rueck" role="status"></p>
         <button type="button" id="a-weiter" hidden>Nächste Aufgabe</button>
       </div>
@@ -160,6 +160,6 @@
   <footer class="fuss wrap">Fachliche Grundlage: <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">OpenStax Biology 2e</a>. Das Modell ist vereinfacht, Größen und Anzahlen sind nicht maßstabsgetreu.</footer>
 </main>
 <script>/* iOS: Doppeltipp-Zoom sicher abfangen (auch in Apps); der zweite Tipp wirkt trotzdem */
-{let t0=0;document.addEventListener('touchend',e=>{if(e.touches.length)return;const n=performance.now(),el=e.target;if(n-t0<380&&!el.closest('input,textarea,select,canvas')){e.preventDefault();el.click&&el.click()}t0=n},{passive:false})}</script>
+{let t0=0,x=0,y=0;document.addEventListener('touchstart',e=>{if(e.touches.length===1){x=e.touches[0].clientX;y=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(e.touches.length)return;const c=e.changedTouches[0],n=performance.now(),el=e.target;if(!c||Math.hypot(c.clientX-x,c.clientY-y)>=10){t0=0;return}if(n-t0<380&&!el.closest('input,textarea,select,canvas')){e.preventDefault();(el.closest('button,a,summary,label,[role=button]')||el).click?.()}t0=n},{passive:false})}</script>
 </body>
 </html>

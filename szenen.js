@@ -177,8 +177,8 @@ export const erklaerbilder = {
   wand: () => klein(`
     <rect width="280" height="120" fill="#f7f2ec"/>
     <rect x="24" y="20" width="232" height="18" fill="#cfcb98"/><rect x="24" y="40" width="232" height="6" fill="#d9789a"/><rect x="24" y="46" width="232" height="44" fill="#f8dde6"/>
-    ${txt(140, 33, "Zellwand: stützt", 12, 700)}${txt(140, 64, "Zellmembran: regelt den Stoffaustausch", 12, 700)}
-    <path d="M60 104 v-50 M220 54 v50" stroke="#2f5aa0" stroke-width="2.5"/><path d="M54 60 l6 -8 l6 8 M214 98 l6 8 l6 -8" stroke="#2f5aa0" stroke-width="2.5" fill="none"/>`, "Zellwand außen, Zellmembran darunter"),
+    ${txt(140, 33, "Zellwand: stützt", 12, 700)}${txt(140, 79, "Zellmembran: regelt den Stoffaustausch", 11.5, 700)}
+    <path d="M54 10 v48 M226 60 v-48" stroke="#2f5aa0" stroke-width="2.5"/><path d="M48 52 l6 8 l6 -8 M220 18 l6 -8 l6 8" stroke="#2f5aa0" stroke-width="2.5" fill="none"/>`, "Zellwand außen, Zellmembran darunter, Stoffaustausch durch beide Schichten"),
   kern: () => klein(`
     <rect width="280" height="120" fill="#f5f0f8"/>
     <circle cx="70" cy="56" r="40" fill="#8a66b8"/><path d="M50 40 q10 10 0 20 q-10 10 0 20 M70 36 q10 10 0 20 q-10 10 0 20 M90 40 q10 10 0 20 q-10 10 0 20" stroke="#f4ecd0" stroke-width="3" fill="none"/>
