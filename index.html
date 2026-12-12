@@ -33,7 +33,7 @@
     <div class="modell" id="modell">
       <svg class="fuehrung" id="fuehrung" aria-hidden="true"><line id="f-linie"/><circle id="f-punkt" r="4"/></svg>
       <p class="etikett" id="etikett" hidden></p>
-      <p class="kein3d" id="kein3d" hidden>Das räumliche Modell braucht WebGL. Wähle die Bestandteile rechts über ihre Namen.</p>
+      <p class="kein3d" id="kein3d" hidden>Das räumliche Modell braucht WebGL. Wähle die Bestandteile über ihre Namen in der Liste.</p>
     </div>
 
     <aside class="tafel" id="tafel">
@@ -45,7 +45,7 @@
         <label class="auswahl"><span class="sr">Hervorheben</span><select id="filter"></select></label>
       </div>
       <details class="liste" id="liste" open>
-        <summary>Bestandteile <span id="liste-zahl"></span></summary>
+        <summary><span id="liste-titel">Bestandteile</span> <span id="liste-zahl"></span></summary>
         <div class="teile" id="teile" role="group" aria-label="Bestandteile nach Namen wählen"></div>
       </details>
       <div class="aufgabe" id="aufgabe" hidden>
@@ -129,12 +129,12 @@
       <div>
         <p class="kicker">Üben</p>
         <h2 id="ueben-titel">Finde es in der Zelle</h2>
-        <p>Bei „Bestandteil finden“ antwortest du direkt im Modell oben.</p>
+        <p>Bei „Bestandteil finden“ antwortest du direkt im Modell oben oder über die Namensliste.</p>
       </div>
       <div class="ue-wahl" role="group" aria-label="Übung wählen">
         <button type="button" data-uebung="finden" aria-pressed="false">Bestandteil finden</button>
         <button type="button" data-uebung="art" aria-pressed="false">Tier oder Pflanze?</button>
-        <output id="ue-punkte" class="punkte" aria-label="Richtig gelöst">0 / 0</output>
+        <output id="ue-punkte" class="punkte" aria-label="Im ersten Versuch richtig von beantworteten Aufgaben" title="Im ersten Versuch richtig / beantwortet">0 / 0</output>
       </div>
     </div>
     <div class="ue-feld" id="ue-feld">

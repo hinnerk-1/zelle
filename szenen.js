@@ -173,7 +173,7 @@ export const erklaerbilder = {
     <rect x="78" y="22" width="124" height="70" rx="6" fill="none" stroke="#b8456f" stroke-width="2"/>
     <ellipse cx="112" cy="44" rx="20" ry="9" fill="#5f9c49"/><ellipse cx="170" cy="72" rx="20" ry="9" fill="#5f9c49"/>
     ${mito(160, 40)}${mito(112, 72)}
-    ${txt(140, 114, "Pflanzenzelle: Chloroplasten und Mitochondrien")}`, "Pflanzenzelle mit Chloroplasten und Mitochondrien"),
+    ${txt(140, 114, "Blattzelle: Chloroplasten und Mitochondrien")}`, "Grüne Blattzelle mit Chloroplasten und Mitochondrien"),
   wand: () => klein(`
     <rect width="280" height="120" fill="#f7f2ec"/>
     <rect x="24" y="20" width="232" height="18" fill="#cfcb98"/><rect x="24" y="40" width="232" height="6" fill="#d9789a"/><rect x="24" y="46" width="232" height="44" fill="#f8dde6"/>

@@ -12,7 +12,11 @@ let filterWert = "all";
 let modell = null;
 
 // ---------- Modell ----------
-try {
+// Ohne WebGL gar nicht erst starten: Die Namensliste ersetzt dann das Antippen im Modell.
+const hatWebGL = (() => {
+  try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; }
+})();
+if (hatWebGL) try {
   const { baueModell } = await import("./modell.js");
   modell = baueModell($("modell"), {
     onPick: (id) => waehle(id, true),
@@ -22,7 +26,7 @@ try {
 } catch (e) {
   console.error(e);
 }
-if (!modell) $("kein3d").hidden = false;
+if (!modell) { $("kein3d").hidden = false; document.querySelector(".held").classList.add("ohne3d"); }
 
 // ---------- Hervorheben ----------
 const sel = $("filter");
@@ -65,7 +69,8 @@ function baueTeileliste() {
 function waehle(id, ausModell) {
   if (aufgabe.aktiv) { pruefeFinden(id); }
   auswahl = id;
-  $("liste").open = false;
+  // Während der Übung und ohne Modell bleibt die Liste offen, damit der Fokus nicht verloren geht
+  if (!aufgabe.aktiv && modell) $("liste").open = false;
   aktualisiere();
 }
 
@@ -82,7 +87,7 @@ function aktualisiere() {
   $("anleitung").hidden = !!t || aufgabe.aktiv;
   $("detail").hidden = !t;
   if (!t) return;
-  $("d-gruppe").textContent = gruppenText[t.group];
+  $("d-gruppe").textContent = t.gruppe || gruppenText[t.group];
   $("d-name").textContent = t.name;
   $("d-rolle").textContent = t.role;
   $("d-bild").innerHTML = szenen[auswahl]();
@@ -92,8 +97,10 @@ function aktualisiere() {
 
 
 // ---------- Übung: Bestandteil finden (im Modell) ----------
+// Gezählt wird beim ersten Antwortversuch einer Aufgabe; als richtig zählt nur ein Treffer im ersten Versuch.
 const aufgabe = { aktiv: false, i: 0, geloest: false, versuche: 0 };
 let punkte = 0, gestellt = 0;
+const imVersuch = (n) => (n <= 1 ? "" : ` – im ${["", "", "zweiten", "dritten"][n] || n + "."} Versuch`);
 const zaehle = () => { $("ue-punkte").textContent = `${punkte} / ${gestellt}`; };
 const mischen = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
 let findeReihe = mischen(findeAufgaben), artReihe = mischen(artAufgaben);
@@ -114,33 +121,41 @@ function zeigeFinden() {
   $("ue-optionen").replaceChildren();
   $("ue-rueck").textContent = "";
   $("ue-weiter").hidden = true;
-  gestellt++; zaehle();
+  $("liste-titel").textContent = "Antwort aus der Liste";
+  $("liste").open = !modell;
 }
 function pruefeFinden(id) {
   if (aufgabe.geloest) return;
   const f = findeReihe[aufgabe.i % findeReihe.length];
   const rueck = $("a-rueck");
   if (art !== f.cell) { rueck.textContent = `Wechsle zur ${f.cell === "plant" ? "Pflanzenzelle" : "Tierzelle"}.`; return; }
+  if (aufgabe.versuche === 0) gestellt++;
+  aufgabe.versuche++;
   if (id === f.answer) {
     aufgabe.geloest = true;
-    if (aufgabe.versuche === 0) punkte++;
+    if (aufgabe.versuche === 1) punkte++;
     zaehle();
-    rueck.textContent = `Richtig: ${teile[id].name}.`;
+    rueck.textContent = `Richtig${imVersuch(aufgabe.versuche)}: ${teile[id].name}.`;
     rueck.className = "a-rueck richtig";
     $("a-weiter").hidden = false;
     $("a-weiter").focus({ preventScroll: true });
   } else {
-    aufgabe.versuche++;
+    zaehle();
     rueck.textContent = `Das ist ${artikel(id)}. Tipp: ${f.hint}`;
     rueck.className = "a-rueck falsch";
   }
 }
 const artikel = (id) => ({ membrane: "die Zellmembran", wall: "die Zellwand", plasma: "das Zellplasma", nucleus: "der Zellkern", er: "das ER", golgi: "der Golgi-Apparat", vacuole: "die Zentralvakuole", ribosomes: "ein Ribosom", mitochondria: "ein Mitochondrium", chloroplasts: "ein Chloroplast", lysosomes: "ein Lysosom" })[id];
 
-function beendeFinden() {
+function verlasseFinden() {
   aufgabe.aktiv = false;
   $("aufgabe").hidden = true;
   $("tafel").classList.remove("uebt");
+  $("liste-titel").textContent = "Bestandteile";
+  aktualisiere();
+}
+function beendeFinden() {
+  verlasseFinden();
   document.querySelectorAll("[data-uebung]").forEach((b) => b.setAttribute("aria-pressed", "false"));
   $("ue-frage").textContent = "Wähle eine Übung.";
 }
@@ -148,26 +163,29 @@ $("a-weiter").addEventListener("click", () => { aufgabe.i++; zeigeFinden(); });
 $("a-ende").addEventListener("click", () => { beendeFinden(); $("uebung").scrollIntoView({ behavior: scrollArt(), block: "start" }); });
 
 // ---------- Übung: Tier oder Pflanze? ----------
-let artI = 0, artGeloest = false;
+let artI = 0, artGeloest = false, artVersuche = 0;
 function zeigeArt() {
   const f = artReihe[artI % artReihe.length];
-  artGeloest = false;
+  artGeloest = false; artVersuche = 0;
   $("ue-frage").textContent = f.prompt + " Ist das eine Tierzelle, eine Pflanzenzelle oder passt beides?";
   const box = $("ue-optionen"); box.replaceChildren();
   for (const [wert, text] of [["animal", "Tierzelle"], ["plant", "Pflanzenzelle"], ["both", "Beide"]]) {
     const b = document.createElement("button"); b.type = "button"; b.textContent = text;
     b.addEventListener("click", () => {
       if (artGeloest) return;
+      if (b.classList.contains("falsch")) return;
       const ok = wert === f.answer;
+      if (artVersuche === 0) gestellt++;
+      artVersuche++;
       b.classList.add(ok ? "richtig" : "falsch");
-      $("ue-rueck").textContent = ok ? `Richtig. ${f.why}` : "Noch nicht. Schau dir beide Zellen oben noch einmal an.";
+      $("ue-rueck").textContent = ok ? `Richtig${imVersuch(artVersuche)}. ${f.why}` : "Noch nicht. Schau dir beide Zellen oben noch einmal an.";
       $("ue-rueck").className = "ue-rueck " + (ok ? "richtig" : "falsch");
-      if (ok) { artGeloest = true; if (!box.querySelector(".falsch")) punkte++; zaehle(); $("ue-weiter").hidden = false; }
+      if (ok) { artGeloest = true; if (artVersuche === 1) punkte++; $("ue-weiter").hidden = false; }
+      zaehle();
     });
     box.append(b);
   }
   $("ue-rueck").textContent = ""; $("ue-weiter").hidden = true;
-  gestellt++; zaehle();
 }
 $("ue-weiter").addEventListener("click", () => { artI++; zeigeArt(); $("ue-optionen").querySelector("button")?.focus(); });
 
@@ -177,7 +195,7 @@ document.querySelectorAll("[data-uebung]").forEach((b) => b.addEventListener("cl
     zeigeFinden();
     document.querySelector(".held").scrollIntoView({ behavior: scrollArt(), block: "start" });
   } else {
-    if (aufgabe.aktiv) { aufgabe.aktiv = false; $("aufgabe").hidden = true; $("tafel").classList.remove("uebt"); aktualisiere(); }
+    if (aufgabe.aktiv) verlasseFinden();
     zeigeArt();
   }
 }));

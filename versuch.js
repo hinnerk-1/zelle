@@ -40,6 +40,30 @@ const pen = experiment.getContext("2d");
 const observation = document.getElementById("observation");
 const modes = document.querySelectorAll("[data-mode]");
 let dunkel = modes[1].getAttribute("aria-pressed") === "true";
+const zeitNow = () => Number(document.getElementById("time").value) / 1000;
+
+// Zuckervorrat als fortlaufender Verlauf: Wer umschaltet, behält den aktuellen Vorrat,
+// erst danach steigt (Licht) oder sinkt (Dunkel) er. Die Schaltpunkte werden gemerkt,
+// damit Zurückspulen und erneutes Abspielen denselben Verlauf zeigen.
+const ZUCKER_START = 6, ZUCKER_MAX = 10, RATE_LICHT = 4, RATE_DUNKEL = -5; // Stück pro Versuchsdauer
+let wechsel = [{ p: 0, dunkel }];
+function dunkelBei(p) {
+  let d = wechsel[0].dunkel;
+  for (const w of wechsel) if (w.p <= p) d = w.dunkel;
+  return d;
+}
+function zuckerBei(p) {
+  let menge = ZUCKER_START;
+  for (let i = 0; i < wechsel.length && wechsel[i].p < p; i++) {
+    const bis = Math.min(p, i + 1 < wechsel.length ? wechsel[i + 1].p : 1);
+    menge += (wechsel[i].dunkel ? RATE_DUNKEL : RATE_LICHT) * (bis - wechsel[i].p);
+    menge = Math.max(0, Math.min(ZUCKER_MAX, menge));
+  }
+  return menge;
+}
+function knoepfeZeigen(d) {
+  modes.forEach(mode => mode.setAttribute("aria-pressed", String((mode.dataset.mode === "1") === d)));
+}
 
 function explain(message) {
   if (observation.textContent !== message) observation.textContent = message;
@@ -61,12 +85,17 @@ const refresh = timeline(progress => {
 }, 8000);
 
 modes.forEach(button => button.onclick = () => {
+  const p = zeitNow();
   dunkel = button.dataset.mode === "1";
-  modes.forEach(mode => mode.setAttribute("aria-pressed", String(mode === button)));
+  // ab jetzt gilt die neue Beleuchtung; spätere, schon gemerkte Schaltpunkte entfallen
+  wechsel = wechsel.filter(w => w.p < p);
+  wechsel.push({ p, dunkel });
+  knoepfeZeigen(dunkel);
   refresh();
 });
 document.getElementById("reset").onclick = () => {
   const time = document.getElementById("time");
+  wechsel = [{ p: 0, dunkel }];
   time.value = 0; time.oninput();
 };
 new ResizeObserver(refresh).observe(experiment);
@@ -184,7 +213,8 @@ function mitochondrium(x, y, rx, aktiv, puls) {
 
 // ---------- Szene ----------
 function zeichne(p, W, H) {
-  const nacht = dunkel;
+  const nacht = dunkelBei(p);
+  if (nacht !== dunkel) { dunkel = nacht; knoepfeZeigen(dunkel); }
   const schmal = W < 600;
   // Präparat-Grund
   let g = pen.createRadialGradient(W * 0.12, H * 0.1, 10, W * 0.5, H * 0.5, W * 0.85);
@@ -231,8 +261,8 @@ function zeichne(p, W, H) {
   }
   etikett(nacht ? "Licht aus" : "Licht", L[0] + (schmal ? 76 : 92), L[1], { gross: schmal ? 16 : 14, hell: nacht });
 
-  // Zuckervorrat: wächst im Licht, schrumpft im Dunkeln
-  const menge = Math.round(nacht ? mix(9, 4, p) : mix(6, 10, p));
+  // Zuckervorrat: wächst im Licht, schrumpft im Dunkeln – ohne Sprung beim Umschalten
+  const menge = Math.round(zuckerBei(p));
   const r = schmal ? 13 : 14;
   const plaetze = [[0, 0], [1, 0], [-1, 0], [0.5, -0.87], [-0.5, -0.87], [0.5, 0.87], [-0.5, 0.87], [1.5, -0.87], [-1.5, 0.87], [1.5, 0.87]];
   for (let i = 0; i < menge; i++) {

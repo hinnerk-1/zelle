@@ -34,14 +34,14 @@ export const teile = {
     role: "Die Zellwand liegt außen um die Zellmembran und gibt der Pflanzenzelle Stabilität und Form.",
     analogy: "Stützmauer", example: "Wie eine Stützmauer hält sie die Form auch unter Druck.",
     limit: "Die Zellwand ist durchlässig. Den Stoffaustausch regelt die Membran darunter." },
-  chloroplasts: { name: "Chloroplasten", group: "plant", tags: ["energy"],
+  chloroplasts: { name: "Chloroplasten", group: "plant", gruppe: "Nur in grünen Pflanzenzellen", tags: ["energy"],
     role: "In Chloroplasten nutzt die Pflanze Lichtenergie, um bei der Fotosynthese Zucker aufzubauen.",
     analogy: "Solaranlage", example: "Wie eine Solaranlage nutzen sie Licht als Energiequelle.",
     limit: "Chloroplasten bauen Zucker auf. Solarzellen erzeugen elektrischen Strom." },
   vacuole: { name: "Zentralvakuole", group: "plant", tags: [],
     role: "Die große Zentralvakuole speichert Wasser und gelöste Stoffe. Der Druck ihres Inhalts stützt die Pflanzenzelle.",
     analogy: "Wassertank", example: "Wie ein Tank speichert sie Flüssigkeit, bis sie gebraucht wird.",
-    limit: "Ein Tank stützt nichts. Die Vakuole drückt von innen gegen die Wand und hält so die Zelle prall." },
+    limit: "Ein Tank stützt nichts. In die Vakuole strömt Wasser ein. Sie drückt über die Zellmembran gegen die Zellwand, und die feste Wand hält dagegen. So bleibt die Zelle prall." },
   lysosomes: { name: "Lysosomen", group: "animal", tags: [],
     role: "Lysosomen zerlegen Stoffe und alte Zellbestandteile. Die Zelle kann viele Bausteine wiederverwenden.",
     analogy: "Wertstoffhof", example: "Wie auf dem Wertstoffhof wird Altes zerlegt, damit die Materialien wieder nutzbar werden.",
@@ -84,9 +84,9 @@ export const findeAufgaben = [
 
 // Tier oder Pflanze?
 export const artAufgaben = [
-  { prompt: "Eine Zelle hat Chloroplasten und eine Zellwand.", answer: "plant", why: "Zellwand und Chloroplasten gibt es nur in der Pflanzenzelle." },
+  { prompt: "Eine Zelle hat Chloroplasten und eine Zellwand.", answer: "plant", why: "Zellwand und Chloroplasten passen zur Pflanzenzelle, zum Beispiel aus einem grünen Blatt. Tierzellen haben beides nicht." },
   { prompt: "Eine Zelle hat Mitochondrien.", answer: "both", why: "Tier- und Pflanzenzellen betreiben Zellatmung und haben Mitochondrien." },
-  { prompt: "Eine Zelle hat keine Zellwand und ist rundlich.", answer: "animal", why: "Ohne Zellwand bestimmt nur die Membran die Form, so wie bei der Tierzelle." },
+  { prompt: "Eine Zelle hat keine Zellwand und ist rundlich.", answer: "animal", why: "In unseren beiden Modellen passt die Zelle ohne Zellwand zum Tier. Ein Gerüst aus feinen Fasern gibt ihr Form und Halt. Auch Nachbarzellen beeinflussen ihre Form." },
   { prompt: "Eine Zelle hat eine große Zentralvakuole.", answer: "plant", why: "Die große Vakuole speichert Wasser und stützt die Pflanzenzelle." },
   { prompt: "Eine Zelle hat einen Zellkern, eine Membran und Ribosomen.", answer: "both", why: "Diese Bestandteile haben beide Zellarten." },
   { prompt: "In der Zelle zerlegen Lysosomen alte Zellteile.", answer: "animal", why: "Lysosomen zeigt das Tierzellmodell. In Pflanzen übernimmt die Vakuole ähnliche Aufgaben." }
@@ -99,7 +99,7 @@ export const stolpersteine = [
   { claim: "Zellen sind flach wie im Schulbuch.", bild: "raum",
     answer: "Nein. Zellen sind räumlich. Das Buch zeigt einen Schnitt, so wie dieses Modell eine Hälfte aufschneidet." },
   { claim: "Pflanzenzellen haben keine Mitochondrien.", bild: "mito",
-    answer: "Doch. Auch Pflanzenzellen betreiben Zellatmung. Sie haben Mitochondrien und Chloroplasten." },
+    answer: "Doch. Unsere grüne Blattzelle hat Chloroplasten und Mitochondrien. Auch Wurzelzellen ohne Chloroplasten benötigen ATP. Woher bekommen sie Zucker? Aus anderen Pflanzenteilen: Die Blätter bilden ihn, die Pflanze leitet ihn bis in die Wurzel." },
   { claim: "Die Zellwand ersetzt die Zellmembran.", bild: "wand",
     answer: "Nein. Die Pflanzenzelle hat beides: Die Wand stützt, die Membran darunter regelt den Stoffaustausch." },
   { claim: "Der Zellkern ist das Gehirn der Zelle.", bild: "kern",

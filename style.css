@@ -132,7 +132,7 @@ select {
 .liste summary::-webkit-details-marker { display: none; }
 .liste summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border: solid var(--tinte); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .liste[open] summary::after { transform: translateY(2px) rotate(-135deg); }
-.liste summary span { color: var(--leise); font-weight: 500; }
+.liste summary #liste-zahl { color: var(--leise); font-weight: 500; }
 .teile { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .teile button { text-align: left; font-weight: 500; font-size: .875rem; padding: 0 12px; }
 .teile button.gedaempft { opacity: .45; }
@@ -163,8 +163,19 @@ select {
 .falsch { color: var(--rot); }
 .a-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px -8px -4px 0; }
 .a-kopf button { min-height: 44px; padding: 0 12px; border-color: transparent; font-weight: 500; color: var(--leise); }
-/* Während einer Übung: nur Aufgabe, Rückmeldung, Name und Szene */
-.tafel.uebt .liste, .tafel.uebt .d-rolle, .tafel.uebt .grenze, .tafel.uebt .detail .kicker { display: none; }
+/* Während einer Übung: Aufgabe, Rückmeldung, Namensliste als zweiter Antwortweg (eingeklappt), Name und Szene */
+.tafel.uebt .d-rolle, .tafel.uebt .grenze, .tafel.uebt .detail .kicker { display: none; }
+.tafel.uebt .steuerung { order: 1; }
+.tafel.uebt .aufgabe { order: 2; }
+.tafel.uebt .liste { order: 3; }
+.tafel.uebt .detail { order: 4; }
+/* offene Liste in der Übung: Rückmeldung nennt den Namen, Szene kompakt daneben beschriftet */
+.tafel.uebt .liste[open] ~ .detail h2 { display: none; }
+.tafel.uebt .liste[open] ~ .detail .szene { display: grid; grid-template-columns: 55% 1fr; align-items: center; }
+.tafel.uebt .liste[open] ~ .detail .szene figcaption { padding: 8px 12px; }
+/* ohne WebGL: das leere Zellfeld nimmt keinen Platz weg */
+.ohne3d .modell { min-height: 0; }
+.ohne3d .kein3d { position: static; margin: 16px; }
 
 /* ---------- Abschnitte ---------- */
 main > section:not(.held) { margin-top: 48px; }
@@ -277,6 +288,9 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   #ue-weiter { width: 100%; }
   .masstab figure { padding: 16px; }
   .masstab text { font-size: 24px; }
+}
+@media (max-width: 900px) {
+  .ohne3d .modell { height: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
