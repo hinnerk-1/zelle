@@ -631,6 +631,19 @@ export function baueModell(host, { onPick, onReady, namen = {}, etikett, fuehrun
       ausgewaehlt = id;
     },
     setFilter(set) { filterSet = set; },
+    // Kamera in der Kugelbahn um das Zellziel zu neuer Neigung und Drehung fahren (z. B. seitlich auf die Schnittfläche)
+    ansicht(polar, azimut, ms = 1200) {
+      const v = camera.position.clone().sub(controls.target), r = v.length();
+      const p0 = Math.acos(v.y / r), a0 = Math.atan2(v.x, v.z), start = performance.now();
+      const schritt = (n) => {
+        const k = reduziert.matches ? 1 : Math.min(1, (n - start) / ms), e = glatt(k);
+        const p = lerp(p0, polar, e), a = lerp(a0, azimut, e);
+        camera.position.set(controls.target.x + r * Math.sin(p) * Math.sin(a), controls.target.y + r * Math.cos(p), controls.target.z + r * Math.sin(p) * Math.cos(a));
+        controls.update();
+        if (k < 1) requestAnimationFrame(schritt);
+      };
+      requestAnimationFrame(schritt);
+    },
     setUebung(an) {
       uebung = !!an;
       if (uebung) vorschau = null;

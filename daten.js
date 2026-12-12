@@ -6,7 +6,7 @@ export const teile = {
     role: "Im Zellkern liegt der größte Teil der DNA. Ihre Informationen werden unter anderem für die Herstellung von Proteinen gebraucht.",
     analogy: "Bibliothek", example: "Wie in einer Bibliothek liegen hier Baupläne, die man nachlesen und abschreiben kann.",
     limit: "Der Zellkern verwahrt Erbinformation und beteiligt sich an ihrer Nutzung. Er denkt und entscheidet nicht wie ein Gehirn." },
-  membrane: { name: "Zellmembran", group: "both", tags: ["transport"],
+  membrane: { name: "Zellmembran", group: "both", tags: ["transport", "boundary"],
     role: "Die Zellmembran grenzt das Zellinnere ab und regelt, welche Stoffe hinein- oder hinausgelangen.",
     analogy: "Tür mit Einlasskontrolle", example: "Wie am Einlass kommen nur bestimmte Stoffe durch bestimmte Durchgänge.",
     limit: "Die Membran hat viele verschiedene Durchgänge. Manche kleinen Stoffe gelangen auch direkt hindurch." },
@@ -30,7 +30,7 @@ export const teile = {
     role: "Im wässrigen Inneren der Zelle liegen die Zellbestandteile. Dort laufen zahlreiche chemische Reaktionen ab.",
     analogy: "Gefülltes Becken", example: "Wie im Aquarium umgibt Flüssigkeit alles, was darin liegt.",
     limit: "Zellplasma ist dichter als Wasser und voller gelöster Stoffe und feiner Fasern." },
-  wall: { name: "Zellwand", group: "plant", tags: [],
+  wall: { name: "Zellwand", group: "plant", tags: ["boundary"],
     role: "Die Zellwand liegt außen um die Zellmembran und gibt der Pflanzenzelle Stabilität und Form.",
     analogy: "Stützmauer", example: "Wie eine Stützmauer hält sie die Form auch unter Druck.",
     limit: "Die Zellwand ist durchlässig. Den Stoffaustausch regelt die Membran darunter." },
@@ -60,7 +60,8 @@ export const filter = [
   ["both", "In beiden Zellen"],
   ["energy", "Energie"],
   ["plan", "Bauplan"],
-  ["transport", "Transport"]
+  ["transport", "Transport"],
+  ["boundary", "Zellgrenze"]
 ];
 
 export function passt(id, wert) {
@@ -97,13 +98,13 @@ export const stolpersteine = [
   { claim: "Pflanzen betreiben nur nachts Zellatmung.", bild: "atmung",
     answer: "Nein. Mitochondrien arbeiten Tag und Nacht, denn die Zelle braucht immer ATP. Nachts ruht nur die Fotosynthese." },
   { claim: "Zellen sind flach wie im Schulbuch.", bild: "raum",
-    answer: "Nein. Zellen sind räumlich. Das Buch zeigt einen Schnitt, so wie dieses Modell eine Hälfte aufschneidet." },
+    answer: "Nein. Zellen sind räumlich. Das Buch zeigt einen Schnitt, so wie dieses Modell eine Hälfte aufschneidet. Von der Seite siehst du, wie tief die Zelle ist." },
   { claim: "Pflanzenzellen haben keine Mitochondrien.", bild: "mito",
     answer: "Doch. Unsere grüne Blattzelle hat Chloroplasten und Mitochondrien. Auch Wurzelzellen ohne Chloroplasten benötigen ATP. Woher bekommen sie Zucker? Aus anderen Pflanzenteilen: Die Blätter bilden ihn, die Pflanze leitet ihn bis in die Wurzel." },
   { claim: "Die Zellwand ersetzt die Zellmembran.", bild: "wand",
-    answer: "Nein. Die Pflanzenzelle hat beides: Die Wand stützt, die Membran darunter regelt den Stoffaustausch." },
+    answer: "Nein. Die Pflanzenzelle hat beides: Die Wand stützt, die Membran darunter regelt den Stoffaustausch. Bei „Zellgrenze“ leuchten beide, die Membran liegt innen." },
   { claim: "Der Zellkern ist das Gehirn der Zelle.", bild: "kern",
-    answer: "Nur halb. Der Zellkern verwahrt die Baupläne, er denkt aber nicht. Die Arbeit der Zelle entsteht aus dem Zusammenspiel vieler Bestandteile." },
+    answer: "Nur halb. Der Zellkern verwahrt die Baupläne, er denkt aber nicht. Bei „Bauplan“ leuchten auch ER und Ribosomen: Die Arbeit der Zelle entsteht aus dem Zusammenspiel vieler Bestandteile." },
   { claim: "Alle Zellen sehen gleich aus.", bild: "formen",
-    answer: "Nein. Form und Ausstattung passen zur Aufgabe: Nervenzellen sind lang gestreckt, rote Blutkörperchen haben keinen Kern." }
+    answer: "Nein. Schon diese beiden Zellen sehen verschieden aus: Wechsle zwischen Pflanze und Tier. Form und Ausstattung passen zur Aufgabe: Nervenzellen sind lang gestreckt, rote Blutkörperchen haben keinen Kern." }
 ];

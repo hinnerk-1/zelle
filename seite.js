@@ -233,20 +233,39 @@ document.querySelectorAll("[data-uebung]").forEach((b) => b.addEventListener("cl
   }
 }));
 
-// ---------- Stolpersteine ----------
+// ---------- Stolpersteine: jede Karte stellt das Modell oder den Versuch passend ein ----------
+const zumModell = () => document.querySelector(".held").scrollIntoView({ behavior: scrollArt(), block: "start" });
+const stelle = (a, f, id) => {
+  if (aufgabe.aktiv) beendeFinden();
+  if (art !== a) setzeArt(a);
+  filterWert = f; sel.value = f;
+  auswahl = id || null;
+  aktualisiere();
+  zumModell();
+};
+const PRUEFEN = {
+  atmung: () => { // Versuch „Licht aus“ von vorn
+    $("versuch").scrollIntoView({ behavior: scrollArt(), block: "start" });
+    document.querySelector('[data-mode="1"]').click();
+    $("reset").click();
+    if (!reduziert.matches) setTimeout(() => $("play").click(), 500);
+  },
+  raum: () => { stelle("plant", "all"); modell?.ansicht(1.1, 0.7); },                    // seitlich auf die Schnittfläche
+  mito: () => stelle("plant", "energy", "mitochondria"),                                 // Chloroplasten und Mitochondrien nebeneinander
+  wand: () => stelle("plant", "boundary", "membrane"),                                   // Wand und Membran liegen beide an der Grenze
+  kern: () => stelle("animal", "plan", "nucleus"),                                       // der Kern arbeitet im Team: Bauplan
+  formen: () => { stelle("animal", "all"); setTimeout(() => { if (!reduziert.matches) setzeArt("plant"); }, 1800); } // schon Tier und Pflanze unterscheiden sich
+};
 for (const s of stolpersteine) {
   const karte = document.createElement("article");
   karte.className = "stein";
   const id = "st-" + s.bild;
   karte.innerHTML = `<blockquote>„${s.claim}“</blockquote>
-    <button type="button" aria-expanded="false" aria-controls="${id}">Aufdecken</button>
-    <div class="aufgedeckt" id="${id}" hidden><div class="erklaerbild">${erklaerbilder[s.bild]()}</div><p>${s.answer}</p></div>`;
-  const knopf = karte.querySelector("button");
-  knopf.addEventListener("click", () => {
-    const offen = knopf.getAttribute("aria-expanded") === "true";
-    knopf.setAttribute("aria-expanded", String(!offen));
-    knopf.textContent = offen ? "Aufdecken" : "Zudecken";
-    karte.querySelector(".aufgedeckt").hidden = offen;
+    <button type="button" aria-controls="${id}">Im Modell prüfen</button>
+    <div class="aufgedeckt" id="${id}" hidden>${s.bild === "formen" ? `<div class="erklaerbild">${erklaerbilder[s.bild]()}</div>` : ""}<p>${s.answer}</p></div>`;
+  karte.querySelector("button").addEventListener("click", () => {
+    karte.querySelector(".aufgedeckt").hidden = false;
+    PRUEFEN[s.bild]();
   });
   $("steine").append(karte);
 }
