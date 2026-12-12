@@ -28,3 +28,7 @@ Prüfbericht 12.12.2026: Chrome ohne Anzeige (Playwright, SwiftShader) bei 1280 
 
 
 Bildschirmfotos in Chrome ohne Anzeige mit WebGL (SwiftShader): 390 × 844, 820 × 1180 und 1180 × 820, außerdem die ganze Seite bei 390 und 1180 px, Etikett und Szene mit gewähltem Bestandteil ohne Scrollen sichtbar, Übung „Bestandteil finden“ mit falscher Antwort, Tier/Pflanze-Wechsel und aufgedeckte Stolpersteine. Laufende Übung und Versuch bei 1180 × 820, 820 × 1180 und 390 × 844 geprüft. Gewählte Knöpfe haben einen Kontrast von 6,8:1. Die Seite meldete keine Fehler. Für die Weiterarbeit pro Assistent einen getrennten Worktree und einen Aufgabenbranch verwenden, siehe `AGENTS.md`.
+
+## Browser-Icon
+
+Der Seitentitel im Browser-Tab hat ein eigenes PNG-Favicon. Das Icon wurde bei 16 Pixeln visuell geprüft. Der relative Pfad und die PNG-Datei wurden im lokalen Stand geprüft.
