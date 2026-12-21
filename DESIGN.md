@@ -1,0 +1,9 @@
+# Die Zelle als anatomisches Präparat
+
+Referenz ist die [veröffentlichte Fassung des Augenmodells](https://lernmodelle.igs-del-fit.de/modelle/modellauge-3d/). Sie gibt den kompakten Kopf mit Modellgrenzen, Lernweg und Zurücksetzen vor. Pro Station führt eine Leitfrage zum Präparat. Kurze Erklärungen und die auswählbare Namensliste stehen in einer schmalen Kontextspalte. Im iPad-Hochformat und auf dem Smartphone folgen sie direkt auf das Bild.
+
+- **Material und Typografie.** Cremefarbenes Papier (#f6eee5), dunkle Tinte (#282725) und Petrol (#086c68) für Auswahl und Hauptaktionen. Georgia steht im Titel und in fachlichen Zwischenüberschriften. Die Leitfragen und Bedienelemente verwenden Systemschrift. Die Bildränder gehen weich in den Papiergrund über.
+- **Bildauswahl.** Bildpunkte sitzen in Prozentkoordinaten auf der vollständigen, unbeschnittenen Bildfläche. Nur der ausgewählte Punkt trägt auf größeren Bildschirmen ein Etikett. Die 44-Pixel-Trefferflächen bleiben auch bei kleinen sichtbaren Punkten erhalten. Wahlfelder bieten denselben Zugang per Touch und Tastatur. „Bildpunkte“ schaltet die Überlagerung in der Zellansicht aus.
+- **Vergleich.** Der Zelltyp lässt sich wechseln, während gemeinsame Strukturen und der gewählte Filter erhalten bleiben. Die sechs Filteroptionen neben der Gesamtauswahl erscheinen in der Vergleichsstation.
+- **Funktionspräparate.** Der Lichtversuch nutzt eine qualitative Zeitachse. Der Proteinweg und der Turgorvergleich bleiben auf den Bildern stehen. Manuelle Schritte markieren die jeweils gemeinten Stellen. Bei reduzierter Bewegung wird auch die Zeitachse schrittweise bedient.
+- **Räumlichkeit.** Die Hauptbilder zeigen gleichzeitig Schnittebene und sichtbare Seitenfläche. Die Übung vergleicht das räumliche Gebilde mit einem flachen Schnittschema. Das frühere begrenzt drehbare WebGL-Modell wurde dafür durch die illustrierten Präparate ersetzt.

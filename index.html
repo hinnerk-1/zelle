@@ -2,167 +2,297 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Eine Tier- und eine Pflanzenzelle als räumliches Modell zum Antippen – mit Alltagsvergleichen, Versuch, Übungen und Stolpersteinen.">
-  <meta name="theme-color" content="#f5ecef">
-  <title>Die Zelle · NW-Modellbaukasten</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Zelle">
-  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Pflanzen- und Tierzelle an interaktiven Schnittpräparaten erkunden, vergleichen und untersuchen.">
+  <meta name="theme-color" content="#f6eee5">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-title" content="Zelle">
+  <title>Die Zelle · Naturwissenschaftliches Lernmodell</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <script type="importmap">
-    { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    } }
-  </script>
   <script type="module" src="seite.js"></script>
-  <script src="versuch.js" defer></script>
 </head>
 <body>
-<main>
-  <header class="kopf wrap">
-    <div>
-      <p class="kicker">Biologie · Zellaufbau</p>
-      <h1>Die Zelle</h1>
+<main class="app">
+  <header class="top">
+    <div class="brand">Die Zelle</div>
+    <div class="top-actions">
+      <button type="button" class="quiet" id="limits">Modellgrenzen</button>
+      <button type="button" id="learn" aria-expanded="false" aria-controls="lesson-nav">Lernweg</button>
+      <button type="button" id="reset-view">Zurücksetzen</button>
+      <button type="button" id="prev-lesson" hidden>‹ Zurück</button>
+      <button type="button" id="next-lesson" class="primary"><span id="next-label">Weiter: Vergleich ›</span><span class="next-short" aria-hidden="true">Weiter ›</span></button>
     </div>
-    <p class="lead">Eine halbe Zelle, aufgeschnitten wie ein Präparat. Tippe auf einen Bestandteil.</p>
   </header>
 
-  <section class="held wrap" aria-label="Räumliches Zellmodell">
-    <div class="modell" id="modell">
-      <svg class="fuehrung" id="fuehrung" aria-hidden="true"><line id="f-linie"/><circle id="f-punkt" r="4"/></svg>
-      <p class="etikett" id="etikett" hidden></p>
-      <p class="kein3d" id="kein3d" hidden>Das räumliche Modell braucht WebGL. Wähle die Bestandteile über ihre Namen in der Liste.</p>
+  <nav class="lesson-nav" id="lesson-nav" aria-label="Lernweg" hidden></nav>
+
+  <div class="headline">
+    <h1 id="question" tabindex="-1">Was steckt in einer Zelle?</h1>
+    <p id="subtitle">Tippe einen Punkt im Schnittpräparat an oder wähle den Bestandteil nach Namen.</p>
+  </div>
+
+  <button type="button" class="back-row" id="return-model" hidden>‹ Zur Zellansicht</button>
+
+  <section id="view-model" aria-label="Zellpräparat">
+    <div class="specimen-foot model-tools">
+      <div class="segments" role="group" aria-label="Zelltyp">
+        <button type="button" data-art="plant" aria-pressed="true">Pflanzenzelle</button>
+        <button type="button" data-art="animal" aria-pressed="false">Tierzelle</button>
+      </div>
+      <label id="filter-box" class="inline-field" hidden>Hervorheben <select id="filter"></select></label>
+      <button type="button" class="quiet" id="show-points" aria-pressed="true">Bildpunkte</button>
     </div>
 
-    <aside class="tafel" id="tafel">
-      <div class="steuerung">
-        <div class="seg" role="group" aria-label="Zellart">
-          <button type="button" data-art="plant" aria-pressed="true" aria-label="Pflanzenzelle">Pflanze</button>
-          <button type="button" data-art="animal" aria-pressed="false" aria-label="Tierzelle">Tier</button>
+    <div class="exercise-prompt" id="find-prompt" hidden>
+      <div>
+        <h2 id="find-question" tabindex="-1"></h2>
+        <p id="find-feedback" class="feedback" role="status"></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="find-end">Beenden</button>
+        <button type="button" id="find-next" class="primary" hidden>Nächste Aufgabe</button>
+      </div>
+    </div>
+
+    <div class="museum">
+      <figure class="specimen">
+        <div class="image-plane">
+          <img id="plant-image" src="assets/images/plant-cell.webp" width="1800" height="1200"
+               alt="Schräg geöffnete Pflanzenzelle mit sichtbarer Schnittfläche und Außenwand" fetchpriority="high" decoding="async">
+          <img id="animal-image" src="assets/images/animal-cell.webp" width="1800" height="1200"
+               alt="Schräg geöffnete Tierzelle mit sichtbarer Schnittfläche und Außenmembran" loading="lazy" decoding="async" hidden>
+          <div class="pin-layer" id="cell-pins"></div>
         </div>
-        <label class="auswahl"><span class="sr">Hervorheben</span><select id="filter"></select></label>
+        <figcaption class="caption" id="cell-caption">Schnittpräparat · Fotosynthetisch aktive Pflanzenzelle</figcaption>
+      </figure>
+
+      <aside class="context" aria-label="Bestandteile der Zelle">
+        <div class="readout" id="cell-info" aria-live="polite">
+          <p class="muted" id="cell-group">In beiden Zelltypen</p>
+          <h2 id="cell-name">Zellkern</h2>
+          <p id="cell-role">Im Zellkern liegt der größte Teil der DNA. Ihre Informationen werden unter anderem für die Herstellung von Proteinen gebraucht.</p>
+        </div>
+        <button type="button" class="primary" id="open-detail">Detailpräparat öffnen</button>
+        <label class="stack-label" for="structure-select" id="structure-label">Bestandteil auswählen</label>
+        <select id="structure-select"></select>
+        <details id="analogy" class="disclosure">
+          <summary>Vergleich aus dem Alltag</summary>
+          <div id="analogy-image"></div>
+          <p id="analogy-text"></p>
+          <p class="muted" id="analogy-limit"></p>
+        </details>
+        <div id="compare-note" class="ruled" hidden>
+          <h2 id="compare-title">Gemeinsamkeiten</h2>
+          <p id="compare-text"></p>
+          <p class="muted" id="compare-task"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-detail" aria-label="Detailpräparat" hidden>
+    <div class="actions back-row">
+      <button type="button" id="close-detail">‹ Zur Zellansicht</button>
+      <button type="button" id="parent-detail" hidden>‹ Zum Mitochondrium</button>
+    </div>
+    <div class="museum">
+      <figure class="specimen">
+        <div class="image-plane" id="detail-plane">
+          <img id="image-cell-boundary" src="assets/images/cell-boundary.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" hidden>
+          <img id="image-nucleus" src="assets/images/nucleus.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" hidden>
+          <img id="image-chloroplast" src="assets/images/chloroplast.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" hidden>
+          <img id="image-mitochondrion" src="assets/images/mitochondrion.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" hidden>
+          <img id="image-atp-synthase" src="assets/images/atp-synthase.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" hidden>
+          <div class="pin-layer" id="detail-pins"></div>
+        </div>
+        <figcaption class="caption" id="detail-caption"></figcaption>
+      </figure>
+      <aside class="context" aria-label="Strukturen im Detailpräparat">
+        <div class="readout" id="detail-info" aria-live="polite">
+          <h2 id="detail-name"></h2>
+          <p id="detail-role"></p>
+        </div>
+        <div id="detail-choice">
+          <label class="stack-label" for="detail-select">Struktur auswählen</label>
+          <select id="detail-select"></select>
+        </div>
+        <button type="button" id="open-atp" hidden>ATP-Synthase ansehen</button>
+        <a class="action-link" id="detail-link" hidden></a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-energy" aria-label="Versuch zu Fotosynthese und Zellatmung" hidden>
+    <div class="actions">
+      <div class="segments" role="group" aria-label="Beleuchtung der Blattzelle">
+        <button type="button" data-mode="light" aria-pressed="true">Licht an</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Licht aus</button>
       </div>
-      <details class="liste" id="liste" open>
-        <summary><span id="liste-titel">Bestandteile</span> <span id="liste-zahl"></span></summary>
-        <div class="teile" id="teile" role="group" aria-label="Bestandteile nach Namen wählen"></div>
-      </details>
-      <div class="aufgabe" id="aufgabe" hidden>
-        <div class="a-kopf"><p class="kicker">Aufgabe <span id="a-stand"></span></p><button type="button" id="a-ende" class="leise">Beenden</button></div>
-        <p class="a-frage" id="a-frage" tabindex="-1"></p>
-        <p class="a-rueck" id="a-rueck" role="status"></p>
-        <button type="button" id="a-weiter" hidden>Nächste Aufgabe</button>
+    </div>
+
+    <div class="energy-scenes" id="energy-scenes">
+      <figure class="energy-process" id="photosynthesis">
+        <img src="assets/images/chloroplast.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Chloroplast mit gestapelten Thylakoiden">
+        <figcaption>
+          <h2>Fotosynthese im Chloroplasten</h2>
+          <p class="process-state" id="photosynthesis-state">Läuft bei Licht</p>
+          <p class="reaction" id="photosynthesis-reaction">Wasser + Kohlenstoffdioxid <span>→</span> Zucker + Sauerstoff</p>
+          <p class="muted">Die aufgenommene Lichtenergie steckt dann als chemisch gebundene Energie im Zucker.</p>
+        </figcaption>
+      </figure>
+      <figure class="energy-process">
+        <img src="assets/images/mitochondrion.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Mitochondrium mit gefalteter innerer Membran">
+        <figcaption>
+          <h2>Zellatmung mit Mitochondrien</h2>
+          <p class="process-state">Läuft bei Licht und im Dunkeln</p>
+          <p class="reaction">Zucker + Sauerstoff <span>→</span> Kohlenstoffdioxid + Wasser</p>
+          <p class="muted">Die Zelle stellt dabei unter anderem ATP bereit.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="experiment-controls">
+      <div class="time-controls">
+        <label for="time">Zeit im Versuch</label>
+        <input type="range" min="0" max="1000" value="0" id="time" aria-describedby="experiment-note">
+        <div class="actions">
+          <button type="button" id="play" class="primary">Abspielen</button>
+          <button type="button" id="reset-experiment">Versuch zurücksetzen</button>
+        </div>
       </div>
-      <div class="anleitung" id="anleitung">
-        <h2>Was steckt in einer Zelle?</h2>
-        <ol>
-          <li><strong>Antippen:</strong> Wähle einen Bestandteil direkt in der Zelle oder in der Liste.</li>
-          <li><strong>Drehen:</strong> Ziehe die Zelle zur Seite.</li>
-          <li><strong>Vergleichen:</strong> Schalte zwischen Pflanze und Tier um. Was kommt hinzu, was verschwindet?</li>
-        </ol>
+      <div class="reserve">
+        <h2>Zuckervorrat</h2>
+        <div class="reserve-track" aria-hidden="true"><div id="reserve-fill"></div></div>
+        <p id="observation" role="status"></p>
+        <p class="caption" id="experiment-note">Qualitatives Beispiel im Zeitraffer. Der Vorrat zeigt eine Tendenz.</p>
       </div>
-      <article class="detail" id="detail" hidden aria-live="polite">
-        <p class="kicker" id="d-gruppe"></p>
-        <h2 id="d-name"></h2>
-        <p class="d-rolle" id="d-rolle"></p>
-        <figure class="szene">
-          <div class="szene-bild" id="d-bild"></div>
-          <figcaption id="d-vergleich"></figcaption>
+    </div>
+  </section>
+
+  <section id="view-transport" aria-label="Vesikeltransport" hidden>
+    <div class="museum">
+      <figure class="specimen">
+        <div class="image-plane">
+          <img src="assets/images/endomembrane-system.webp" width="1560" height="1040" loading="lazy" decoding="async"
+               alt="Raues und glattes ER links, Transportbläschen dazwischen und Golgi-Apparat rechts">
+          <div class="pin-layer" id="transport-markers" aria-hidden="true"></div>
+        </div>
+        <figcaption class="caption">Links ER, in der Mitte Vesikel, rechts Golgi-Apparat</figcaption>
+      </figure>
+      <aside class="context" aria-label="Schritte des Vesikeltransports">
+        <label for="transport-select" class="stack-label">Schritt auswählen</label>
+        <select id="transport-select"></select>
+        <div class="readout" aria-live="polite">
+          <h2 id="transport-title"></h2>
+          <p id="transport-body"></p>
+        </div>
+        <div class="actions">
+          <button type="button" id="transport-prev">‹ Zurück</button>
+          <button type="button" id="transport-next" class="primary">Weiter ›</button>
+        </div>
+        <p class="muted">Viele Proteine bleiben im Zellplasma oder gelangen auf anderen Wegen an ihren Einsatzort.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-vacuole" aria-label="Zentralvakuole und Turgor" hidden>
+    <div class="museum">
+      <figure class="specimen">
+        <div class="image-plane wide-plane">
+          <img src="assets/images/vacuole-comparison.webp" width="1792" height="1008" loading="lazy" decoding="async"
+               alt="Links eine pralle Pflanzenzelle mit großer Zentralvakuole, rechts eine plasmolysierte Pflanzenzelle mit kleinerer Vakuole und abgelöstem Protoplasten">
+          <div class="pin-layer" id="vacuole-markers" aria-hidden="true"></div>
+        </div>
+        <figcaption class="comparison-caption"><span>Turgid (prall)</span><span>Plasmolysiert</span></figcaption>
+      </figure>
+      <aside class="context" aria-label="Veränderungen bei Wasserverlust">
+        <label for="vacuole-select" class="stack-label">In beiden Bildern hervorheben</label>
+        <select id="vacuole-select"></select>
+        <div class="readout" aria-live="polite">
+          <h2 id="vacuole-title"></h2>
+          <p id="vacuole-body"></p>
+        </div>
+        <p class="muted">Plasmolyse zeigt ausgeprägten Wasserverlust. Welken kann schon vorher beginnen.</p>
+      </aside>
+    </div>
+    <p class="caption">Die Organellen sind in beiden Bildern beispielhaft angeordnet und bleiben bei der Plasmolyse erhalten.</p>
+  </section>
+
+  <section id="view-practice" aria-label="Übungen und Stolpersteine" hidden>
+    <div class="practice">
+      <div class="actions">
+        <button type="button" class="primary" id="start-find">Bestandteil finden</button>
+        <button type="button" id="start-type">Tier oder Pflanze?</button>
+      </div>
+      <div class="type-task ruled" id="type-task" hidden>
+        <h2 id="type-question" tabindex="-1"></h2>
+        <div class="actions" id="type-options" role="group" aria-label="Zelltyp zuordnen">
+          <button type="button" data-answer="plant">Pflanzenzelle</button>
+          <button type="button" data-answer="animal">Tierzelle</button>
+          <button type="button" data-answer="both">Beide</button>
+        </div>
+        <p id="type-feedback" class="feedback" role="status"></p>
+        <div class="actions">
+          <button type="button" id="review-type">Im Präparat nachsehen</button>
+          <button type="button" class="primary" id="type-next" hidden>Nächste Aufgabe</button>
+        </div>
+      </div>
+
+      <details class="disclosure size-study" id="size-study">
+        <summary>Wie klein ist eine Zelle?</summary>
+        <figure>
+          <svg viewBox="0 0 640 168" role="img" aria-labelledby="size-title">
+            <title id="size-title">Gemeinsamer Maßstab. Zelle 30 Mikrometer, Haar 70 Mikrometer dick, feines Sandkorn 200 Mikrometer breit.</title>
+            <circle cx="60" cy="72" r="9" fill="#e2be97" stroke="#99634d" stroke-width="1.5"/>
+            <circle cx="58" cy="71" r="3" fill="#7c5989"/>
+            <path d="M165 51h230v42H165z" fill="#765644"/>
+            <path d="M167 63h226" stroke="#a57f64" stroke-width="3"/>
+            <path d="M474 56l31 -33 46 -11 35 25 8 38 -21 38 -45 15 -38 -20 -16 -22z" fill="#cfad78"/>
+            <path d="m506 37 37 -10 26 18" stroke="#a4824d" stroke-width="4" fill="none"/>
+            <g stroke="#53453a" fill="none" stroke-width="1.5">
+              <path d="M51 92v8m0 -4h18m0 -4v8M408 51h8m-4 0v42m-4 0h8M474 136v8m0 -4h120m0 -4v8"/>
+            </g>
+          </svg>
+          <figcaption><span>Zelle<br><strong>30 µm</strong></span><span>Haardicke<br><strong>70 µm</strong></span><span>Feines Sandkorn<br><strong>200 µm</strong></span></figcaption>
         </figure>
-        <p class="grenze"><strong>Grenze des Vergleichs</strong> <span id="d-grenze"></span></p>
-      </article>
-    </aside>
-  </section>
-
-  <section class="masstab wrap" aria-labelledby="masstab-titel">
-    <h2 id="masstab-titel" class="klein">Wie klein ist eine Zelle?</h2>
-    <figure>
-      <svg viewBox="0 0 640 176" role="img" aria-label="Größenvergleich im gleichen Maßstab: Zelle 30 Mikrometer, Haar 70 Mikrometer dick, feines Sandkorn 200 Mikrometer">
-        <g transform="translate(0 8)">
-          <circle cx="72" cy="66" r="9" fill="#f2c4d2" stroke="#b8456f" stroke-width="1.5"/><circle cx="70" cy="65" r="3" fill="#8a66b8"/>
-          <path d="M150 108 L392 24 L392 66 L150 150 Z" fill="#6b4a3a"/><path d="M150 120 L392 36" stroke="#8b6650" stroke-width="3"/>
-          <path d="M470 18 l58 -8 l52 22 l18 52 l-24 46 l-56 14 l-46 -22 l-16 -54 z" fill="#d9bf8c"/><path d="M486 40 l40 -10 l30 16" stroke="#c4a46b" stroke-width="4" fill="none"/>
-        </g>
-        <g font-family="Figtree, sans-serif" font-size="14" fill="#2a2236" text-anchor="middle">
-          <text x="72" y="168" font-weight="700">Zelle 30 µm</text>
-          <text x="271" y="168" font-weight="700">Haar 70 µm dick</text>
-          <text x="532" y="168" font-weight="700">Sandkorn 200 µm</text>
-        </g>
-      </svg>
-      <figcaption>Alles im gleichen Maßstab. 1000 µm sind 1 mm: Viele Tier- und Pflanzenzellen sind 10 bis 100 µm groß, also nur mit dem Mikroskop zu sehen.</figcaption>
-    </figure>
-  </section>
-
-  <section class="lernweg wrap" aria-labelledby="lernweg-titel">
-    <h2 id="lernweg-titel">Vom Rand zur Mitte</h2>
-    <ol class="schritte">
-      <li><span class="nr">1</span><strong>Abgrenzen</strong><span>Finde die Zellmembran in beiden Zellen. Wo liegt bei der Pflanze die Zellwand?</span></li>
-      <li><span class="nr">2</span><strong>Vergleichen</strong><span>Wähle „Energie“. Welche Bestandteile stellen in beiden Zellen Energie bereit?</span></li>
-      <li><span class="nr">3</span><strong>Erklären</strong><span>Wähle einen Bestandteil und beschreibe seine Aufgabe in einem eigenen Satz.</span></li>
-    </ol>
-  </section>
-
-  <section class="versuch wrap" id="versuch" aria-labelledby="frage">
-    <div class="v-text">
-      <p class="kicker">Versuch</p>
-      <h2 id="frage">Was macht eine Blattzelle bei Nacht?</h2>
-      <p>Schalte das Licht aus. Was passiert mit der Fotosynthese und mit der Zellatmung?</p>
-    </div>
-    <canvas id="experiment" width="1440" height="900" role="img"></canvas>
-    <div class="v-steuerung">
-      <div class="seg" role="group" aria-label="Beleuchtung"><button type="button" data-mode="0" aria-pressed="true">Licht an</button><button type="button" data-mode="1" aria-pressed="false">Licht aus</button></div>
-      <input type="range" min="0" max="1000" value="0" id="time" aria-label="Zeit im Versuch">
-      <div class="player">
-        <button type="button" id="play">Abspielen</button>
-        <button type="button" id="reset">Zurücksetzen</button>
-      </div>
-      <p id="observation" class="beobachtung" role="status"></p>
-      <details class="erklaerung"><summary>Wie lässt sich das erklären?</summary>
-        <p>Chloroplasten nutzen Licht, um aus Wasser und Kohlenstoffdioxid Zucker aufzubauen. Dabei wird Sauerstoff frei. Bei der Zellatmung wird Zucker mithilfe von Sauerstoff abgebaut, die Zelle gewinnt dabei ATP. Das gelingt auch im Dunkeln, solange Zucker und Sauerstoff da sind.</p>
+        <p>Alles im gleichen Maßstab. 1 000 µm entsprechen 1 mm. Viele Tier- und Pflanzenzellen sind 10 bis 100 µm groß.</p>
+        <details class="disclosure">
+          <summary>Wie viele Beispielzellen passen etwa in die Breite des Sandkorns?</summary>
+          <p>Etwa sieben. Das Sandkorn ist im Beispiel 200 µm breit, die Zelle 30 µm.</p>
+        </details>
       </details>
+
+      <section id="stolpersteine" class="ruled" aria-labelledby="misconception-title">
+        <h2 id="misconception-title">Stimmt das?</h2>
+        <div id="misconceptions"></div>
+      </section>
     </div>
   </section>
 
-  <section class="ueben wrap" id="uebung" aria-labelledby="ueben-titel">
-    <div class="abschnitt-kopf">
-      <div>
-        <p class="kicker">Üben</p>
-        <h2 id="ueben-titel">Finde es in der Zelle</h2>
-        <p>Bei „Bestandteil finden“ antwortest du direkt im Modell oben oder über die Namensliste.</p>
-      </div>
-      <div class="ue-wahl" role="group" aria-label="Übung wählen">
-        <button type="button" data-uebung="finden" aria-pressed="false">Bestandteil finden</button>
-        <button type="button" data-uebung="art" aria-pressed="false">Tier oder Pflanze?</button>
-        <output id="ue-punkte" class="punkte" aria-label="Im ersten Versuch richtig von beantworteten Aufgaben" title="Im ersten Versuch richtig / beantwortet">0 / 0</output>
-      </div>
+  <footer class="footer">
+    <span>Didaktisch vereinfachte Schnittpräparate · <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">Fachgrundlage</a></span>
+    <div class="actions">
+      <button type="button" id="review-back" hidden>Zurück zur Aufgabe</button>
+      <button type="button" id="bottom-next" class="primary">Weiter: Vergleich ›</button>
     </div>
-    <div class="ue-feld" id="ue-feld">
-      <p class="ue-frage" id="ue-frage">Wähle eine Übung.</p>
-      <div class="ue-optionen" id="ue-optionen" role="group" aria-label="Antwort wählen"></div>
-      <p class="ue-rueck" id="ue-rueck" role="status"></p>
-      <button type="button" id="ue-weiter" hidden>Weiter</button>
-    </div>
-  </section>
+  </footer>
 
-  <section class="stolpersteine wrap" id="stolpersteine" aria-labelledby="stolper-titel">
-    <div class="abschnitt-kopf">
-      <div>
-        <p class="kicker">Prüfen</p>
-        <h2 id="stolper-titel">Stimmt das? Prüfe es im Modell</h2>
-        <p>Diese Sätze hört man oft. Entscheide erst selbst, dann zeigt dir das Modell oder der Versuch die Antwort.</p>
-      </div>
-    </div>
-    <div class="steine" id="steine"></div>
-  </section>
-
-  <footer class="fuss wrap">Fachliche Grundlage: <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">OpenStax Biology 2e</a>. Das Modell ist vereinfacht, Größen und Anzahlen sind nicht maßstabsgetreu.</footer>
+  <dialog id="limits-dialog" aria-labelledby="limits-title">
+    <form method="dialog">
+      <h2 id="limits-title">Was das Modell vereinfacht</h2>
+      <ul>
+        <li>Die Illustrationen zeigen je eine exemplarische Pflanzen- und Tierzelle im Schnitt. Echte Zellen unterscheiden sich in Form und Ausstattung.</li>
+        <li>Farben helfen bei der Orientierung. Anzahlen und Größenverhältnisse sind vereinfacht. Membranen und andere feine Strukturen sind zur besseren Sichtbarkeit vergrößert.</li>
+        <li>Chloroplasten kommen vor allem in fotosynthetisch aktiven Pflanzenzellen vor. Viele Wurzelzellen besitzen beispielsweise keine.</li>
+        <li>Der Lichtversuch zeigt, wie ein Zuckervorrat unter zwei Bedingungen steigen oder sinken kann. Er liefert keine Messwerte.</li>
+      </ul>
+      <button type="submit" class="primary">Verstanden</button>
+    </form>
+  </dialog>
+  <noscript><p>Für die interaktiven Präparate und Übungen ist JavaScript erforderlich.</p></noscript>
 </main>
-<script>/* iOS: Doppeltipp-Zoom sicher abfangen (auch in Apps); der zweite Tipp wirkt trotzdem */
-{let t0=0,x=0,y=0;document.addEventListener('touchstart',e=>{if(e.touches.length===1){x=e.touches[0].clientX;y=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(e.touches.length)return;const c=e.changedTouches[0],n=performance.now(),el=e.target;if(!c||Math.hypot(c.clientX-x,c.clientY-y)>=10){t0=0;return}if(n-t0<380&&!el.closest('input,textarea,select,canvas')){e.preventDefault();(el.closest('button,a,summary,label,[role=button]')||el).click?.()}t0=n},{passive:false})}</script>
 </body>
 </html>

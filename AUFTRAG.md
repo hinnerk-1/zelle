@@ -1,4 +1,41 @@
-# Die Zelle als Karte
+# Die Zelle
+
+## Neugestaltung mit Schnittpräparaten · 21.12.2026
+
+Der Lernweg führt über Aufbau, Vergleich, Lichtversuch, Vesikeltransport und Vakuole zum Üben. In den Gesamtpräparaten sind zehn pflanzliche und acht tierische Strukturen über Bild und Namensauswahl erreichbar. Zellgrenze, Zellkern, Chloroplast und Mitochondrium besitzen jeweils ein Detailpräparat. Die ATP-Synthase ist eine optionale Vertiefung zum Mitochondrium. Alltagsszenen, direkte Rückmeldungen, der Größenvergleich und alle sechs Stolpersteine bleiben Teil des Modells. Die Rückmeldung zum räumlichen Aufbau verwendet die sichtbare Schnitt- und Seitenfläche sowie das vorhandene Schnittschema.
+
+### Bildherkunft
+
+In Downloads lagen die neun Motive als JPEG vor. Die angefragten WebP-Dateien und die mit „(1)“ bezeichneten Fassungen waren dort und im Zellprojekt nicht vorhanden. Für Tierzelle, Zellkern, Mitochondrium und ATP-Synthase ist die Versionsidentität mit den angekündigten „(1)“-Dateien deshalb offen. Die vorhandenen JPEGs wurden nach Bildinhalt zugeordnet. Ihre Originaldateien blieben unverändert. `Zelle_I_high.jpeg` zeigt die hoch aufgerichtete Pflanze, daher ist `Zelle_I.jpeg` die Quelle des breiten Präparats.
+
+| WebP in `assets/images/` | JPEG in Downloads, jeweils mit Präfix `Gemini_Generated_Image_` | Abmessungen |
+| --- | --- | --- |
+| `plant-cell.webp` | `Zelle_I.jpeg` | 1800 × 1200 |
+| `animal-cell.webp` | `Zelle_I_Tier.jpeg` | 1800 × 1200 |
+| `chloroplast.webp` | `Zelle_I_Chloropast.jpeg` | 1440 × 960 |
+| `mitochondrion.webp` | `API Synthese_I.jpeg` | 1440 × 960 |
+| `atp-synthase.webp` | `API Synthese_II.jpeg` | 1440 × 960 |
+| `cell-boundary.webp` | `Zelle_I_Zellbegrenzung.jpeg` | 1440 × 960 |
+| `nucleus.webp` | `Zelle_I_Zellkern.jpeg` | 1440 × 960 |
+| `endomembrane-system.webp` | `Zelle_I_Funktionspräparat.jpeg` | 1560 × 1040 |
+| `vacuole-comparison.webp` | `Zelle_I_Vergleichsillustration.jpeg` | 1792 × 1008 |
+
+Kopien erstellt mit `cwebp -q 85 -m 6 -resize <Breite> 0`. Die neun Dateien belegen zusammen rund 0,95 MiB. Beim ersten Aufruf fordert der Browser das Pflanzenpräparat mit 142 KiB an. Die weitere Bildauswahl wird bei Bedarf geladen. Bei einem Bildaustausch die Prozentanker in `modell.js` beziehungsweise `daten.js` am neuen Bild prüfen.
+
+### Technik und Vorschau
+
+Im Worktree `~/Projekte/_worktrees/zelle/codex` auf Branch `codex/zellpraeparate` startet `python3 -m http.server 8760 --bind 127.0.0.1` eine lokale Vorschau unter <http://127.0.0.1:8760/>. Die Anwendung verwendet statische HTML-, CSS- und JavaScript-Dateien mit relativen Quellen. Im Sammlungsbuild werden die im HTML deklarierten Bilder zusammen mit den anderen Dateien eingefügt und umbenannt.
+
+`seite.js` steuert Stationen, Organellauswahl und Übungen. `modell.js` positioniert die Bildpunkte. `daten.js` enthält Fachtexte und Positionen der Detailpräparate. `versuch.js` speichert Lichtwechsel auf der Zeitachse und zeichnet den qualitativen Vorratsverlauf. `szenen.js` liefert die vorhandenen Alltagsschemata und Schnittbilder. Der Browser benötigt weder externe Schriften noch eine Renderingbibliothek.
+
+### Abnahme
+
+- Playwright-WebKit im Sammlungsbuild bei 820 × 1180 und 1180 × 820 mit simulierten Touch-Eingaben. In der laufenden Vergleichsansicht zwischen den Formaten gewechselt und die Auswahl erneut am Bild bedient. 390 × 844 mit aktivierter Einstellung für reduzierte Bewegung geprüft.
+- Chromium bei 1440 × 900 unter dem Unterpfad `/zelle/` geprüft. Alle Bildpunkte und Detailansichten, direkter Rückweg, Vergleichsfilter, Lichtwechsel ohne Sprung im Zuckervorrat, Zeitsteuerung und Rücksetzen, alle fünf Transportschritte und drei Turgormarkierungen sowie beide Übungsformate getestet. Der erste Aufruf lud genau eine WebP-Datei. Die Browser meldeten keine JavaScript-Fehler.
+- Bildschirmfotos in allen drei Touch-Größen visuell geprüft. Echter iPad-Hardwaretest steht aus. Die native Safari-Prüfung am Mac war über die verfügbare Fernsteuerung nicht möglich.
+- Der isolierte Sammlungsbuild für `zelle` bundelt die statischen Dateien. Alle neun WebP-Dateien sind in der Ausgabe enthalten. Der Quellstand bleibt unter einem beliebigen Unterpfad lauffähig.
+
+## Früherer Stand · Die Zelle als Karte
 
 ## Ziel
 

@@ -8,3 +8,10 @@
 ## Licht und Zellatmung
 
 Die [Diagnoseaufgaben für die Sekundarstufe](https://files.eric.ed.gov/fulltext/ED283713.pdf#page=23) dokumentieren die Vorstellung, grüne Pflanzen betrieben ausschließlich nachts Zellatmung. Der Lichtschalter im Modell trennt beide Vorgänge. Das Mitochondrium bleibt in beiden Einstellungen aktiv. Eine [weitere Studie mit Jahrgang 10](https://ejournal.usm.my/apjee/article/view/apjee_vol36-no-1-2021_9) untersucht Verständnisprobleme mit zweistufigen Aufgaben.
+
+## Ergänzungen für die Schnittpräparate
+
+- [OpenStax Biology 2e, The Endomembrane System and Proteins](https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins) beschreibt den Weg bestimmter Proteine über das raue ER und den Golgi-Apparat sowie Abbauaufgaben pflanzlicher Vakuolen.
+- [OpenStax Biology 2e, Passive Transport](https://openstax.org/books/biology-2e/pages/5-2-passive-transport) erklärt Wasserbewegung, Turgor und die Ablösung des Protoplasten von der Wand bei Plasmolyse.
+- [OpenStax Biology 2e, Overview of Photosynthesis](https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis) ordnet die Lichtreaktionen der Thylakoidmembran und die Kohlenstofffixierung dem Stroma zu. [Oxidative Phosphorylation](https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation) erläutert den Zusammenhang zwischen innerer Mitochondrienmembran und ATP-Bildung. Der Lichtversuch zeigt beide Prozesse in derselben Blattzelle.
+- Die Protonenbahn der mitochondrialen ATP-Synthase verläuft über zwei Halbkanäle an der Stator-Rotor-Grenzfläche. Die Vertiefung erklärt diese Stelle im Begleittext. Das statische Präparat zeigt die Halbkanäle schematisch nicht im Detail. [Klusch et al., eLife 2017](https://elifesciences.org/articles/33274)
