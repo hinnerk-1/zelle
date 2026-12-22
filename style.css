@@ -307,7 +307,12 @@ input[type="range"]::-moz-range-thumb {
 .explanation-image:empty { display: none; }
 .size-study figure { margin: 8px 0 12px; max-width: 640px; }
 .size-study figcaption { display: grid; grid-template-columns: 20% 50% 30%; text-align: center; font-size: .9rem; }
-#misconceptions { margin-top: 12px; }
+.claim-card { display: grid; gap: 12px; justify-items: start; width: min(100%, 680px); margin-top: 12px; padding: 16px; border: 1px solid var(--teal); border-radius: 12px; background: var(--white); }
+.claim-card h3 { margin: 0; font: 700 1.25rem/1.2 var(--serif); }
+.claim-card h3:focus { outline: none; }
+.claim-card .feedback, .claim-card .explanation-image { margin: 0; }
+.claim-card .explanation-image { width: 100%; }
+.claim-nav { justify-content: space-between; width: 100%; }
 .footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 dialog {
   width: min(100% - 32px, 560px);

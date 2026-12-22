@@ -282,7 +282,21 @@
 
       <section id="stolpersteine" class="ruled" aria-labelledby="misconception-title">
         <h2 id="misconception-title">Stimmt das?</h2>
-        <div id="misconceptions"></div>
+        <div class="claim-card">
+          <p class="muted" id="claim-count"></p>
+          <h3 id="claim" tabindex="-1"></h3>
+          <div class="actions" role="group" aria-labelledby="claim">
+            <button type="button" data-claim="true">Stimmt</button>
+            <button type="button" data-claim="false">Stimmt nicht</button>
+          </div>
+          <p id="claim-feedback" class="feedback" role="status"></p>
+          <div class="explanation-image" id="claim-image"></div>
+          <button type="button" id="claim-check" hidden></button>
+          <div class="actions claim-nav">
+            <button type="button" id="claim-prev">‹ Vorige Karte</button>
+            <button type="button" id="claim-next">Nächste Karte ›</button>
+          </div>
+        </div>
       </section>
     </div>
   </section>

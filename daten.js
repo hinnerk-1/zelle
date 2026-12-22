@@ -93,19 +93,19 @@ export const artAufgaben = [
   { prompt: "In der Zelle zerlegen Lysosomen alte Zellteile.", answer: "animal", why: "Lysosomen zeigt das Tierzellmodell. In Pflanzen übernimmt die Vakuole ähnliche Aufgaben." }
 ];
 
-// Stolpersteine: Behauptung, Antwort, Bild-Schlüssel
+// Stolpersteine: Behauptung, stimmt oder nicht, Erklärung, Bild-Schlüssel
 export const stolpersteine = [
-  { claim: "Pflanzen betreiben nur nachts Zellatmung.", bild: "atmung",
+  { claim: "Pflanzen betreiben nur nachts Zellatmung.", stimmt: false, bild: "atmung",
     answer: "Mitochondrien stellen bei Licht und im Dunkeln ATP bereit. Bei Dunkelheit kommt die lichtabhängige Fotosynthese zum Erliegen." },
-  { claim: "Zellen sind flach wie im Schulbuch.", bild: "raum",
+  { claim: "Zellen sind flach wie im Schulbuch.", stimmt: false, bild: "raum",
     answer: "Zellen haben eine Tiefe. Im Präparat siehst du die Schnittfläche und den darunterliegenden Teil der Zelle. Ein flaches Schema zeigt nur die Schnittebene." },
-  { claim: "Pflanzenzellen haben keine Mitochondrien.", bild: "mito",
-    answer: "Doch. Unsere grüne Blattzelle hat Chloroplasten und Mitochondrien. Auch Wurzelzellen ohne Chloroplasten benötigen ATP. Woher bekommen sie Zucker? Aus anderen Pflanzenteilen: Die Blätter bilden ihn, die Pflanze leitet ihn bis in die Wurzel." },
-  { claim: "Die Zellwand ersetzt die Zellmembran.", bild: "wand",
-    answer: "Die Pflanzenzelle hat beides. Die Wand stützt, die Membran darunter regelt den Stoffaustausch. Im Detailpräparat kannst du beide Schichten unterscheiden." },
-  { claim: "Der Zellkern ist das Gehirn der Zelle.", bild: "kern",
+  { claim: "Auch Pflanzenzellen haben Mitochondrien.", stimmt: true, bild: "mito",
+    answer: "Unsere grüne Blattzelle hat Chloroplasten und Mitochondrien. Auch Wurzelzellen ohne Chloroplasten benötigen ATP. Woher bekommen sie Zucker? Aus anderen Pflanzenteilen: Die Blätter bilden ihn, die Pflanze leitet ihn bis in die Wurzel." },
+  { claim: "Pflanzenzellen haben eine Zellwand und eine Zellmembran.", stimmt: true, bild: "wand",
+    answer: "Die Wand stützt, die Membran darunter regelt den Stoffaustausch. Im Detailpräparat kannst du beide Schichten unterscheiden." },
+  { claim: "Der Zellkern ist das Gehirn der Zelle.", stimmt: false, bild: "kern",
     answer: "Der Zellkern speichert den größten Teil der DNA. Die Zelle nutzt daraus Informationen, etwa für den Bau von Proteinen an Ribosomen. Viele Zellbestandteile tragen gemeinsam zur Arbeit der Zelle bei." },
-  { claim: "Alle Zellen sehen gleich aus.", bild: "formen",
+  { claim: "Alle Zellen sehen gleich aus.", stimmt: false, bild: "formen",
     answer: "Form und Ausstattung können zur Aufgabe der Zellen passen. Nervenzellen besitzen oft lange Fortsätze. Reife rote Blutkörperchen des Menschen sind scheibenförmig und kernlos. Auch Pflanzenzellen sehen je nach Gewebe verschieden aus." }
 ];
 

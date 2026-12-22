@@ -400,7 +400,7 @@ $("review-back").addEventListener("click", () => {
   focusAndScroll($("type-question"));
 });
 
-// Aufdeckbare Fehlvorstellungen mit gezieltem Rücksprung zum Präparat.
+// Zu jeder Fehlvorstellung ein gezielter Rücksprung zum Präparat.
 const pruefpfade = {
   atmung: ["Licht aus im Versuch", () => {
     setzeVersuchZurueck(false);
@@ -425,18 +425,36 @@ function stelleVergleich(zelltyp, hervorhebung, teil, ziel = "vergleich") {
   punkteAn = true;
   geheZu(ziel);
 }
-for (const stein of stolpersteine) {
-  const element = document.createElement("details");
-  element.className = "disclosure";
-  const [label, pruefen] = pruefpfade[stein.bild];
-  const bild = ["raum", "formen"].includes(stein.bild) ? erklaerbilder[stein.bild]() : "";
-  element.innerHTML = `<summary>„${stein.claim}“</summary>
-    <p>${stein.answer}</p>
-    <div class="explanation-image">${bild}</div>
-    <button type="button">${label}</button>`;
-  element.querySelector("button").addEventListener("click", pruefen);
-  $("misconceptions").append(element);
+// Karten wie bei Knie, Lunge und Auge: erst entscheiden, dann folgt die Erklärung.
+let karte = 0;
+const antworten = new Map();
+function zeigeKarte(index) {
+  karte = index;
+  const stein = stolpersteine[karte];
+  const antwort = antworten.get(karte);
+  const beantwortet = antwort !== undefined;
+  $("claim-count").textContent = `Karte ${karte + 1} von ${stolpersteine.length}`;
+  $("claim").textContent = `„${stein.claim}“`;
+  document.querySelectorAll("[data-claim]").forEach((button) => druckzustand(button, button.dataset.claim === String(antwort)));
+  $("claim-feedback").textContent = beantwortet ? `${antwort === stein.stimmt ? "Richtig." : "Überlege noch einmal."} ${stein.answer}` : "";
+  $("claim-image").innerHTML = beantwortet && ["raum", "formen"].includes(stein.bild) ? erklaerbilder[stein.bild]() : "";
+  $("claim-check").hidden = !beantwortet;
+  $("claim-check").textContent = pruefpfade[stein.bild][0];
+  $("claim-prev").disabled = karte === 0;
+  $("claim-next").disabled = karte === stolpersteine.length - 1;
 }
+document.querySelectorAll("[data-claim]").forEach((button) => button.addEventListener("click", () => {
+  antworten.set(karte, button.dataset.claim === "true");
+  zeigeKarte(karte);
+}));
+$("claim-check").addEventListener("click", () => pruefpfade[stolpersteine[karte].bild][1]());
+for (const [id, schritt] of [["claim-prev", -1], ["claim-next", 1]]) {
+  $(id).addEventListener("click", () => {
+    zeigeKarte(karte + schritt);
+    $("claim").focus({ preventScroll: true });
+  });
+}
+zeigeKarte(0);
 
 $("reset-view").addEventListener("click", () => {
   if (detail) {
@@ -457,7 +475,8 @@ $("reset-view").addEventListener("click", () => {
       finden.index = artIndex = 0;
       $("type-task").hidden = true;
       $("size-study").open = false;
-      $("misconceptions").querySelectorAll("details").forEach((item) => { item.open = false; });
+      antworten.clear();
+      zeigeKarte(0);
       break;
     default:
       if (finden.aktiv) {
