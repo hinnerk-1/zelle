@@ -268,8 +268,9 @@ input[type="range"]::-moz-range-thumb {
 #reserve-fill { height: 100%; background: #99652d; transform-origin: left center; transform: scaleX(.55); }
 .water-arrows { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
 .water-arrows .halo { stroke: #fffaf4; stroke-width: 26; stroke-linecap: round; }
-.water-arrows .flow { stroke: #146488; stroke-width: 14; marker-end: url(#water-head); }
-.water-arrows marker { fill: #146488; }
+.water-arrows .flow { stroke: #146488; stroke-width: 14; }
+.water-arrows .flow path { marker-end: url(#water-head); }
+.water-arrows marker path { fill: #146488; }
 .comparison-caption small { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); }
 .comparison-caption { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-weight: 700; color: var(--deep); }
 #view-vacuole > .caption { margin-top: 16px; }
