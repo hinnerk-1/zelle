@@ -315,6 +315,7 @@ input[type="range"]::-moz-range-thumb {
 .claim-card .explanation-image { width: 100%; }
 .claim-nav { justify-content: space-between; width: 100%; }
 .footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.footer span a { display: inline-flex; align-items: center; min-height: 44px; }
 dialog {
   width: min(100% - 32px, 560px);
   border: 1px solid var(--line);
