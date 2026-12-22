@@ -14,7 +14,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); }
+body { margin: 0; background: var(--paper); color: var(--ink); touch-action: manipulation; }
 button, select, input { font: inherit; }
 button, select, .action-link {
   min-height: 44px;
