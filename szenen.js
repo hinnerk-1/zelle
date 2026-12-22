@@ -191,5 +191,5 @@ export const erklaerbilder = {
     <circle cx="44" cy="54" r="14" fill="#8a66b8"/><path d="M58 54 h90 M148 54 l10 -10 M148 54 l10 10 M148 54 h12 M30 44 l-14 -12 M32 64 l-16 10" stroke="#b8456f" stroke-width="4" fill="none" stroke-linecap="round"/>
     <rect x="182" y="24" width="38" height="58" rx="4" fill="#e9f1dc" stroke="#a7a463" stroke-width="3"/><ellipse cx="201" cy="44" rx="8" ry="4" fill="#5f9c49"/><circle cx="196" cy="66" r="5" fill="#8a66b8"/>
     <ellipse cx="250" cy="54" rx="18" ry="16" fill="#d9504f"/><ellipse cx="250" cy="54" rx="8" ry="7" fill="#b03a3a"/>
-    ${txt(86, 104, "Nervenzelle")}${txt(201, 104, "Blattzelle")}${txt(250, 104, "Blutzelle")}`, "Nervenzelle, Blattzelle und rotes Blutkörperchen sehen verschieden aus")
+    ${txt(86, 104, "Nervenzelle")}${txt(193, 104, "Blattzelle", 11)}${txt(251, 104, "Blutzelle", 11)}`, "Nervenzelle, Blattzelle und rotes Blutkörperchen sehen verschieden aus")
 };
