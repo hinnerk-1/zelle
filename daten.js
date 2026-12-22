@@ -189,7 +189,7 @@ export const transport = [
 
 export const turgor = [
   ["Zentralvakuole", "Bei Wasserverlust schrumpft die Vakuole. Sie speichert Wasser und gelöste Stoffe und übernimmt auch Abbauaufgaben.", [[29.2, 46], [78.6, 48.4]]],
-  ["Protoplast", "Der Protoplast ist der lebende Zellinhalt mitsamt Zellmembran. Bei der Plasmolyse zieht er sich an mehreren Stellen von der Zellwand zurück. Vergleiche den Bereich am rechten Rand.", [[43.5, 49.6], [87.4, 58.8]]],
+  ["Protoplast", "Der Protoplast ist der lebende Zellinhalt mitsamt der dünnen rosa Zellmembran. Bei der Plasmolyse zieht er sich an mehreren Stellen von der Zellwand zurück. Vergleiche den Bereich am rechten Rand.", [[43.5, 49.6], [86.6, 51]]],
   ["Zellwand", "Die Zellwand behält weitgehend ihre Form. In der prallen Zelle drückt der Zellinhalt gegen die Wand. Dieser Innendruck heißt Turgor und stützt Zellen und Gewebe.", [[40.8, 69.9], [89.3, 70.8]]],
-  ["Außenlösung", "Die Lösung um die Zelle herum heißt Außenlösung. Die Zellwand lässt Wasser und Salz durch. Deshalb füllt die Außenlösung bei der Plasmolyse auch den Raum zwischen Zellwand und abgelöster Zellmembran.", [[90, 41.5]]]
+  ["Außenlösung", "Die Lösung um die Zelle herum heißt Außenlösung. Die Zellwand lässt Wasser und Salz durch. Deshalb füllt die Außenlösung bei der Plasmolyse auch den Raum zwischen Zellwand und abgelöster Zellmembran.", [[67, 29.5]]]
 ];

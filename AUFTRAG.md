@@ -18,7 +18,7 @@ In Downloads lagen die neun Motive als JPEG vor. Die angefragten WebP-Dateien un
 | `cell-boundary.webp` | `Zelle_I_Zellbegrenzung.jpeg` | 1440 × 960 |
 | `nucleus.webp` | `Zelle_I_Zellkern.jpeg` | 1440 × 960 |
 | `endomembrane-system.webp` | `Zelle_I_Funktionspräparat.jpeg` | 1560 × 1040 |
-| `vacuole-comparison.webp` | `Zelle_I_Vergleichsillustration.jpeg` | 1792 × 1008 |
+| `vacuole-comparison.webp` | `Gemini_Zelle_I_korrigiert.jpeg` | 1792 × 1008 |
 
 Kopien erstellt mit `cwebp -q 85 -m 6 -resize <Breite> 0`. Die neun Dateien belegen zusammen rund 0,95 MiB. Beim ersten Aufruf fordert der Browser das Pflanzenpräparat mit 142 KiB an. Die weitere Bildauswahl wird bei Bedarf geladen. Bei einem Bildaustausch die Prozentanker in `modell.js` beziehungsweise `daten.js` am neuen Bild prüfen.
 
@@ -71,3 +71,7 @@ Bildschirmfotos in Chrome ohne Anzeige mit WebGL (SwiftShader): 390 × 844, 820 
 ## Browser-Icon
 
 Der Seitentitel im Browser-Tab hat ein eigenes PNG-Favicon. Das Icon wurde bei 16 Pixeln visuell geprüft. Der relative Pfad und die PNG-Datei wurden im lokalen Stand geprüft.
+
+## Bildkorrektur vom 22.12.2026
+
+Z3 umgesetzt. Die Markierungen folgen der neuen Vergleichsillustration, der obere Ausstrompfeil reicht über die Zellwand hinaus. Alle sechs Entscheidungskarten bleiben erhalten. WebKit mit Touch bei 390 × 844, 820 × 1180 und 1180 × 820 geprüft. Kein Gerätetest.
