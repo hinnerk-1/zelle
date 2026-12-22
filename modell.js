@@ -39,12 +39,11 @@ export function bildePunkte(layer, eintraege, onPick) {
   layer.replaceChildren(fragment);
 }
 
-export function markierePunkte(layer, { auswahl = null, passt = () => true, verdeckt = false } = {}) {
+export function markierePunkte(layer, { auswahl = null, passt = () => true } = {}) {
   for (const punkt of layer.querySelectorAll("button")) {
     const gewaehlt = punkt.dataset.pin === auswahl;
     punkt.classList.toggle("deemphasized", !gewaehlt && !passt(punkt.dataset.pin));
     punkt.setAttribute("aria-pressed", String(gewaehlt));
-    punkt.setAttribute("aria-label", verdeckt ? `Bildpunkt ${punkt.dataset.index}` : punkt.dataset.name);
+    punkt.setAttribute("aria-label", punkt.dataset.name);
   }
-  layer.classList.toggle("unbeschriftet", verdeckt);
 }

@@ -1,4 +1,4 @@
-import { teile, reihenfolge, filter as filterListe, passt, findeAufgaben, artAufgaben, stolpersteine,
+import { teile, reihenfolge, filter as filterListe, passt, sachaussagen,
   praepBezug, detaillernen, transport, turgor } from "./daten.js";
 import { zellpositionen, bildePunkte, markierePunkte } from "./modell.js";
 import { szenen, erklaerbilder } from "./szenen.js";
@@ -6,24 +6,24 @@ import { setzeVersuchZurueck, stoppeVersuch } from "./versuch.js";
 
 const $ = (id) => document.getElementById(id);
 const stationen = [
-  ["aufbau", "Aufbau", "Was steckt in einer Zelle?", "Tippe einen Punkt im Schnittpräparat an oder wähle den Bestandteil nach Namen.", "model"],
-  ["vergleich", "Vergleich", "Was haben Pflanzen- und Tierzellen gemeinsam?", "Wechsle den Zelltyp und vergleiche die markierten Bestandteile.", "model"],
-  ["versuch", "Lichtversuch", "Was macht eine Blattzelle im Dunkeln?", "Schalte das Licht um und beobachte Fotosynthese, Zellatmung und Zuckervorrat.", "energy"],
-  ["transport", "Vesikeltransport", "Wie gelangt ein Protein an seinen Bestimmungsort?", "Verfolge seinen Weg vom rauen ER über den Golgi-Apparat.", "transport"],
-  ["vakuole", "Vakuole und Turgor", "Was passiert, wenn eine Pflanzenzelle Wasser verliert?", "Vergleiche die pralle Zelle links mit der plasmolysierten Zelle rechts.", "vacuole"],
-  ["uebung", "Üben", "Kannst du die Zellen und ihre Bestandteile zuordnen?", "", "practice"]
+  ["aufbau", "Aufbau", "Was steckt in einer Zelle?", "Jeder Bestandteil lässt sich im Schnittpräparat antippen oder nach Namen auswählen.", "model"],
+  ["vergleich", "Vergleich", "Was haben Pflanzen- und Tierzellen gemeinsam?", "Gemeinsame Bestandteile sind in beiden Zelltypen markiert.", "model"],
+  ["versuch", "Lichtversuch", "Was macht eine Blattzelle im Dunkeln?", "Fotosynthese, Zellatmung und Zuckervorrat bei Licht und im Dunkeln.", "energy"],
+  ["transport", "Vesikeltransport", "Wie gelangt ein Protein an seinen Bestimmungsort?", "Sein Weg führt vom rauen ER über den Golgi-Apparat.", "transport"],
+  ["vakuole", "Vakuole und Turgor", "Was passiert, wenn eine Pflanzenzelle Wasser verliert?", "Links die pralle Zelle, rechts die plasmolysierte Zelle.", "vacuole"],
+  ["ueberblick", "Größe und Form", "Wie groß und wie verschieden sind Zellen?", "Der Größenvergleich und was die Präparate über Zellen zeigen.", "overview"]
 ];
-const stationFor = (id) => Math.max(0, stationen.findIndex(([key]) => key === id));
+// Frühere Adressen „#uebung“ und „#stolpersteine“ führen zum Überblick.
+const alteAdressen = { uebung: "ueberblick", stolpersteine: "ueberblick" };
+const stationFor = (id) => Math.max(0, stationen.findIndex(([key]) => key === (alteAdressen[id] ?? id)));
 const lernweg = $("lesson-nav");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const startWithMisconceptions = location.hash === "#stolpersteine";
-let station = stationFor(startWithMisconceptions ? "uebung" : location.hash.slice(1));
+let station = stationFor(location.hash.slice(1));
 let detail = null;
 let art = "plant";
 let auswahl = "nucleus";
 let filterWert = "both";
 let punkteAn = true;
-let vonAufgabe = false;
 let rueckZellansicht = null;
 
 const focusAndScroll = (target) => {
@@ -36,7 +36,7 @@ const setOptions = (select, optionen) => select.replaceChildren(...optionen.map(
 const druckzustand = (button, aktiv) => button.setAttribute("aria-pressed", String(aktiv));
 
 function zeigeAnsicht(ansicht, frage, untertitel) {
-  for (const suffix of ["model", "detail", "energy", "transport", "vacuole", "practice"]) {
+  for (const suffix of ["model", "detail", "energy", "transport", "vacuole", "overview"]) {
     $(`view-${suffix}`).hidden = suffix !== ansicht;
   }
   $("question").textContent = frage;
@@ -44,7 +44,6 @@ function zeigeAnsicht(ansicht, frage, untertitel) {
   $("subtitle").hidden = !untertitel;
   $("prev-lesson").hidden = station === 0 || ansicht === "detail";
   $("next-lesson").hidden = $("bottom-next").hidden = station === stationen.length - 1 || ansicht === "detail";
-  $("review-back").hidden = !(vonAufgabe && ansicht === "model");
   $("return-model").hidden = !rueckZellansicht;
   const next = stationen[station + 1];
   if (next) {
@@ -65,14 +64,10 @@ function zeigeStation() {
   if (ansicht === "model") zeigeZelle();
 }
 
-function geheZu(id, { fromTask = false, backToCell = null, focus = true, push = true } = {}) {
+function geheZu(id, { backToCell = null, focus = true, push = true } = {}) {
   const neu = stationFor(id);
-  if (station !== neu) {
-    stoppeVersuch();
-    if (finden.aktiv) beendeFinden();
-  }
+  if (station !== neu) stoppeVersuch();
   station = neu;
-  vonAufgabe = fromTask;
   rueckZellansicht = backToCell;
   const hash = "#" + stationen[neu][0];
   if (push && location.hash !== hash) history.pushState(null, "", hash);
@@ -106,7 +101,7 @@ $("prev-lesson").addEventListener("click", () => geheZu(stationen[station - 1][0
 for (const id of ["next-lesson", "bottom-next"]) {
   $(id).addEventListener("click", () => geheZu(stationen[station + 1][0]));
 }
-window.addEventListener("hashchange", () => geheZu(location.hash.slice(1) === "stolpersteine" ? "uebung" : location.hash.slice(1), { push: false }));
+window.addEventListener("hashchange", () => geheZu(location.hash.slice(1), { push: false }));
 
 // Zelltyp, Bildpunkte und die dazugehörige Namensauswahl.
 const zellbeschriftungen = {
@@ -121,12 +116,12 @@ const funktion = {
   vacuole: ["vakuole", "Vakuole und Turgor vergleichen"]
 };
 const vergleich = {
-  all: ["Beide Zelltypen im Überblick", "Die beiden Beispiele unterscheiden sich in Form und Ausstattung. Wechsle zwischen den Präparaten, um dieselbe Struktur wiederzufinden."],
+  all: ["Beide Zelltypen im Überblick", "Die beiden Beispiele unterscheiden sich in Form und Ausstattung. Dieselbe Struktur bleibt beim Wechsel zwischen den Präparaten ausgewählt."],
   both: ["Gemeinsame Bestandteile", "Beide Modelle zeigen eine Zellmembran, Zellplasma, Zellkern, ER, Ribosomen, Golgi-Apparat und Mitochondrien."],
   difference: ["Unterschiede der Beispiele", "Die Pflanzenzelle zeigt Zellwand, Chloroplasten und Zentralvakuole. Das Tierzellmodell zeigt Lysosomen. In Pflanzenzellen übernimmt die Vakuole ähnliche Abbauaufgaben."],
-  energy: ["Energie", "Beide Zellen haben Mitochondrien für die Zellatmung. Die grüne Pflanzenzelle hat zusätzlich Chloroplasten für die Fotosynthese.", "Erkläre, wofür die Zelle Mitochondrien und Chloroplasten braucht."],
+  energy: ["Energie", "Beide Zellen haben Mitochondrien für die Zellatmung. Die grüne Pflanzenzelle hat zusätzlich Chloroplasten für die Fotosynthese."],
   transport: ["Transport", "ER und Golgi-Apparat sind am Transport bestimmter Stoffe beteiligt. An der Zellgrenze regelt die Membran den Stoffaustausch."],
-  boundary: ["Zellgrenze", "Beide Zelltypen besitzen eine Zellmembran. Zusätzlich umgibt eine stützende Zellwand die Pflanzenzelle.", "Finde die Membran in beiden Präparaten. Wo liegt bei der Pflanze die Zellwand?"],
+  boundary: ["Zellgrenze", "Beide Zelltypen besitzen eine Zellmembran. Zusätzlich umgibt eine stützende Zellwand die Pflanzenzelle von außen."],
   plan: ["Erbinformation", "Im Zellkern liegt der größte Teil der DNA. Ribosomen bauen Proteine nach einer RNA-Abschrift. Ein Teil der Proteine entsteht an Ribosomen des rauen ER."]
 };
 let gebauteZelle = null;
@@ -145,30 +140,22 @@ function baueZelle() {
 function zeigeZelle() {
   if (gebauteZelle !== art) baueZelle();
   const vergleicht = stationen[station][0] === "vergleich";
-  const aufgabe = finden.aktiv;
-  const verdeckt = aufgabe && !finden.geloest;
   const t = teile[auswahl];
-  const filterAktiv = vergleicht && !aufgabe ? filterWert : "all";
+  const filterAktiv = vergleicht ? filterWert : "all";
   document.querySelectorAll("[data-art]").forEach((button) => druckzustand(button, button.dataset.art === art));
-  $("cell-pins").hidden = !punkteAn && !verdeckt;
-  $("show-points").disabled = verdeckt;
-  druckzustand($("show-points"), punkteAn || verdeckt);
-  $("filter-box").hidden = !vergleicht || aufgabe;
-  $("compare-note").hidden = !vergleicht || aufgabe;
+  $("cell-pins").hidden = !punkteAn;
+  druckzustand($("show-points"), punkteAn);
+  $("filter-box").hidden = !vergleicht;
+  $("compare-note").hidden = !vergleicht;
   $("filter").value = filterWert;
-  $("structure-label").textContent = aufgabe ? "Antwort nach Namen wählen" : "Bestandteil auswählen";
   $("structure-select").value = auswahl ?? "";
-  $("find-prompt").hidden = !aufgabe;
-  document.body.classList.toggle("finding", aufgabe);
-  $("cell-info").hidden = aufgabe || !t;
-  $("open-detail").hidden = aufgabe || !(praepBezug[auswahl] || funktion[auswahl]);
-  $("analogy").hidden = aufgabe || !t;
+  $("cell-info").hidden = !t;
+  $("open-detail").hidden = !(praepBezug[auswahl] || funktion[auswahl]);
+  $("analogy").hidden = !t;
   $("membrane-line").toggleAttribute("hidden", art !== "plant" || auswahl !== "membrane");
-  markierePunkte($("cell-pins"), { auswahl, passt: (id) => passt(id, filterAktiv), verdeckt });
+  markierePunkte($("cell-pins"), { auswahl, passt: (id) => passt(id, filterAktiv) });
 
-  const [titel, text, lernfrage] = vergleich[filterWert];
-  $("compare-task").textContent = lernfrage ?? "";
-  $("compare-task").hidden = !lernfrage;
+  const [titel, text] = vergleich[filterWert];
   $("compare-title").textContent = titel;
   $("compare-text").textContent = text;
   if (t) {
@@ -187,10 +174,6 @@ function zeigeZelle() {
 }
 
 function waehleTeil(id) {
-  if (finden.aktiv) {
-    if (!finden.geloest && id) pruefeFinden(id);
-    return;
-  }
   auswahl = id;
   zeigeZelle();
 }
@@ -206,12 +189,10 @@ document.querySelectorAll("[data-art]").forEach((button) => button.addEventListe
   if (art === button.dataset.art) return;
   art = button.dataset.art;
   if (auswahl && !reihenfolge[art].includes(auswahl)) auswahl = null;
-  if (finden.aktiv && !finden.geloest) $("find-feedback").textContent = "";
   zeigeZelle();
 }));
 $("structure-select").addEventListener("change", () => {
   waehleTeil($("structure-select").value);
-  if (finden.aktiv) $("structure-select").value = auswahl ?? "";
 });
 $("show-points").addEventListener("click", () => {
   punkteAn = !punkteAn;
@@ -302,123 +283,24 @@ $("vacuole-select").addEventListener("change", () => zeigeTurgor($("vacuole-sele
 zeigeTransport(0);
 zeigeTurgor(0);
 
-// Beide Übungsformate behalten ihre Reihenfolge und Aufgabe beim Nachsehen.
-const finden = { aktiv: false, index: 0, geloest: false };
-let artIndex = 0;
-let artGeloest = false;
-const aktuelleSuche = () => findeAufgaben[finden.index % findeAufgaben.length];
-const aktuelleZuordnung = () => artAufgaben[artIndex % artAufgaben.length];
-
-function starteFinden() {
-  const f = aktuelleSuche();
-  finden.aktiv = true;
-  finden.geloest = false;
-  art = f.cell;
-  auswahl = null;
-  $("find-question").textContent = f.prompt;
-  $("find-feedback").textContent = "";
-  $("find-next").hidden = true;
-  zeigeZelle();
-  focusAndScroll($("find-question"));
-}
-
-function pruefeFinden(id) {
-  const f = aktuelleSuche();
-  if (f.cell !== art) {
-    $("find-feedback").textContent = f.cell === "plant" ? "Untersuche für diese Aufgabe die Pflanzenzelle." : "Untersuche für diese Aufgabe die Tierzelle.";
-    return;
-  }
-  if (id !== f.answer) {
-    $("find-feedback").textContent = `Versuche es noch einmal. ${f.hint}`;
-    return;
-  }
-  finden.geloest = true;
-  auswahl = id;
-  $("find-feedback").textContent = `Richtig. Du hast ${teile[id].name} gefunden. ${teile[id].role}`;
-  $("find-next").hidden = false;
-  zeigeZelle();
-  $("find-next").focus({ preventScroll: true });
-}
-
-function beendeFinden() {
-  if (finden.geloest) finden.index++;
-  finden.aktiv = false;
-  finden.geloest = false;
-  document.body.classList.remove("finding");
-}
-
-$("start-find").addEventListener("click", () => {
-  geheZu("aufbau", { focus: false });
-  starteFinden();
-});
-$("find-next").addEventListener("click", () => {
-  finden.index++;
-  starteFinden();
-});
-$("find-end").addEventListener("click", () => {
-  geheZu("uebung");
-  $("start-find").focus({ preventScroll: true });
-});
-
-function zeigeZuordnung() {
-  $("type-task").hidden = false;
-  artGeloest = false;
-  $("type-question").textContent = aktuelleZuordnung().prompt;
-  $("type-feedback").textContent = "";
-  $("type-next").hidden = true;
-  document.querySelectorAll("[data-answer]").forEach((button) => {
-    druckzustand(button, false);
-    button.removeAttribute("aria-disabled");
-  });
-  focusAndScroll($("type-question"));
-}
-$("start-type").addEventListener("click", () => {
-  if ($("type-task").hidden) zeigeZuordnung();
-  else focusAndScroll($("type-question"));
-});
-document.querySelectorAll("[data-answer]").forEach((button) => button.addEventListener("click", () => {
-  if (artGeloest) return;
-  document.querySelectorAll("[data-answer]").forEach((option) => druckzustand(option, option === button));
-  const f = aktuelleZuordnung();
-  artGeloest = button.dataset.answer === f.answer;
-  $("type-feedback").textContent = artGeloest ? `Richtig. ${f.why}` : "Überlege noch einmal. Im Vergleich kannst du beide Zelltypen ansehen.";
-  $("type-next").hidden = !artGeloest;
-  if (artGeloest) {
-    document.querySelectorAll("[data-answer]").forEach((option) => option.setAttribute("aria-disabled", "true"));
-    $("type-next").focus({ preventScroll: true });
-  }
-}));
-$("type-next").addEventListener("click", () => {
-  artIndex++;
-  zeigeZuordnung();
-});
-$("review-type").addEventListener("click", () => {
-  filterWert = "all";
-  auswahl = null;
-  geheZu("vergleich", { fromTask: true });
-});
-$("review-back").addEventListener("click", () => {
-  geheZu("uebung", { focus: false });
-  focusAndScroll($("type-question"));
-});
-
-// Zu jeder Fehlvorstellung ein gezielter Rücksprung zum Präparat.
-const pruefpfade = {
-  atmung: ["Licht aus im Versuch", () => {
+// Zu jeder Sachaussage der passende Zustand im Präparat.
+const zeigepfade = {
+  atmung: ["Zelle im Dunkeln zeigen", () => {
     setzeVersuchZurueck(false);
     geheZu("versuch");
   }],
-  raum: ["Schnittpräparat ansehen", () => stelleVergleich("plant", "all", null, "aufbau")],
-  mito: ["Mitochondrien in der Pflanzenzelle finden", () => stelleVergleich("plant", "energy", "mitochondria")],
-  wand: ["Zellwand und Zellmembran ansehen", () => {
+  raum: ["Schnittpräparat zeigen", () => stelleVergleich("plant", "all", null, "aufbau")],
+  mito: ["Mitochondrien der Pflanzenzelle zeigen", () => stelleVergleich("plant", "energy", "mitochondria")],
+  wand: ["Zellwand und Zellmembran zeigen", () => {
     stelleVergleich("plant", "boundary", "membrane", "aufbau");
     zeigeDetail("boundary", "bilayer");
   }],
-  kern: ["Zellkern im Detail ansehen", () => {
+  kern: ["Zellkern im Detail zeigen", () => {
     stelleVergleich("animal", "plan", "nucleus", "aufbau");
     zeigeDetail("nucleus");
   }],
-  formen: ["Pflanzen- und Tierzelle vergleichen", () => stelleVergleich("animal", "all", null)]
+  formen: ["Beide Zelltypen im Vergleich zeigen", () => stelleVergleich("animal", "all", null)],
+  form: ["Zellgrenze der Tierzelle zeigen", () => stelleVergleich("animal", "boundary", "membrane")]
 };
 function stelleVergleich(zelltyp, hervorhebung, teil, ziel = "vergleich") {
   art = zelltyp;
@@ -427,36 +309,18 @@ function stelleVergleich(zelltyp, hervorhebung, teil, ziel = "vergleich") {
   punkteAn = true;
   geheZu(ziel);
 }
-// Karten wie bei Knie, Lunge und Auge: erst entscheiden, dann folgt die Erklärung.
-let karte = 0;
-const antworten = new Map();
-function zeigeKarte(index) {
-  karte = index;
-  const stein = stolpersteine[karte];
-  const antwort = antworten.get(karte);
-  const beantwortet = antwort !== undefined;
-  $("claim-count").textContent = `Karte ${karte + 1} von ${stolpersteine.length}`;
-  $("claim").textContent = `„${stein.claim}“`;
-  document.querySelectorAll("[data-claim]").forEach((button) => druckzustand(button, button.dataset.claim === String(antwort)));
-  $("claim-feedback").textContent = beantwortet ? `${antwort === stein.stimmt ? "Richtig." : "Überlege noch einmal."} ${stein.answer}` : "";
-  $("claim-image").innerHTML = beantwortet && ["raum", "formen"].includes(stein.bild) ? erklaerbilder[stein.bild]() : "";
-  $("claim-check").hidden = !beantwortet;
-  $("claim-check").textContent = pruefpfade[stein.bild][0];
-  $("claim-prev").disabled = karte === 0;
-  $("claim-next").disabled = karte === stolpersteine.length - 1;
-}
-document.querySelectorAll("[data-claim]").forEach((button) => button.addEventListener("click", () => {
-  antworten.set(karte, button.dataset.claim === "true");
-  zeigeKarte(karte);
+$("facts-list").replaceChildren(...sachaussagen.map(({ ziel, bild, aussage, text }) => {
+  const [beschriftung, zeigen] = zeigepfade[ziel];
+  const li = document.createElement("li");
+  li.innerHTML = `<strong>${aussage}</strong>${bild ? `<div class="explanation-image">${erklaerbilder[bild]()}</div>` : ""}<p>${text}</p>`;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "quiet";
+  button.textContent = `${beschriftung} ›`;
+  button.addEventListener("click", zeigen);
+  li.append(button);
+  return li;
 }));
-$("claim-check").addEventListener("click", () => pruefpfade[stolpersteine[karte].bild][1]());
-for (const [id, schritt] of [["claim-prev", -1], ["claim-next", 1]]) {
-  $(id).addEventListener("click", () => {
-    zeigeKarte(karte + schritt);
-    $("claim").focus({ preventScroll: true });
-  });
-}
-zeigeKarte(0);
 
 $("reset-view").addEventListener("click", () => {
   if (detail) {
@@ -473,18 +337,10 @@ $("reset-view").addEventListener("click", () => {
     case "vakuole":
       zeigeTurgor(0);
       break;
-    case "uebung":
-      finden.index = artIndex = 0;
-      $("type-task").hidden = true;
-      $("size-study").open = false;
-      antworten.clear();
-      zeigeKarte(0);
+    case "ueberblick":
+      window.scrollTo(0, 0);
       break;
     default:
-      if (finden.aktiv) {
-        starteFinden();
-        break;
-      }
       art = "plant";
       auswahl = "nucleus";
       filterWert = "both";
@@ -494,4 +350,3 @@ $("reset-view").addEventListener("click", () => {
   }
 });
 zeigeStation();
-if (startWithMisconceptions) $("stolpersteine").scrollIntoView();

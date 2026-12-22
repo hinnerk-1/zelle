@@ -31,7 +31,7 @@
 
   <div class="headline">
     <h1 id="question" tabindex="-1">Was steckt in einer Zelle?</h1>
-    <p id="subtitle">Tippe einen Punkt im Schnittpräparat an oder wähle den Bestandteil nach Namen.</p>
+    <p id="subtitle">Jeder Bestandteil lässt sich im Schnittpräparat antippen oder nach Namen auswählen.</p>
   </div>
 
   <button type="button" class="back-row" id="return-model" hidden>‹ Zur Zellansicht</button>
@@ -44,17 +44,6 @@
       </div>
       <label id="filter-box" class="inline-field" hidden>Hervorheben <select id="filter"></select></label>
       <button type="button" class="quiet" id="show-points" aria-pressed="true">Bildpunkte</button>
-    </div>
-
-    <div class="exercise-prompt" id="find-prompt" hidden>
-      <div>
-        <h2 id="find-question" tabindex="-1"></h2>
-        <p id="find-feedback" class="feedback" role="status"></p>
-      </div>
-      <div class="actions">
-        <button type="button" id="find-end">Beenden</button>
-        <button type="button" id="find-next" class="primary" hidden>Nächste Aufgabe</button>
-      </div>
     </div>
 
     <div class="museum">
@@ -91,7 +80,6 @@
         <div id="compare-note" class="ruled" hidden>
           <h2 id="compare-title">Gemeinsamkeiten</h2>
           <p id="compare-text"></p>
-          <p class="muted" id="compare-task"></p>
         </div>
       </aside>
     </div>
@@ -236,75 +224,36 @@
     <p class="caption">Die blauen Pfeile zeigen, in welche Richtung mehr Wasser strömt. Die Organellen sind in beiden Bildern beispielhaft angeordnet und bleiben bei der Plasmolyse erhalten.</p>
   </section>
 
-  <section id="view-practice" aria-label="Übungen und Stolpersteine" hidden>
-    <div class="practice">
-      <div class="actions">
-        <button type="button" class="primary" id="start-find">Bestandteil finden</button>
-        <button type="button" id="start-type">Tier oder Pflanze?</button>
-      </div>
-      <div class="type-task ruled" id="type-task" hidden>
-        <h2 id="type-question" tabindex="-1"></h2>
-        <div class="actions" id="type-options" role="group" aria-label="Zelltyp zuordnen">
-          <button type="button" data-answer="plant">Pflanzenzelle</button>
-          <button type="button" data-answer="animal">Tierzelle</button>
-          <button type="button" data-answer="both">Beide</button>
-        </div>
-        <p id="type-feedback" class="feedback" role="status"></p>
-        <div class="actions">
-          <button type="button" id="review-type">Im Präparat nachsehen</button>
-          <button type="button" class="primary" id="type-next" hidden>Nächste Aufgabe</button>
-        </div>
-      </div>
-
-      <details class="disclosure size-study" id="size-study">
-        <summary>Wie klein ist eine Zelle?</summary>
-        <figure>
-          <svg viewBox="0 0 640 168" role="img" aria-labelledby="size-title">
-            <title id="size-title">Gemeinsamer Maßstab. Zelle 30 Mikrometer, Haar 70 Mikrometer dick, feines Sandkorn 200 Mikrometer breit.</title>
-            <circle cx="60" cy="72" r="9" fill="#e2be97" stroke="#99634d" stroke-width="1.5"/>
-            <circle cx="58" cy="71" r="3" fill="#7c5989"/>
-            <path d="M165 51h230v42H165z" fill="#765644"/>
-            <path d="M167 63h226" stroke="#a57f64" stroke-width="3"/>
-            <path d="M474 56l31 -33 46 -11 35 25 8 38 -21 38 -45 15 -38 -20 -16 -22z" fill="#cfad78"/>
-            <path d="m506 37 37 -10 26 18" stroke="#a4824d" stroke-width="4" fill="none"/>
-            <g stroke="#53453a" fill="none" stroke-width="1.5">
-              <path d="M51 92v8m0 -4h18m0 -4v8M408 51h8m-4 0v42m-4 0h8M474 136v8m0 -4h120m0 -4v8"/>
-            </g>
-          </svg>
-          <figcaption><span>Zelle<br><strong>30 µm</strong></span><span>Haardicke<br><strong>70 µm</strong></span><span>Feines Sandkorn<br><strong>200 µm</strong></span></figcaption>
-        </figure>
-        <p>Alles im gleichen Maßstab. 1 000 µm entsprechen 1 mm. Viele Tier- und Pflanzenzellen sind 10 bis 100 µm groß.</p>
-        <details class="disclosure">
-          <summary>Wie viele Beispielzellen passen etwa in die Breite des Sandkorns?</summary>
-          <p>Etwa sieben. Das Sandkorn ist im Beispiel 200 µm breit, die Zelle 30 µm.</p>
-        </details>
-      </details>
-
-      <section id="stolpersteine" class="ruled" aria-labelledby="misconception-title">
-        <h2 id="misconception-title">Stimmt das?</h2>
-        <div class="claim-card">
-          <p class="muted" id="claim-count"></p>
-          <h3 id="claim" tabindex="-1"></h3>
-          <div class="actions" role="group" aria-labelledby="claim">
-            <button type="button" data-claim="true">Stimmt</button>
-            <button type="button" data-claim="false">Stimmt nicht</button>
-          </div>
-          <p id="claim-feedback" class="feedback" role="status"></p>
-          <div class="explanation-image" id="claim-image"></div>
-          <button type="button" id="claim-check" hidden></button>
-          <div class="actions claim-nav">
-            <button type="button" id="claim-prev">‹ Vorige Karte</button>
-            <button type="button" id="claim-next">Nächste Karte ›</button>
-          </div>
-        </div>
-      </section>
+  <section id="view-overview" aria-label="Größe und Form von Zellen" hidden>
+    <div class="size-study" id="size-study">
+      <h2>Wie klein ist eine Zelle?</h2>
+      <figure>
+        <svg viewBox="0 0 640 168" role="img" aria-labelledby="size-title">
+          <title id="size-title">Gemeinsamer Maßstab. Zelle 30 Mikrometer, Haar 70 Mikrometer dick, feines Sandkorn 200 Mikrometer breit.</title>
+          <circle cx="60" cy="72" r="9" fill="#e2be97" stroke="#99634d" stroke-width="1.5"/>
+          <circle cx="58" cy="71" r="3" fill="#7c5989"/>
+          <path d="M165 51h230v42H165z" fill="#765644"/>
+          <path d="M167 63h226" stroke="#a57f64" stroke-width="3"/>
+          <path d="M474 56l31 -33 46 -11 35 25 8 38 -21 38 -45 15 -38 -20 -16 -22z" fill="#cfad78"/>
+          <path d="m506 37 37 -10 26 18" stroke="#a4824d" stroke-width="4" fill="none"/>
+          <g stroke="#53453a" fill="none" stroke-width="1.5">
+            <path d="M51 92v8m0 -4h18m0 -4v8M408 51h8m-4 0v42m-4 0h8M474 136v8m0 -4h120m0 -4v8"/>
+          </g>
+        </svg>
+        <figcaption><span>Zelle<br><strong>30 µm</strong></span><span>Haardicke<br><strong>70 µm</strong></span><span>Feines Sandkorn<br><strong>200 µm</strong></span></figcaption>
+      </figure>
+      <p>Alles im gleichen Maßstab. 1 000 µm entsprechen 1 mm. Viele Tier- und Pflanzenzellen sind 10 bis 100 µm groß. Nebeneinander passen hier etwa sieben Beispielzellen in die Breite des Sandkorns.</p>
     </div>
+
+    <section id="facts" class="ruled facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Im Modell gezeigt</h2>
+      <ul id="facts-list" class="facts-list"></ul>
+    </section>
   </section>
 
   <footer class="footer">
     <span>Didaktisch vereinfachte Schnittpräparate · <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">Fachgrundlage</a></span>
     <div class="actions">
-      <button type="button" id="review-back" hidden>Zurück zur Aufgabe</button>
       <button type="button" id="bottom-next" class="primary">Weiter: Vergleich ›</button>
     </div>
   </footer>
@@ -321,7 +270,7 @@
       <button type="submit" class="primary">Verstanden</button>
     </form>
   </dialog>
-  <noscript><p>Für die interaktiven Präparate und Übungen ist JavaScript erforderlich.</p></noscript>
+  <noscript><p>Für die interaktiven Präparate ist JavaScript erforderlich.</p></noscript>
 </main>
 </body>
 </html>

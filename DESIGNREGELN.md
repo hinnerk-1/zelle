@@ -4,7 +4,7 @@
 
 - Die Seite richtet sich an Schülerinnen und Schüler. Eine zentrale interaktive Darstellung steht im Vordergrund. Auswahl, Beschriftung und Rückmeldung zeigen, was sich beobachten oder vergleichen lässt.
 - **Zweck vor Mittel:** Zuerst steht fest, was Lernende nach der Nutzung können oder verstanden haben müssen (Lernziel, dazu die Fehlvorstellung, die ausgeräumt wird). Erst danach werden Darstellung, Interaktion und Animation gewählt. Jedes Element muss sich auf dieses Ziel zurückführen lassen, sonst entfällt es.
-- Die Reihenfolge ist Modell, Lernweg, Übung und Stolpersteine. Stolpersteine sind Entscheidungskarten: erst „Stimmt“ oder „Stimmt nicht“ wählen, dann folgt die Erklärung. Ein Alltagsbeispiel verbindet den Fachbegriff mit einer vertrauten Situation. Bei Analogien die Grenze des Vergleichs nennen.
+- Das Modell ist darstellend (seit 22.12.2026): keine Übungen, kein Quiz, keine Vermutungsphasen; die Lehrkraft fragt im Unterricht ab. Stolpersteine stehen als Sachaussagen unter „Im Modell gezeigt“, je mit Knopf zum passenden Zustand im Präparat. Ein Alltagsbeispiel verbindet den Fachbegriff mit einer vertrauten Situation. Bei Analogien die Grenze des Vergleichs nennen.
 - Stolpersteine und Lernhilfen fachlich recherchieren und in `RECHERCHE.md` belegen. Auf der Lernseite genügt eine kurze Quellenzeile.
 
 ## Layout und Bedienung

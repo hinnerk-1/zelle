@@ -2,7 +2,7 @@
 
 ## Neugestaltung mit Schnittpräparaten · 21.12.2026
 
-Der Lernweg führt über Aufbau, Vergleich, Lichtversuch, Vesikeltransport und Vakuole zum Üben. In den Gesamtpräparaten sind zehn pflanzliche und acht tierische Strukturen über Bild und Namensauswahl erreichbar. Zellgrenze, Zellkern, Chloroplast und Mitochondrium besitzen jeweils ein Detailpräparat. Die ATP-Synthase ist eine optionale Vertiefung zum Mitochondrium. Alltagsszenen, direkte Rückmeldungen, der Größenvergleich und alle sechs Stolpersteine als Entscheidungskarten („Stimmt“ / „Stimmt nicht“) bleiben Teil des Modells. Die Rückmeldung zum räumlichen Aufbau verwendet die sichtbare Schnitt- und Seitenfläche sowie das vorhandene Schnittschema.
+Der Lernweg führt über Aufbau, Vergleich, Lichtversuch, Vesikeltransport und Vakuole zu „Größe und Form“. In den Gesamtpräparaten sind zehn pflanzliche und acht tierische Strukturen über Bild und Namensauswahl erreichbar. Zellgrenze, Zellkern, Chloroplast und Mitochondrium besitzen jeweils ein Detailpräparat. Die ATP-Synthase ist eine optionale Vertiefung zum Mitochondrium. Alltagsszenen und der Größenvergleich bleiben Teil des Modells. Seit 22.12.2026 ist es darstellend: Die Übungen „Bestandteil finden“ und „Tier oder Pflanze?“ und die Entscheidungskarten sind entfernt, die Stolpersteine stehen als Sachaussagen „Im Modell gezeigt“ mit Knopf zum Präparat. Die Aussage zum räumlichen Aufbau verwendet die sichtbare Schnitt- und Seitenfläche sowie das vorhandene Schnittschema.
 
 ### Bildherkunft
 

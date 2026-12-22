@@ -1,4 +1,4 @@
-// Fachinhalte der Zelle: Bestandteile, Übungen, Stolpersteine.
+// Fachinhalte der Zelle: Bestandteile, Sachaussagen zu Fehlvorstellungen, Detailpräparate.
 // group: both | plant | animal; tags: energy | plan | transport
 
 export const teile = {
@@ -70,43 +70,22 @@ export function passt(id, wert) {
   return t.group === wert || t.tags.includes(wert);
 }
 
-// Aufgaben zum Antippen im Modell
-export const findeAufgaben = [
-  { prompt: "Finde den Bestandteil, in dem Fotosynthese abläuft.", answer: "chloroplasts", cell: "plant", hint: "Suche die grünen Körper mit den gestapelten Scheibchen." },
-  { prompt: "Finde die dünne Schicht, die den Stoffaustausch an der Zellgrenze regelt.", answer: "membrane", cell: "plant", hint: "Sie liegt direkt unter der dicken Zellwand." },
-  { prompt: "Finde einen Bestandteil, der bei der Zellatmung ATP bereitstellt.", answer: "mitochondria", cell: "animal", hint: "Suche die länglichen, rötlichen Körper mit Falten im Inneren." },
-  { prompt: "Finde den Ort, an dem der größte Teil der DNA liegt.", answer: "nucleus", cell: "animal", hint: "Er ist der größte runde Körper, violett gefärbt." },
-  { prompt: "Finde den Bestandteil, der Stoffe sortiert und in Bläschen verpackt.", answer: "golgi", cell: "animal", hint: "Suche gebogene, übereinanderliegende Säckchen mit kleinen Bläschen." },
-  { prompt: "Finde den großen Speicher für Wasser und gelöste Stoffe.", answer: "vacuole", cell: "plant", hint: "Er ist hellblau und füllt einen großen Teil der Pflanzenzelle." },
-  { prompt: "Finde die Hülle, die der Pflanzenzelle Form und Halt gibt.", answer: "wall", cell: "plant", hint: "Sie liegt ganz außen und ist dicker als die Membran." },
-  { prompt: "Finde einen Bestandteil, der alte Zellteile zerlegt.", answer: "lysosomes", cell: "animal", hint: "Suche kleine, kugelige Bläschen mit dunklem Inhalt." },
-  { prompt: "Finde das Membrannetz, das sich an den Zellkern anschließt.", answer: "er", cell: "animal", hint: "Es legt sich in Bögen um den Zellkern und ist blau gefärbt." }
-];
-
-// Tier oder Pflanze?
-export const artAufgaben = [
-  { prompt: "Eine Zelle hat Chloroplasten und eine Zellwand.", answer: "plant", why: "Zellwand und Chloroplasten passen zur Pflanzenzelle, zum Beispiel aus einem grünen Blatt. Tierzellen haben beides nicht." },
-  { prompt: "Eine Zelle hat Mitochondrien.", answer: "both", why: "Tier- und Pflanzenzellen betreiben Zellatmung und haben Mitochondrien." },
-  { prompt: "Eine Zelle hat keine Zellwand und ist rundlich.", answer: "animal", why: "In unseren beiden Modellen passt die Zelle ohne Zellwand zum Tier. Ein Gerüst aus feinen Fasern gibt ihr Form und Halt. Auch Nachbarzellen beeinflussen ihre Form." },
-  { prompt: "Eine Zelle hat eine große Zentralvakuole.", answer: "plant", why: "Die große Vakuole speichert Wasser und stützt die Pflanzenzelle." },
-  { prompt: "Eine Zelle hat einen Zellkern, eine Membran und Ribosomen.", answer: "both", why: "Diese Bestandteile haben beide Zellarten." },
-  { prompt: "In der Zelle zerlegen Lysosomen alte Zellteile.", answer: "animal", why: "Lysosomen zeigt das Tierzellmodell. In Pflanzen übernimmt die Vakuole ähnliche Aufgaben." }
-];
-
-// Stolpersteine: Behauptung, stimmt oder nicht, Erklärung, Bild-Schlüssel
-export const stolpersteine = [
-  { claim: "Pflanzen betreiben nur nachts Zellatmung.", stimmt: false, bild: "atmung",
-    answer: "Mitochondrien stellen bei Licht und im Dunkeln ATP bereit. Bei Dunkelheit kommt die lichtabhängige Fotosynthese zum Erliegen." },
-  { claim: "Zellen sind flach wie im Schulbuch.", stimmt: false, bild: "raum",
-    answer: "Zellen haben eine Tiefe. Im Präparat siehst du die Schnittfläche und den darunterliegenden Teil der Zelle. Ein flaches Schema zeigt nur die Schnittebene." },
-  { claim: "Auch Pflanzenzellen haben Mitochondrien.", stimmt: true, bild: "mito",
-    answer: "Unsere grüne Blattzelle hat Chloroplasten und Mitochondrien. Auch Wurzelzellen ohne Chloroplasten benötigen ATP. Woher bekommen sie Zucker? Aus anderen Pflanzenteilen: Die Blätter bilden ihn, die Pflanze leitet ihn bis in die Wurzel." },
-  { claim: "Pflanzenzellen haben eine Zellwand und eine Zellmembran.", stimmt: true, bild: "wand",
-    answer: "Die Wand stützt, die Membran darunter regelt den Stoffaustausch. Im Detailpräparat kannst du beide Schichten unterscheiden." },
-  { claim: "Der Zellkern ist das Gehirn der Zelle.", stimmt: false, bild: "kern",
-    answer: "Der Zellkern speichert den größten Teil der DNA. Die Zelle nutzt daraus Informationen, etwa für den Bau von Proteinen an Ribosomen. Viele Zellbestandteile tragen gemeinsam zur Arbeit der Zelle bei." },
-  { claim: "Alle Zellen sehen gleich aus.", stimmt: false, bild: "formen",
-    answer: "Form und Ausstattung können zur Aufgabe der Zellen passen. Nervenzellen besitzen oft lange Fortsätze. Reife rote Blutkörperchen des Menschen sind scheibenförmig und kernlos. Auch Pflanzenzellen sehen je nach Gewebe verschieden aus." }
+// Sachaussagen zu typischen Fehlvorstellungen. „ziel“ stellt im Präparat den passenden Zustand her.
+export const sachaussagen = [
+  { ziel: "atmung", aussage: "Pflanzenzellen betreiben Tag und Nacht Zellatmung.",
+    text: "Mitochondrien stellen bei Licht und im Dunkeln ATP bereit. Bei Dunkelheit kommt nur die lichtabhängige Fotosynthese zum Erliegen." },
+  { ziel: "raum", bild: "raum", aussage: "Zellen sind räumlich, nicht flach.",
+    text: "Im Präparat sind die Schnittfläche und der darunterliegende Teil der Zelle zu sehen. Ein flaches Schema im Schulbuch zeigt nur die Schnittebene." },
+  { ziel: "mito", aussage: "Auch Pflanzenzellen haben Mitochondrien.",
+    text: "Die grüne Blattzelle hat Chloroplasten und Mitochondrien. Auch Wurzelzellen ohne Chloroplasten benötigen ATP. Den Zucker dafür bilden die Blätter, die Pflanze leitet ihn bis in die Wurzel." },
+  { ziel: "wand", aussage: "Pflanzenzellen haben eine Zellwand und eine Zellmembran.",
+    text: "Die Wand stützt, die Membran darunter regelt den Stoffaustausch. Im Detailpräparat sind beide Schichten zu unterscheiden." },
+  { ziel: "form", aussage: "Tierzellen haben auch ohne Zellwand eine Form.",
+    text: "Ein Gerüst aus feinen Fasern gibt ihnen Form und Halt. Auch Nachbarzellen beeinflussen ihre Form." },
+  { ziel: "kern", aussage: "Der Zellkern speichert Erbinformation, er denkt nicht.",
+    text: "Er enthält den größten Teil der DNA. Die Zelle nutzt daraus Informationen, etwa für den Bau von Proteinen an Ribosomen. Viele Zellbestandteile tragen gemeinsam zur Arbeit der Zelle bei." },
+  { ziel: "formen", bild: "formen", aussage: "Zellen sehen je nach Aufgabe verschieden aus.",
+    text: "Nervenzellen besitzen oft lange Fortsätze. Reife rote Blutkörperchen des Menschen sind scheibenförmig und kernlos. Auch Pflanzenzellen unterscheiden sich je nach Gewebe." }
 ];
 
 export const praepBezug = {
@@ -130,7 +109,7 @@ export const detaillernen = {
   },
   nucleus: {
     frage: "Wie ist die Erbinformation im Zellkern untergebracht?",
-    untertitel: "Untersuche die Hülle und den Innenraum des Zellkerns.",
+    untertitel: "Hülle und Innenraum des Zellkerns.",
     bild: "nucleus",
     alt: "Aufgeschnittener Zellkern mit doppelter Hülle, Poren, fädigem Chromatin und rundem Nukleolus",
     hinweis: "Die blauen Membranen außen gehen in das endoplasmatische Retikulum über.",
@@ -157,7 +136,7 @@ export const detaillernen = {
   },
   mitochondrion: {
     frage: "Warum ist die innere Membran gefaltet?",
-    untertitel: "Verfolge die Hüllen des Mitochondriums bis in den Innenraum.",
+    untertitel: "Die Hüllen des Mitochondriums und sein Innenraum.",
     bild: "mitochondrion",
     alt: "Aufgeschnittenes Mitochondrium mit glatter Außenmembran und gefalteter innerer Membran um die Matrix",
     hinweis: "Pflanzen- und Tierzellen nutzen Mitochondrien für die Zellatmung.",
@@ -189,7 +168,7 @@ export const transport = [
 
 export const turgor = [
   ["Zentralvakuole", "Bei Wasserverlust schrumpft die Vakuole. Sie speichert Wasser und gelöste Stoffe und übernimmt auch Abbauaufgaben.", [[29.2, 46], [78.6, 48.4]]],
-  ["Protoplast", "Der Protoplast ist der lebende Zellinhalt mitsamt der dünnen rosa Zellmembran. Bei der Plasmolyse zieht er sich an mehreren Stellen von der Zellwand zurück. Vergleiche den Bereich am rechten Rand.", [[43.5, 49.6], [86.6, 51]]],
+  ["Protoplast", "Der Protoplast ist der lebende Zellinhalt mitsamt der dünnen rosa Zellmembran. Bei der Plasmolyse zieht er sich an mehreren Stellen von der Zellwand zurück. Am rechten Rand ist das gut zu sehen.", [[43.5, 49.6], [86.6, 51]]],
   ["Zellwand", "Die Zellwand behält weitgehend ihre Form. In der prallen Zelle drückt der Zellinhalt gegen die Wand. Dieser Innendruck heißt Turgor und stützt Zellen und Gewebe.", [[40.8, 69.9], [89.3, 70.8]]],
   ["Außenlösung", "Die Lösung um die Zelle herum heißt Außenlösung. Die Zellwand lässt Wasser und Salz durch. Deshalb füllt die Außenlösung bei der Plasmolyse auch den Raum zwischen Zellwand und abgelöster Zellmembran.", [[67, 29.5]]]
 ];
