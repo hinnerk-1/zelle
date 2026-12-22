@@ -162,6 +162,7 @@ function zeigeZelle() {
   $("cell-info").hidden = aufgabe || !t;
   $("open-detail").hidden = aufgabe || !(praepBezug[auswahl] || funktion[auswahl]);
   $("analogy").hidden = aufgabe || !t;
+  $("membrane-line").toggleAttribute("hidden", art !== "plant" || auswahl !== "membrane");
   markierePunkte($("cell-pins"), { auswahl, passt: (id) => passt(id, filterAktiv), verdeckt });
 
   const [titel, text, lernfrage] = vergleich[filterWert];

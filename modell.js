@@ -1,7 +1,7 @@
 // Prozentangaben beziehen sich auf das vollständige, unbeschnittene Bild.
 export const zellpositionen = {
   plant: {
-    wall: [62, 82.4], membrane: [80.4, 48], plasma: [56.4, 16.3],
+    wall: [62, 82.4], membrane: [81, 48], plasma: [56.4, 16.3],
     nucleus: [34.5, 47.6], er: [43.7, 51.3], ribosomes: [52.5, 71.4],
     golgi: [34.1, 69.5], mitochondria: [70.6, 25.8],
     chloroplasts: [23.8, 39], vacuole: [58, 45.7]
