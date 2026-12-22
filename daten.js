@@ -15,7 +15,7 @@ export const teile = {
     analogy: "Kraftwerk", example: "Wie ein Kraftwerk machen sie Energie für andere Aufgaben verfügbar.",
     limit: "Zellen erzeugen dabei keinen Strom. Sie übertragen Energie aus Zucker auf ATP." },
   ribosomes: { name: "Ribosomen", group: "both", tags: ["plan"],
-    role: "Ribosomen setzen nach einer Abschrift der DNA-Information Aminosäuren zu Proteinen zusammen.",
+    role: "Ribosomen setzen nach einer Abschrift der DNA-Information Aminosäuren zu Proteinen zusammen. Sie liegen frei im Zellplasma oder sitzen am rauen ER.",
     analogy: "Werkbank", example: "Wie an einer Werkbank werden Teile nach Anleitung in fester Reihenfolge verbunden.",
     limit: "Ribosomen arbeiten mit einzelnen Molekülen. Niemand bedient sie." },
   golgi: { name: "Golgi-Apparat", group: "both", tags: ["transport"],
