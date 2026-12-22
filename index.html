@@ -208,11 +208,22 @@
         <div class="image-plane wide-plane">
           <img src="assets/images/vacuole-comparison.webp" width="1792" height="1008" loading="lazy" decoding="async"
                alt="Links eine pralle Pflanzenzelle mit großer Zentralvakuole, rechts eine plasmolysierte Pflanzenzelle mit kleinerer Vakuole und abgelöstem Protoplasten">
+          <svg class="water-arrows" viewBox="0 0 1792 1008" role="img" aria-label="In Leitungswasser strömt mehr Wasser in die Zelle hinein, in Salzwasser mehr Wasser aus der Zelle hinaus.">
+            <defs>
+              <marker id="water-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker>
+              <path id="water-flow" d="M560 105V345M590 925V640M1390 440V165M1400 520V905"/>
+            </defs>
+            <use href="#water-flow" class="halo"/><use href="#water-flow" class="flow"/>
+          </svg>
           <div class="pin-layer" id="vacuole-markers" aria-hidden="true"></div>
         </div>
-        <figcaption class="comparison-caption"><span>Turgid (prall)</span><span>Plasmolysiert</span></figcaption>
+        <figcaption class="comparison-caption"><span>In Leitungswasser<small>prall (turgid)</small></span><span>In Salzwasser<small>plasmolysiert</small></span></figcaption>
       </figure>
       <aside class="context" aria-label="Veränderungen bei Wasserverlust">
+        <div class="readout">
+          <h2>Osmose</h2>
+          <p>Wasser gelangt durch die Zellmembran, Salz kaum. Es strömt vor allem dorthin, wo mehr Stoffe gelöst sind. Im Salzwasser ist das außen, die Zelle verliert Wasser. In Leitungswasser ist es das Zellinnere, die Zelle bleibt prall.</p>
+        </div>
         <label for="vacuole-select" class="stack-label">In beiden Bildern hervorheben</label>
         <select id="vacuole-select"></select>
         <div class="readout" aria-live="polite">
@@ -222,7 +233,7 @@
         <p class="muted">Plasmolyse zeigt ausgeprägten Wasserverlust. Welken kann schon vorher beginnen.</p>
       </aside>
     </div>
-    <p class="caption">Die Organellen sind in beiden Bildern beispielhaft angeordnet und bleiben bei der Plasmolyse erhalten.</p>
+    <p class="caption">Die blauen Pfeile zeigen, in welche Richtung mehr Wasser strömt. Die Organellen sind in beiden Bildern beispielhaft angeordnet und bleiben bei der Plasmolyse erhalten.</p>
   </section>
 
   <section id="view-practice" aria-label="Übungen und Stolpersteine" hidden>
