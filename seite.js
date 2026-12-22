@@ -159,6 +159,7 @@ function zeigeZelle() {
   $("structure-label").textContent = aufgabe ? "Antwort nach Namen wählen" : "Bestandteil auswählen";
   $("structure-select").value = auswahl ?? "";
   $("find-prompt").hidden = !aufgabe;
+  document.body.classList.toggle("finding", aufgabe);
   $("cell-info").hidden = aufgabe || !t;
   $("open-detail").hidden = aufgabe || !(praepBezug[auswahl] || funktion[auswahl]);
   $("analogy").hidden = aufgabe || !t;
@@ -343,6 +344,7 @@ function beendeFinden() {
   if (finden.geloest) finden.index++;
   finden.aktiv = false;
   finden.geloest = false;
+  document.body.classList.remove("finding");
 }
 
 $("start-find").addEventListener("click", () => {

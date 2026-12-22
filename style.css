@@ -334,6 +334,9 @@ dialog li + li { margin-top: 8px; }
   .context .disclosure { max-width: 460px; }
 }
 @media (min-width: 950px) and (orientation: landscape) {
+  /* Ein Blick ohne Scrollen, auch mit Adress- und Tableiste in Safari */
+  #view-model .image-plane { width: min(100%, max(480px, 150svh - 468px), 960px); }
+  .finding .headline { display: none; }
   #view-energy {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(260px, 26%, 328px);
