@@ -42,15 +42,17 @@ function zeigeAnsicht(ansicht, frage, untertitel) {
   $("question").textContent = frage;
   $("subtitle").textContent = untertitel;
   $("subtitle").hidden = !untertitel;
-  $("prev-lesson").hidden = station === 0 || ansicht === "detail";
-  $("next-lesson").hidden = $("bottom-next").hidden = station === stationen.length - 1 || ansicht === "detail";
+  $("prev-lesson").hidden = $("next-lesson").hidden = $("bottom-next").hidden = ansicht === "detail";
+  $("prev-lesson").disabled = station === 0;
+  $("learn").dataset.pos = `${station + 1}/${stationen.length}`;
+  $("learn").textContent = `Lernweg · ${station + 1}/${stationen.length}`;
   $("return-model").hidden = !rueckZellansicht;
   const next = stationen[station + 1];
-  if (next) {
-    const bezeichnung = `Weiter: ${next[1]} ›`;
-    $("next-label").textContent = $("bottom-next").textContent = bezeichnung;
-    $("next-lesson").setAttribute("aria-label", bezeichnung);
-  }
+  const bezeichnung = next ? `Weiter: ${next[1]} ›` : "Ende des Modells";
+  $("next-lesson").disabled = $("bottom-next").disabled = !next;
+  $("next-lesson").textContent = next ? "Weiter ›" : "Ende";
+  $("bottom-next").textContent = bezeichnung;
+  $("next-lesson").setAttribute("aria-label", bezeichnung);
 }
 
 function zeigeStation() {

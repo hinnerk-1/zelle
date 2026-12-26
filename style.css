@@ -71,9 +71,8 @@ main { max-width: 1440px; margin-inline: auto; }
   border-radius: 4px;
   background: var(--teal);
 }
-.actions, .top-actions, .lesson-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.actions, .lesson-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .lesson-nav { margin-block: 16px 8px; padding-block: 12px; border-block: 1px solid var(--line); }
-.next-short { display: none; }
 .headline { margin-block: 24px 12px; }
 .headline p { margin-top: 8px; color: var(--muted); }
 .headline h1:focus, h2[tabindex="-1"]:focus { outline: none; }
@@ -354,15 +353,7 @@ dialog li + li { margin-top: 8px; }
     justify-items: start;
   }
   .top-actions { display: contents; }
-  .top-actions button { padding-inline: 8px; font-size: .85rem; }
-  .top .brand { grid-row: 1; grid-column: 1; }
-  #learn { grid-row: 1; grid-column: 2; }
-  #reset-view { grid-row: 1; grid-column: 3; }
-  #limits { grid-row: 2; grid-column: 1; padding-inline-start: 0; }
-  #prev-lesson { grid-row: 2; grid-column: 2; }
-  #next-lesson { grid-row: 2; grid-column: 3; justify-self: end; }
   #next-label { display: none; }
-  .next-short { display: inline; }
   .headline { margin-block: 16px 8px; }
   .headline p { font-size: .92rem; }
   .model-tools { gap: 8px; }
@@ -380,3 +371,48 @@ dialog li + li { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Letzte Station: „Ende“ statt Weiter, erkennbar kein Knopf mehr */
+#next-lesson:disabled, #bottom-next:disabled { opacity: 1; border-color: transparent; background: transparent; color: var(--muted); cursor: default; }
+
+/* Kopf, in allen Modellen gleich: Titel mit „?“ (Modellgrenzen), rechts Zurücksetzen, Zurück, Lernweg, Weiter */
+.top { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; }
+.top .brand { flex: 0 1 auto; min-width: 0; margin: 0; white-space: normal; hyphens: manual; }
+.top #limits { display: grid; flex: none; place-items: center; width: 44px; min-height: 44px; margin: 0 auto 0 0; padding: 0; border: 0; background: none; font-size: 0; text-decoration: none; }
+#limits::before { content: "?"; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--teal); border-radius: 50%; color: var(--teal); font: 700 1rem/1 system-ui, sans-serif; }
+.head-nav { display: flex; flex: none; gap: 8px; }
+.head-nav button { padding-inline: 12px; white-space: nowrap; }
+.head-nav #next-lesson { min-width: 96px; }
+@media (max-width: 920px) {
+  .top .brand { font-size: 1.2rem; }
+  .head-nav button { padding-inline: 8px; }
+  .head-nav #next-lesson { min-width: 80px; }
+}
+/* Handy: über dem Modell nur zwei Zeilen, Kopf und Frage. Die Knöpfe zeigen Zeichen, ihr Text bleibt für Vorleseprogramme. */
+@media (max-width: 700px) {
+  .top { gap: 4px; }
+  .top .brand { font-size: 1rem; line-height: 1.1; }
+  .brand::after { width: 32px; height: 3px; margin-top: 4px; }
+  .top #limits { width: 36px; }
+  .head-nav { gap: 4px; }
+  .head-nav button { display: grid; place-items: center; width: 40px; min-width: 0; padding: 0; font-size: 0; }
+  .head-nav #next-lesson { min-width: 0; }
+  .head-nav button::after { font-size: 1.25rem; line-height: 1; }
+  #reset-view::after { content: "↺"; }
+  #prev-lesson::after { content: "‹"; }
+  #next-lesson::after { content: "›"; }
+  #next-lesson:disabled::after { content: "Ende"; font-size: 0.85rem; }
+  .head-nav #learn { width: 48px; }
+  .head-nav #learn::after { content: attr(data-pos) " ▾"; font-size: 0.85rem; }
+  .headline { margin: 8px 0; }
+  .headline h1 { margin: 0; font-size: 1.15rem; line-height: 1.2; text-wrap: balance; }
+  .headline p { display: none; }
+  .head-nav [hidden] { display: none; }
+  #view-model:not([hidden]) { display: flex; flex-direction: column; }
+  #view-model .museum { display: contents; }
+  #view-model .model-tools { order: 1; }
+  #view-model .context { order: 2; }
+  #view-energy:not([hidden]) { display: flex; flex-direction: column; }
+  #view-energy > .energy-scenes { order: -1; }
+}
+@media (max-width: 380px) { .top .brand { font-size: 0.85rem; } }

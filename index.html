@@ -18,13 +18,13 @@
 <main class="app">
   <header class="top">
     <div class="brand">Die Zelle</div>
-    <div class="top-actions">
-      <button type="button" class="quiet" id="limits">Modellgrenzen</button>
-      <button type="button" id="learn" aria-expanded="false" aria-controls="lesson-nav">Lernweg</button>
-      <button type="button" id="reset-view">Zurücksetzen</button>
-      <button type="button" id="prev-lesson" hidden>‹ Zurück</button>
-      <button type="button" id="next-lesson" class="primary"><span id="next-label">Weiter: Vergleich ›</span><span class="next-short" aria-hidden="true">Weiter ›</span></button>
-    </div>
+    <button id="limits" type="button">Modellgrenzen</button>
+    <nav class="head-nav" aria-label="Station wechseln">
+      <button id="reset-view" type="button">Zurücksetzen</button>
+      <button id="prev-lesson" type="button" disabled>‹ Zurück</button>
+      <button id="learn" type="button" aria-expanded="false" aria-controls="lesson-nav">Lernweg</button>
+      <button id="next-lesson" type="button" class="primary">Weiter ›</button>
+    </nav>
   </header>
 
   <nav class="lesson-nav" id="lesson-nav" aria-label="Lernweg" hidden></nav>
